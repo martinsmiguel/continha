@@ -1,0 +1,259 @@
+use rusqlite::Connection;
+use std::path::Path;
+use thiserror::Error;
+
+/// Errors that can occur in database operations
+#[derive(Debug, Error)]
+pub enum DatabaseError {
+    #[error("SQLite error: {0}")]
+    Sqlite(#[from] rusqlite::Error),
+
+    #[error("Connection not established")]
+    NotConnected,
+
+    #[error("Migration failed: {0}")]
+    MigrationFailed(String),
+
+    #[error("Invalid path: {0}")]
+    InvalidPath(String),
+
+    #[error("IO error: {0}")]
+    Io(#[from] std::io::Error),
+}
+
+/// Manages database connections and schema
+pub struct Database {
+    connection: Option<Connection>,
+}
+
+impl Database {
+    /// Creates a new database manager (not connected)
+    pub fn new() -> Self {
+        Self { connection: None }
+    }
+
+    /// Opens a connection to a database file
+    /// If file doesn't exist, it will be created
+    pub fn connect<P: AsRef<Path>>(&mut self, path: P) -> Result<(), DatabaseError> {
+        let conn = Connection::open(path)?;
+        self.connection = Some(conn);
+        Ok(())
+    }
+
+    /// Opens an in-memory database (for testing)
+    #[cfg(test)]
+    pub fn connect_in_memory(&mut self) -> Result<(), DatabaseError> {
+        let conn = Connection::open_in_memory()?;
+        self.connection = Some(conn);
+        Ok(())
+    }
+
+    /// Returns a reference to the connection
+    pub fn connection(&self) -> Result<&Connection, DatabaseError> {
+        self.connection.as_ref().ok_or(DatabaseError::NotConnected)
+    }
+
+    /// Returns a mutable reference to the connection
+    pub fn connection_mut(&mut self) -> Result<&mut Connection, DatabaseError> {
+        self.connection.as_mut().ok_or(DatabaseError::NotConnected)
+    }
+
+    /// Closes the current connection
+    pub fn disconnect(&mut self) {
+        self.connection = None;
+    }
+
+    /// Checks if connected to a database
+    pub fn is_connected(&self) -> bool {
+        self.connection.is_some()
+    }
+
+    /// Runs initial migrations to set up schema
+    pub fn run_migrations(&mut self) -> Result<(), DatabaseError> {
+        let conn = self.connection_mut()?;
+
+        // Enable foreign keys
+        conn.execute("PRAGMA foreign_keys = ON", [])?;
+
+        // Create members table
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS members (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                email TEXT,
+                created_at TEXT NOT NULL,
+                is_active BOOLEAN NOT NULL DEFAULT 1
+            )",
+            [],
+        )?;
+
+        // Create transactions table
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS transactions (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                description TEXT NOT NULL,
+                amount_cents INTEGER NOT NULL,
+                currency TEXT NOT NULL DEFAULT 'BRL',
+                type TEXT NOT NULL CHECK(type IN ('expense', 'income', 'transfer')),
+                status TEXT NOT NULL DEFAULT 'confirmed' CHECK(status IN ('pending', 'confirmed', 'cancelled')),
+                payer_id INTEGER REFERENCES members(id),
+                payee_id INTEGER REFERENCES members(id),
+                payment_method TEXT CHECK(payment_method IN ('cash', 'debit', 'credit', 'transfer', 'other')),
+                transaction_date TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL,
+                created_by TEXT NOT NULL,
+                notes TEXT
+            )",
+            [],
+        )?;
+
+        // Create indexes
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_transactions_date ON transactions(transaction_date)",
+            [],
+        )?;
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_transactions_payer ON transactions(payer_id)",
+            [],
+        )?;
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_transactions_status ON transactions(status)",
+            [],
+        )?;
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_transactions_type ON transactions(type)",
+            [],
+        )?;
+
+        // Create schema_migrations table to track migrations
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS schema_migrations (
+                version INTEGER PRIMARY KEY,
+                applied_at TEXT NOT NULL
+            )",
+            [],
+        )?;
+
+        // Record this migration
+        let now = chrono::Utc::now().to_rfc3339();
+        let _ = conn.execute(
+            "INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (1, ?1)",
+            [&now],
+        );
+
+        Ok(())
+    }
+
+    /// Returns the current schema version
+    pub fn schema_version(&self) -> Result<i64, DatabaseError> {
+        let conn = self.connection()?;
+
+        // Check if schema_migrations table exists
+        let exists: bool = conn
+            .query_row(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='schema_migrations'",
+                [],
+                |_| Ok(true),
+            )
+            .unwrap_or(false);
+
+        if !exists {
+            return Ok(0);
+        }
+
+        let version: i64 = conn
+            .query_row(
+                "SELECT COALESCE(MAX(version), 0) FROM schema_migrations",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap_or(0);
+
+        Ok(version)
+    }
+}
+
+impl Default for Database {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::fs;
+    use tempfile::TempDir;
+
+    #[test]
+    fn test_database_connection() {
+        let temp_dir = TempDir::new().unwrap();
+        let db_path = temp_dir.path().join("test.db");
+
+        let mut db = Database::new();
+        assert!(!db.is_connected());
+
+        db.connect(&db_path).unwrap();
+        assert!(db.is_connected());
+
+        db.disconnect();
+        assert!(!db.is_connected());
+
+        // Cleanup
+        let _ = fs::remove_file(&db_path);
+    }
+
+    #[test]
+    fn test_in_memory_database() {
+        let mut db = Database::new();
+        db.connect_in_memory().unwrap();
+        assert!(db.is_connected());
+
+        // Should be able to execute queries
+        let conn = db.connection().unwrap();
+        let result: i64 = conn
+            .query_row("SELECT 1 + 1", [], |row| row.get(0))
+            .unwrap();
+        assert_eq!(result, 2);
+    }
+
+    #[test]
+    fn test_migrations() {
+        let mut db = Database::new();
+        db.connect_in_memory().unwrap();
+
+        // Initially no version
+        assert_eq!(db.schema_version().unwrap(), 0);
+
+        // Run migrations
+        db.run_migrations().unwrap();
+
+        // Should be at version 1
+        assert_eq!(db.schema_version().unwrap(), 1);
+
+        // Tables should exist
+        let conn = db.connection().unwrap();
+        let tables: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name IN ('members', 'transactions', 'schema_migrations')",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap();
+        assert_eq!(tables, 3);
+    }
+
+    #[test]
+    fn test_foreign_keys_enabled() {
+        let mut db = Database::new();
+        db.connect_in_memory().unwrap();
+        db.run_migrations().unwrap();
+
+        let conn = db.connection().unwrap();
+        let fk_enabled: i64 = conn
+            .query_row("PRAGMA foreign_keys", [], |row| row.get(0))
+            .unwrap();
+        assert_eq!(fk_enabled, 1);
+    }
+}

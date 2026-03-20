@@ -1,0 +1,62 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build
+/build
+/.svelte-kit
+/package
+/dist
+
+# Environment
+.env
+.env.*
+!.env.example
+*.local
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime
+.pnpm-debug.log*
+
+# Tauri
+/src-tauri/target
+/src-tauri/Cargo.lock
+/src-tauri/*.log
+
+# Testing
+/coverage
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Secrets (CRITICAL - G-S01)
+secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+.secrets
+
+# Temporary files
+/tmp
+/temp
+*.tmp
