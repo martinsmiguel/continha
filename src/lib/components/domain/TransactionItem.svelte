@@ -26,17 +26,17 @@
     class: className = ''
   }: Props = $props();
   
-  // Get icon based on transaction type
+  // Get icon based on transaction type (using text instead of emojis per G-STYLE-01)
   function getIcon(): string {
     switch (transaction.transactionType) {
       case 'expense':
-        return '💳';
+        return 'EX';
       case 'income':
-        return '💰';
+        return 'IN';
       case 'transfer':
-        return '↔️';
+        return 'TR';
       default:
-        return '💵';
+        return 'TX';
     }
   }
   

@@ -167,7 +167,11 @@ npm run tauri build
 - [x] Documentation structure
 - [x] Initial SQLite schema
 - [x] Basic Transaction Engine
-- [ ] Basic UI (CRUD transactions)
+- [x] Basic UI (CRUD transactions)
+- [x] Liquid Glass Design System
+- [x] Dashboard with real data
+- [x] Transaction CRUD pages
+- [x] Svelte stores for state management
 
 ### Phase 2: Essential Features (Weeks 5-12)
 - [ ] Goals System (Sinking Funds)

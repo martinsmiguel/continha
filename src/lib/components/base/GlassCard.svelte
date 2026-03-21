@@ -11,15 +11,16 @@
   import { tokens } from '$lib/design/tokens';
   import type { GlassVariant } from '$lib/types';
   
-  interface Props {
-    variant?: GlassVariant;
-    padding?: 'none' | 'sm' | 'md' | 'lg';
-    hover?: boolean;
-    clickable?: boolean;
-    class?: string;
-    onClick?: () => void;
-    children?: import('svelte').Snippet;
-  }
+interface Props {
+  variant?: GlassVariant;
+  padding?: 'none' | 'sm' | 'md' | 'lg' | 'xl';
+  hover?: boolean;
+  clickable?: boolean;
+  class?: string;
+  id?: string;
+  onClick?: () => void;
+  children?: import('svelte').Snippet;
+}
   
   let { 
     variant = 'default',
@@ -27,6 +28,7 @@
     hover = true,
     clickable = false,
     class: className = '',
+    id = '',
     onClick,
     children
   }: Props = $props();
@@ -37,6 +39,7 @@
     sm: tokens.spacing.sm,
     md: tokens.spacing.lg,
     lg: tokens.spacing.xl,
+    xl: tokens.spacing['2xl'],
   };
   
   // Generate inline styles based on variant
@@ -69,6 +72,7 @@
 </script>
 
 <div
+  {id}
   class="glass-card glass-card--{variant} {className}"
   class:glass-card--hover={hover}
   class:glass-card--clickable={clickable}
