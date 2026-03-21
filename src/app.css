@@ -1,0 +1,19 @@
+/**
+ * App Styles
+ * 
+ * Entry point for application styles.
+ * Imports global design tokens.
+ */
+
+/* Import global CSS */
+@import '../static/global.css';
+
+/* SvelteKit default styles */
+html {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}

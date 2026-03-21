@@ -20,19 +20,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Tauri commands for members and transactions
 - SQLite migrations with members and transactions tables
 - Global and per-member liquidity calculation system
+- **ADR-005: Liquid Glass UI Design System**
+- Design tokens: colors, typography, spacing, effects
+- Base components: GlassCard, GlassButton, GlassInput
+- Domain components: BalanceCard, TransactionItem, MemberAvatar
+- Global CSS with dark theme and glassmorphism effects
+- Dashboard home page with sample data
+- Inter and JetBrains Mono font integration
 
 ### Configured
 - Rust + Node.js development environment
 - Hot reload for frontend and backend
 - Multi-platform build (Windows, macOS, Linux)
+- SvelteKit layout with dark theme
+- Global styles with CSS variables
 
 ### AI Collaboration
 - **Model:** Kimi K2.5 (Moonshot AI / Nvidia)
-- **Date:** 2026-03-18
+- **Date:** 2026-03-20
 - **Mode:** Pair Programming
-- **Context:** Implementation Phase 1 - Foundation
-- **Scope:** ADR-001, Models, Engine, Repositories, Commands
-- **Iterations:** ~15 compilation and correction rounds
+- **Context:** Implementation Phase 1 - UI Foundation
+- **Scope:** ADR-005, Design System, Components, Dashboard
+- **Iterations:** Multi-phase implementation with guardrails validation
 
 ---
 
