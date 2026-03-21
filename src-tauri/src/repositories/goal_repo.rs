@@ -210,7 +210,7 @@ impl<'a> GoalRepository<'a> {
         let goal = self.find_by_id(goal_id)?;
         let status = goal.map(|g| {
             if amount_cents >= g.target_amount_cents {
-                "completed"
+                "completed".to_string()
             } else {
                 goal_status_to_string(&g.status)
             }

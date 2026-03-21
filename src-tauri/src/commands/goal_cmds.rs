@@ -166,10 +166,10 @@ pub fn create_goal(
     state: State<'_, AppState>,
     request: CreateGoalRequest,
 ) -> Result<GoalResponse, CommandError> {
-    let mut db = state
-        .db
-        .lock()
-        .map_err(|_| CommandError::InternalError("Database lock error".to_string()))?;
+    let mut db = state.db.lock().map_err(|_| CommandError {
+        message: "Database lock error".to_string(),
+        code: "LOCK_ERROR".to_string(),
+    })?;
 
     let mut repo = GoalRepository::new(&mut db);
 
@@ -203,9 +203,10 @@ pub fn create_goal(
     }
 
     let id = repo.create(&goal)?;
-    let created = repo
-        .find_by_id(id)?
-        .ok_or(CommandError::NotFound("Goal".to_string()))?;
+    let created = repo.find_by_id(id)?.ok_or(CommandError {
+        message: "Goal not found".to_string(),
+        code: "NOT_FOUND".to_string(),
+    })?;
 
     Ok(created.into())
 }
@@ -216,10 +217,10 @@ pub fn get_goal(
     state: State<'_, AppState>,
     id: GoalId,
 ) -> Result<Option<GoalResponse>, CommandError> {
-    let mut db = state
-        .db
-        .lock()
-        .map_err(|_| CommandError::InternalError("Database lock error".to_string()))?;
+    let mut db = state.db.lock().map_err(|_| CommandError {
+        message: "Database lock error".to_string(),
+        code: "LOCK_ERROR".to_string(),
+    })?;
 
     let repo = GoalRepository::new(&mut db);
     let goal = repo.find_by_id(id)?;
@@ -230,10 +231,10 @@ pub fn get_goal(
 /// Lists all goals
 #[tauri::command]
 pub fn list_goals(state: State<'_, AppState>) -> Result<Vec<GoalResponse>, CommandError> {
-    let mut db = state
-        .db
-        .lock()
-        .map_err(|_| CommandError::InternalError("Database lock error".to_string()))?;
+    let mut db = state.db.lock().map_err(|_| CommandError {
+        message: "Database lock error".to_string(),
+        code: "LOCK_ERROR".to_string(),
+    })?;
 
     let repo = GoalRepository::new(&mut db);
     let goals = repo.find_all()?;
@@ -247,10 +248,10 @@ pub fn list_goals_by_status(
     state: State<'_, AppState>,
     status: String,
 ) -> Result<Vec<GoalResponse>, CommandError> {
-    let mut db = state
-        .db
-        .lock()
-        .map_err(|_| CommandError::InternalError("Database lock error".to_string()))?;
+    let mut db = state.db.lock().map_err(|_| CommandError {
+        message: "Database lock error".to_string(),
+        code: "LOCK_ERROR".to_string(),
+    })?;
 
     let repo = GoalRepository::new(&mut db);
 
@@ -273,16 +274,17 @@ pub fn update_goal(
     state: State<'_, AppState>,
     request: UpdateGoalRequest,
 ) -> Result<GoalResponse, CommandError> {
-    let mut db = state
-        .db
-        .lock()
-        .map_err(|_| CommandError::InternalError("Database lock error".to_string()))?;
+    let mut db = state.db.lock().map_err(|_| CommandError {
+        message: "Database lock error".to_string(),
+        code: "LOCK_ERROR".to_string(),
+    })?;
 
     let mut repo = GoalRepository::new(&mut db);
 
-    let mut goal = repo
-        .find_by_id(request.id)?
-        .ok_or(CommandError::NotFound("Goal".to_string()))?;
+    let mut goal = repo.find_by_id(request.id)?.ok_or(CommandError {
+        message: "Goal not found".to_string(),
+        code: "NOT_FOUND".to_string(),
+    })?;
 
     // Apply updates
     if let Some(name) = request.name {
@@ -329,9 +331,10 @@ pub fn update_goal(
 
     repo.update(&goal)?;
 
-    let updated = repo
-        .find_by_id(request.id)?
-        .ok_or(CommandError::NotFound("Goal".to_string()))?;
+    let updated = repo.find_by_id(request.id)?.ok_or(CommandError {
+        message: "Goal not found".to_string(),
+        code: "NOT_FOUND".to_string(),
+    })?;
 
     Ok(updated.into())
 }
@@ -339,10 +342,10 @@ pub fn update_goal(
 /// Deletes a goal
 #[tauri::command]
 pub fn delete_goal(state: State<'_, AppState>, id: GoalId) -> Result<(), CommandError> {
-    let mut db = state
-        .db
-        .lock()
-        .map_err(|_| CommandError::InternalError("Database lock error".to_string()))?;
+    let mut db = state.db.lock().map_err(|_| CommandError {
+        message: "Database lock error".to_string(),
+        code: "LOCK_ERROR".to_string(),
+    })?;
 
     let mut repo = GoalRepository::new(&mut db);
     repo.delete(id)?;
@@ -353,17 +356,18 @@ pub fn delete_goal(state: State<'_, AppState>, id: GoalId) -> Result<(), Command
 /// Cancels a goal (soft delete)
 #[tauri::command]
 pub fn cancel_goal(state: State<'_, AppState>, id: GoalId) -> Result<GoalResponse, CommandError> {
-    let mut db = state
-        .db
-        .lock()
-        .map_err(|_| CommandError::InternalError("Database lock error".to_string()))?;
+    let mut db = state.db.lock().map_err(|_| CommandError {
+        message: "Database lock error".to_string(),
+        code: "LOCK_ERROR".to_string(),
+    })?;
 
     let mut repo = GoalRepository::new(&mut db);
     repo.cancel(id)?;
 
-    let updated = repo
-        .find_by_id(id)?
-        .ok_or(CommandError::NotFound("Goal".to_string()))?;
+    let updated = repo.find_by_id(id)?.ok_or(CommandError {
+        message: "Goal not found".to_string(),
+        code: "NOT_FOUND".to_string(),
+    })?;
 
     Ok(updated.into())
 }
@@ -374,28 +378,33 @@ pub fn create_contribution(
     state: State<'_, AppState>,
     request: CreateContributionRequest,
 ) -> Result<ContributionResponse, CommandError> {
-    let mut db = state
-        .db
-        .lock()
-        .map_err(|_| CommandError::InternalError("Database lock error".to_string()))?;
-
-    let mut contrib_repo = GoalContributionRepository::new(&mut db);
-    let mut goal_repo = GoalRepository::new(&mut db);
+    let mut db = state.db.lock().map_err(|_| CommandError {
+        message: "Database lock error".to_string(),
+        code: "LOCK_ERROR".to_string(),
+    })?;
 
     // Verify goal exists and is active
-    let goal = goal_repo
-        .find_by_id(request.goal_id)?
-        .ok_or(CommandError::NotFound("Goal".to_string()))?;
+    let goal = {
+        let goal_repo = GoalRepository::new(&mut db);
+        goal_repo.find_by_id(request.goal_id)?.ok_or(CommandError {
+            message: "Goal not found".to_string(),
+            code: "NOT_FOUND".to_string(),
+        })?
+    };
 
     if !goal.status.can_contribute() {
-        return Err(CommandError::ValidationError(
-            "Cannot contribute to this goal".to_string(),
-        ));
+        return Err(CommandError {
+            message: "Cannot contribute to this goal".to_string(),
+            code: "VALIDATION_ERROR".to_string(),
+        });
     }
 
     // Create contribution
     let contribution_date = NaiveDate::parse_from_str(&request.contribution_date, "%Y-%m-%d")
-        .map_err(|_| CommandError::ValidationError("Invalid date format".to_string()))?;
+        .map_err(|_| CommandError {
+            message: "Invalid date format".to_string(),
+            code: "VALIDATION_ERROR".to_string(),
+        })?;
 
     let mut contribution =
         GoalContribution::new(request.goal_id, request.member_id, request.amount_cents)
@@ -409,17 +418,29 @@ pub fn create_contribution(
         contribution = contribution.with_transaction(tx_id);
     }
 
-    let id = contrib_repo.create(&contribution)?;
+    let id = {
+        let mut contrib_repo = GoalContributionRepository::new(&mut db);
+        contrib_repo.create(&contribution)?
+    };
 
     // Update goal current amount
-    let new_total = goal.current_amount_cents + request.amount_cents;
-    goal_repo.update_current_amount(request.goal_id, new_total)?;
+    {
+        let mut goal_repo = GoalRepository::new(&mut db);
+        let new_total = goal.current_amount_cents + request.amount_cents;
+        goal_repo.update_current_amount(request.goal_id, new_total)?;
+    }
 
-    let created = contrib_repo
-        .find_by_goal(request.goal_id)?
-        .into_iter()
-        .find(|c| c.id == id)
-        .ok_or(CommandError::NotFound("Contribution".to_string()))?;
+    let created = {
+        let contrib_repo = GoalContributionRepository::new(&mut db);
+        contrib_repo
+            .find_by_goal(request.goal_id)?
+            .into_iter()
+            .find(|c| c.id == id)
+            .ok_or(CommandError {
+                message: "Contribution not found".to_string(),
+                code: "NOT_FOUND".to_string(),
+            })?
+    };
 
     Ok(created.into())
 }
@@ -430,10 +451,10 @@ pub fn list_contributions(
     state: State<'_, AppState>,
     goal_id: GoalId,
 ) -> Result<Vec<ContributionResponse>, CommandError> {
-    let mut db = state
-        .db
-        .lock()
-        .map_err(|_| CommandError::InternalError("Database lock error".to_string()))?;
+    let mut db = state.db.lock().map_err(|_| CommandError {
+        message: "Database lock error".to_string(),
+        code: "LOCK_ERROR".to_string(),
+    })?;
 
     let repo = GoalContributionRepository::new(&mut db);
     let contributions = repo.find_by_goal(goal_id)?;
@@ -447,15 +468,16 @@ pub fn get_goal_progress(
     state: State<'_, AppState>,
     goal_id: GoalId,
 ) -> Result<GoalProgressResponse, CommandError> {
-    let mut db = state
-        .db
-        .lock()
-        .map_err(|_| CommandError::InternalError("Database lock error".to_string()))?;
+    let mut db = state.db.lock().map_err(|_| CommandError {
+        message: "Database lock error".to_string(),
+        code: "LOCK_ERROR".to_string(),
+    })?;
 
     let repo = GoalRepository::new(&mut db);
-    let goal = repo
-        .find_by_id(goal_id)?
-        .ok_or(CommandError::NotFound("Goal".to_string()))?;
+    let goal = repo.find_by_id(goal_id)?.ok_or(CommandError {
+        message: "Goal not found".to_string(),
+        code: "NOT_FOUND".to_string(),
+    })?;
 
     let progress = GoalProgress::from_goal(&goal);
 
