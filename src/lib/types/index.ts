@@ -6,6 +6,91 @@
  */
 
 // =============================================================================
+// GOAL TYPES
+// =============================================================================
+
+export type GoalId = number;
+export type ContributionId = number;
+
+export type GoalCategory = 'emergency' | 'vacation' | 'purchase' | 'education' | 'other';
+export type GoalStatus = 'active' | 'paused' | 'completed' | 'cancelled';
+
+export interface Goal {
+  id: GoalId;
+  name: string;
+  description: string | null;
+  targetAmountCents: number;
+  currentAmountCents: number;
+  currency: string;
+  deadlineDate: string | null; // ISO 8601 date
+  category: GoalCategory;
+  priority: number;
+  status: GoalStatus;
+  ownerId: MemberId | null;
+  createdAt: string; // ISO 8601
+  updatedAt: string; // ISO 8601
+  createdBy: string;
+  displayOrder: number;
+}
+
+export interface GoalContribution {
+  id: ContributionId;
+  goalId: GoalId;
+  memberId: MemberId;
+  amountCents: number;
+  transactionId: TransactionId | null;
+  contributionDate: string; // ISO 8601 date
+  notes: string | null;
+  createdAt: string; // ISO 8601
+}
+
+export interface GoalProgress {
+  goalId: GoalId;
+  percentage: number;
+  currentCents: number;
+  targetCents: number;
+  remainingCents: number;
+  isCompleted: boolean;
+  isOverdue: boolean;
+  daysRemaining: number | null;
+  monthlyNeededCents: number | null;
+}
+
+export interface CreateGoalRequest {
+  name: string;
+  description?: string;
+  targetAmountCents: number;
+  currency?: string;
+  deadlineDate?: string;
+  category: GoalCategory;
+  priority?: number;
+  ownerId?: MemberId;
+  createdBy: string;
+}
+
+export interface UpdateGoalRequest {
+  id: GoalId;
+  name?: string;
+  description?: string | null;
+  targetAmountCents?: number;
+  deadlineDate?: string | null;
+  category?: GoalCategory;
+  priority?: number;
+  ownerId?: MemberId | null;
+  status?: GoalStatus;
+  displayOrder?: number;
+}
+
+export interface CreateContributionRequest {
+  goalId: GoalId;
+  memberId: MemberId;
+  amountCents: number;
+  transactionId?: TransactionId;
+  contributionDate: string;
+  notes?: string;
+}
+
+// =============================================================================
 // MEMBER TYPES
 // =============================================================================
 

@@ -17,6 +17,13 @@ import type {
   UpdateTransactionRequest,
   LiquiditySummary,
   MemberLiquidity,
+  Goal,
+  GoalId,
+  GoalContribution,
+  GoalProgress,
+  CreateGoalRequest,
+  UpdateGoalRequest,
+  CreateContributionRequest,
   ApiResult,
 } from '$lib/types';
 
@@ -213,6 +220,100 @@ export async function checkInsolvency(): Promise<ApiResult<boolean>> {
   try {
     const insolvent = await invoke<boolean>('check_insolvency');
     return { success: true, data: insolvent };
+  } catch (error) {
+    return { success: false, error: { message: String(error) } };
+  }
+}
+
+// =============================================================================
+// GOAL COMMANDS
+// =============================================================================
+
+export async function createGoal(request: CreateGoalRequest): Promise<ApiResult<Goal>> {
+  try {
+    const goal = await invoke<Goal>('create_goal', { request });
+    return { success: true, data: goal };
+  } catch (error) {
+    return { success: false, error: { message: String(error) } };
+  }
+}
+
+export async function getGoal(id: GoalId): Promise<ApiResult<Goal | null>> {
+  try {
+    const goal = await invoke<Goal | null>('get_goal', { id });
+    return { success: true, data: goal };
+  } catch (error) {
+    return { success: false, error: { message: String(error) } };
+  }
+}
+
+export async function listGoals(): Promise<ApiResult<Goal[]>> {
+  try {
+    const goals = await invoke<Goal[]>('list_goals');
+    return { success: true, data: goals };
+  } catch (error) {
+    return { success: false, error: { message: String(error) } };
+  }
+}
+
+export async function listGoalsByStatus(status: string): Promise<ApiResult<Goal[]>> {
+  try {
+    const goals = await invoke<Goal[]>('list_goals_by_status', { status });
+    return { success: true, data: goals };
+  } catch (error) {
+    return { success: false, error: { message: String(error) } };
+  }
+}
+
+export async function updateGoal(request: UpdateGoalRequest): Promise<ApiResult<Goal>> {
+  try {
+    const goal = await invoke<Goal>('update_goal', { request });
+    return { success: true, data: goal };
+  } catch (error) {
+    return { success: false, error: { message: String(error) } };
+  }
+}
+
+export async function deleteGoal(id: GoalId): Promise<ApiResult<void>> {
+  try {
+    await invoke('delete_goal', { id });
+    return { success: true, data: undefined };
+  } catch (error) {
+    return { success: false, error: { message: String(error) } };
+  }
+}
+
+export async function cancelGoal(id: GoalId): Promise<ApiResult<Goal>> {
+  try {
+    const goal = await invoke<Goal>('cancel_goal', { id });
+    return { success: true, data: goal };
+  } catch (error) {
+    return { success: false, error: { message: String(error) } };
+  }
+}
+
+export async function createContribution(request: CreateContributionRequest): Promise<ApiResult<GoalContribution>> {
+  try {
+    const contribution = await invoke<GoalContribution>('create_contribution', { request });
+    return { success: true, data: contribution };
+  } catch (error) {
+    return { success: false, error: { message: String(error) } };
+  }
+}
+
+export async function listContributions(goalId: GoalId): Promise<ApiResult<GoalContribution[]>> {
+  try {
+    const contributions = await invoke<GoalContribution[]>('list_contributions', { goalId });
+    return { success: true, data: contributions };
+  } catch (error) {
+    return { success: false, error: { message: String(error) } };
+  }
+}
+
+export async function getGoalProgress(goalId: GoalId): Promise<ApiResult<GoalProgress>> {
+  try {
+    const progress = await invoke<GoalProgress>('get_goal_progress', { goalId });
+    return { success: true, data: progress };
   } catch (error) {
     return { success: false, error: { message: String(error) } };
   }
