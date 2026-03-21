@@ -126,12 +126,75 @@ impl Database {
             [],
         )?;
 
+        // Create goals table (002 migration)
+        conn.execute(
+        "CREATE TABLE IF NOT EXISTS goals (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        description TEXT,
+        target_amount_cents INTEGER NOT NULL,
+        current_amount_cents INTEGER NOT NULL DEFAULT 0,
+        currency TEXT NOT NULL DEFAULT 'BRL',
+        deadline_date TEXT,
+        category TEXT CHECK(category IN ('emergency', 'vacation', 'purchase', 'education', 'other')),
+        priority INTEGER DEFAULT 3 CHECK(priority BETWEEN 1 AND 5),
+        status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active', 'paused', 'completed', 'cancelled')),
+        owner_id INTEGER REFERENCES members(id),
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        created_by TEXT NOT NULL,
+        display_order INTEGER DEFAULT 0
+    )",
+        [],
+    )?;
+
+        // Create goal_contributions table
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS goal_contributions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        goal_id INTEGER NOT NULL REFERENCES goals(id) ON DELETE CASCADE,
+        member_id INTEGER NOT NULL REFERENCES members(id),
+        amount_cents INTEGER NOT NULL,
+        transaction_id INTEGER REFERENCES transactions(id),
+        contribution_date TEXT NOT NULL,
+        notes TEXT,
+        created_at TEXT NOT NULL
+    )",
+            [],
+        )?;
+
+        // Create goal indexes
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_goals_status ON goals(status)",
+            [],
+        )?;
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_goals_owner ON goals(owner_id)",
+            [],
+        )?;
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_goals_deadline ON goals(deadline_date)",
+            [],
+        )?;
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_contributions_goal ON goal_contributions(goal_id)",
+            [],
+        )?;
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_contributions_member ON goal_contributions(member_id)",
+            [],
+        )?;
+        conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_contributions_transaction ON goal_contributions(transaction_id)",
+        [],
+    )?;
+
         // Create schema_migrations table to track migrations
         conn.execute(
             "CREATE TABLE IF NOT EXISTS schema_migrations (
-                version INTEGER PRIMARY KEY,
-                applied_at TEXT NOT NULL
-            )",
+        version INTEGER PRIMARY KEY,
+        applied_at TEXT NOT NULL
+    )",
             [],
         )?;
 
@@ -236,12 +299,12 @@ mod tests {
         let conn = db.connection().unwrap();
         let tables: i64 = conn
             .query_row(
-                "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name IN ('members', 'transactions', 'schema_migrations')",
+                "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name IN ('members', 'transactions', 'goals', 'goal_contributions', 'schema_migrations')",
                 [],
                 |row| row.get(0),
             )
             .unwrap();
-        assert_eq!(tables, 3);
+        assert_eq!(tables, 5);
     }
 
     #[test]

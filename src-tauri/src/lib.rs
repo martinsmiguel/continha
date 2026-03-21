@@ -92,6 +92,17 @@ pub fn run() {
             commands::get_global_liquidity,
             commands::get_member_liquidity,
             commands::check_insolvency,
+            // Goal commands
+            commands::create_goal,
+            commands::get_goal,
+            commands::list_goals,
+            commands::list_goals_by_status,
+            commands::update_goal,
+            commands::delete_goal,
+            commands::cancel_goal,
+            commands::create_contribution,
+            commands::list_contributions,
+            commands::get_goal_progress,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
