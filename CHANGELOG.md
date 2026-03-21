@@ -34,6 +34,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Transaction creation page (/transactions/new)
 - Transaction edit page (/transactions/[id])
 - Real data integration with backend commands
+- **ADR-006: Goals System (Sinking Funds)**
+- Goal and GoalContribution Rust models
+- Goal and GoalContribution repositories with CRUD
+- Goal Tauri commands: create, update, delete, list, cancel
+- Contribution commands: create, list
+- GoalCalculator with progress tracking and projections
+- Goal stores for frontend state management
+- Goal tables migration (goals, goal_contributions)
 
 ### Configured
 - Rust + Node.js development environment
@@ -46,10 +54,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Model:** Kimi K2.5 (Moonshot AI / Nvidia)
 - **Date:** 2026-03-20
 - **Mode:** Pair Programming
-- **Context:** Implementation Phase 1 - Complete Foundation
-- **Scope:** ADR-005, Design System, Transaction CRUD, Stores
+- **Context:** Implementation Phase 2 - Goals System
+- **Scope:** ADR-006, Goal Model, Repository, Commands, Stores
 - **Iterations:** Multi-phase implementation with guardrails validation
 - **Phase 1 Status:** COMPLETED
+- **Phase 2 Status:** IN PROGRESS (Goals System - Backend Complete)
 
 ---
 
