@@ -5,14 +5,15 @@
    * Displays all transactions with ability to add, edit, and delete.
    */
   
-  import { onMount } from 'svelte';
-  import { goto } from '$app/navigation';
-  import { transactionsStore, membersStore } from '$lib/stores';
-  import GlassCard from '$lib/components/base/GlassCard.svelte';
-  import GlassButton from '$lib/components/base/GlassButton.svelte';
-  import TransactionItem from '$lib/components/domain/TransactionItem.svelte';
-  import MemberAvatar from '$lib/components/domain/MemberAvatar.svelte';
-  import type { Transaction } from '$lib/types';
+import { onMount } from 'svelte';
+import { goto } from '$app/navigation';
+import { transactionsStore, membersStore } from '$lib/stores';
+import GlassCard from '$lib/components/base/GlassCard.svelte';
+import GlassButton from '$lib/components/base/GlassButton.svelte';
+import TransactionItem from '$lib/components/domain/TransactionItem.svelte';
+import MemberAvatar from '$lib/components/domain/MemberAvatar.svelte';
+import Icon from '$lib/components/base/Icon.svelte';
+import type { Transaction } from '$lib/types';
   
   // Load data on mount
   onMount(() => {
@@ -126,7 +127,7 @@
     {#if filteredTransactions.length === 0}
       <GlassCard variant="default" padding="xl" class="empty-card">
         <div class="empty-state">
-          <div class="empty-icon">📋</div>
+          <div class="empty-icon"><Icon name="clipboard-document" size="xl" /></div>
           <h3 class="empty-title">No transactions found</h3>
           <p class="empty-text">
             {#if filterType !== 'all' || filterStatus !== 'all'}

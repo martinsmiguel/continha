@@ -1,18 +1,19 @@
 <script lang="ts">
-  /**
-   * Edit Transaction Page
-   * 
-   * Page for editing an existing transaction.
-   */
-  
-  import { onMount } from 'svelte';
-  import { goto } from '$app/navigation';
-  import { page } from '$app/stores';
-  import { membersStore, transactionsStore } from '$lib/stores';
-  import TransactionForm from '$lib/components/domain/TransactionForm.svelte';
-  import GlassButton from '$lib/components/base/GlassButton.svelte';
-  import GlassCard from '$lib/components/base/GlassCard.svelte';
-  import type { Transaction, UpdateTransactionRequest } from '$lib/types';
+/**
+ * Edit Transaction Page
+ *
+ * Page for editing an existing transaction.
+ */
+
+import { onMount } from 'svelte';
+import { goto } from '$app/navigation';
+import { page } from '$app/stores';
+import { membersStore, transactionsStore } from '$lib/stores';
+import TransactionForm from '$lib/components/domain/TransactionForm.svelte';
+import GlassButton from '$lib/components/base/GlassButton.svelte';
+import GlassCard from '$lib/components/base/GlassCard.svelte';
+import Icon from '$lib/components/base/Icon.svelte';
+import type { Transaction, UpdateTransactionRequest } from '$lib/types';
   
   // Get transaction ID from URL
   const transactionId = $derived(parseInt($page.params.id));
@@ -112,7 +113,7 @@
   {:else if !transaction}
     <GlassCard variant="default" padding="xl" class="not-found-card">
       <div class="not-found-state">
-        <div class="not-found-icon">🔍</div>
+        <div class="not-found-icon"><Icon name="magnifying-glass" size="xl" /></div>
         <h3 class="not-found-title">Transaction not found</h3>
         <p class="not-found-text">The transaction you're looking for doesn't exist or has been deleted.</p>
         <GlassButton variant="primary" onclick={goBack}>

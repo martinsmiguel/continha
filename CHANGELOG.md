@@ -9,6 +9,70 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- **ADR-009: Flexible Navigation Architecture - "Jornada Fluida"** (2026-03-24)
+  - Nova arquitetura de navegacao com menu central (hub) e rotas desacopladas
+  - Fluxo Netflix-style: welcome -> launcher (seletor de perfis) -> menu
+  - App sempre inicia sem avatar selecionado (estado limpo)
+  - Usuario deve escolher perfil a cada sessao (nao restaura automaticamente)
+  - Tela de decisao pos-perfil (`/onboarding/decision`): escolher entre criar planner ou voltar ao menu
+  - Wizard desacoplado (`/wizard/create`): permite criar perfil e planner com opcao de pular
+  - Tela de convites (`/invite`): interface para aceitar convites de outros usuarios
+  - Fluxo flexivel: usuario pode participar de planners sem criar um proprio
+  - Botao "Pular por enquanto" no step 2 do wizard
+  - Navegacao livre: nao ha mais bloqueios obrigatorios entre estados
+  - Integracao com menu central: todas as telas podem voltar ao menu
+  - Menu atualizado com nova opcao "Sair do Perfil" (logout)
+  - Divisoria visual "Sessao" no menu separando funcionalidades de logout
+  - Guards de navegacao atualizados para fluxo Netflix
+  - Correcao bug navegacao: selecao de perfil agora navega corretamente para menu
+  - AvatarSelector: alterado de div para button para garantir click funcional
+  - Launcher: usa setTimeout para garantir atualizacao do store antes de navegar
+
+- **Onboarding Flow and App State Guards** (2026-03-21)
+  - **ADR-007: Onboarding Flow and App State Management**
+  - App states: FIRST_LAUNCH, NEEDS_AVATAR, NEEDS_PLANNER, READY
+  - Route guards enforce setup completion before dashboard access
+  - Automatic redirects based on current state
+  - Store: appState with guards (enforceAppState, getHomeRoute, etc.)
+  - Pages:
+    - /welcome: First-time welcome screen with app introduction
+    - /onboarding/avatar: Create first avatar (step 1)
+    - /onboarding/planner: Create first planner (step 2)
+  - Onboarding progress indicator (1/2, 2/2)
+  - Form validation and error handling
+  - Auto-select created avatar and planner
+  - Flow: welcome → onboarding/avatar → onboarding/planner → dashboard
+
+- **Avatar CRUD with Soft Delete** (2026-03-21)
+  - Avatar interface: Added isArchived, archivedAt fields
+  - Soft delete (archive) instead of hard delete
+  - New methods:
+    - archive(): Marks avatar as archived
+    - restore(): Unarchives an avatar
+    - hardDelete(): Permanently deletes (admin only)
+  - Derived stores:
+    - activeAvatars: Non-archived avatars only
+    - archivedAvatars: Archived avatars only
+  - avatarsCount: Total count (all avatars)
+
+- **Navigation Flow: Avatar -> Planner Selection** (2026-03-21)
+  - Types: Avatar, Planner, PlannerPreview, AppSession, AppState
+  - Stores: avatarStore, plannerStore with localStorage persistence
+  - Components:
+    - AvatarSelector: Grid selection with create/edit/delete/archive
+    - PlannerCard: Save file card with data preview
+    - SidebarNavigation: Collapsible sidebar navigation
+  - Pages:
+    - /launcher: Avatar selection screen (shows active avatars)
+    - /planner-select: Planner selection screen
+  - Flow: launcher → planner-select → dashboard (current)
+
+- **ADR-005 Update: Liquid Glass Material System** (2026-03-21)
+  - Material system with 5 glass depth levels (ultraThin to ultraThick)
+  - Depth shadow system (depth1-3) for visual hierarchy
+  - New border radius tokens: xl (24px), 2xl (32px)
+  - Expanded component documentation for navigation flow
+
 - Initial Tauri 2.0 + SvelteKit project structure
 - Documentation system with GUARDRAILS, ADRs, and templates
 - Validation scripts in dev-tools/scripts/

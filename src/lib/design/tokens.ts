@@ -37,10 +37,17 @@ export const colors = {
     dangerGlow: 'rgba(248, 113, 113, 0.3)',
   },
 
-  // Surface colors (glassmorphism)
+  // Surface colors (glassmorphism) - Material System
   surface: {
     background: '#0A0A0F',
     backgroundGradient: 'linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(20, 184, 166, 0.08) 100%)',
+    // Material system (5 depth levels)
+    ultraThin: 'rgba(255, 255, 255, 0.03)',
+    thin: 'rgba(255, 255, 255, 0.05)',
+    regular: 'rgba(255, 255, 255, 0.08)',
+    thick: 'rgba(255, 255, 255, 0.12)',
+    ultraThick: 'rgba(255, 255, 255, 0.18)',
+    // Legacy aliases
     glass: 'rgba(255, 255, 255, 0.05)',
     glassElevated: 'rgba(255, 255, 255, 0.08)',
     glassHighlight: 'rgba(255, 255, 255, 0.12)',
@@ -150,7 +157,14 @@ export const effects = {
     md: '12px',
     lg: '16px',
     xl: '24px',
+    '2xl': '32px',
     full: '9999px',
+  },
+
+  shadow: {
+    depth1: '0 2px 8px rgba(0, 0, 0, 0.2)',
+    depth2: '0 4px 16px rgba(0, 0, 0, 0.3)',
+    depth3: '0 8px 32px rgba(0, 0, 0, 0.4)',
   },
 };
 
@@ -195,6 +209,7 @@ export const components = {
     sm: '32px',
     md: '48px',
     lg: '64px',
+    xl: '96px', // Para tela de seleção
   },
 };
 

@@ -1,6 +1,6 @@
 use chrono::NaiveDate;
 
-use crate::commands::member_cmds::{AppState, CommandError};
+use crate::commands::member_cmds::CommandError;
 use crate::engine::{
     LiquidityCalculator, LiquidityState, TransactionProcessor, TransactionValidator,
 };
@@ -8,6 +8,7 @@ use crate::models::{
     MemberId, PaymentMethod, Transaction, TransactionId, TransactionStatus, TransactionType,
 };
 use crate::repositories::TransactionRepository;
+use crate::AppState;
 use serde::{Deserialize, Serialize};
 use tauri::State;
 

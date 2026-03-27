@@ -6,19 +6,25 @@
    * Features: Balance cards, recent transactions, quick actions.
    */
   
-  import { onMount } from 'svelte';
-  import { goto } from '$app/navigation';
-  import { tokens } from '$lib/design/tokens';
-  import { transactionsStore, membersStore, totalBalance } from '$lib/stores';
-  import GlassCard from '$lib/components/base/GlassCard.svelte';
-  import GlassButton from '$lib/components/base/GlassButton.svelte';
-  import BalanceCard from '$lib/components/domain/BalanceCard.svelte';
-  import TransactionItem from '$lib/components/domain/TransactionItem.svelte';
-  import MemberAvatar from '$lib/components/domain/MemberAvatar.svelte';
-  import type { TransactionDisplay } from '$lib/types';
+import { onMount } from 'svelte';
+import { goto } from '$app/navigation';
+import { tokens } from '$lib/design/tokens';
+import { transactionsStore, membersStore, totalBalance, plannerStore } from '$lib/stores';
+import GlassCard from '$lib/components/base/GlassCard.svelte';
+import GlassButton from '$lib/components/base/GlassButton.svelte';
+import BalanceCard from '$lib/components/domain/BalanceCard.svelte';
+import TransactionItem from '$lib/components/domain/TransactionItem.svelte';
+import MemberAvatar from '$lib/components/domain/MemberAvatar.svelte';
+import type { TransactionDisplay } from '$lib/types';
   
   // Load data on mount
   onMount(() => {
+    // ADR-009: Dashboard só acessível com planner selecionado
+    if (!plannerStore.selectedPlanner) {
+      goto('/menu');
+      return;
+    }
+
     transactionsStore.loadAll();
     membersStore.loadAll();
   });

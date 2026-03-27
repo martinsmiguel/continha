@@ -3,6 +3,7 @@ id: ADR-005
 title: Liquid Glass UI Design System
 status: accepted
 created: 2026-03-20
+last_updated: 2026-03-21
 author: Miguel Martins
 language: pt
 supersedes: []
@@ -42,13 +43,32 @@ Adotamos um Design System baseado em **Glassmorphism** com tema escuro permanent
 - **Texto Secundário**: `rgba(255, 255, 255, 0.6)` - Descrições, metadados
 - **Texto Terciário**: `rgba(255, 255, 255, 0.4)` - Placeholders, desabilitados
 
-#### 1.2 Efeitos Visuais
+#### 1.2 Efeitos Visuais - Sistema de Glass em Camadas
+
+Inspirado no Apple Liquid Glass, adotamos um sistema de materials com níveis de profundidade:
+
+**Material System (Glass Layers):**
+- **Ultra Thin**: `rgba(255, 255, 255, 0.03)` - Fundo de tela, layers mais profundos
+- **Thin**: `rgba(255, 255, 255, 0.05)` - Cards normais, containers base
+- **Regular**: `rgba(255, 255, 255, 0.08)` - Cards elevados, elementos em foco
+- **Thick**: `rgba(255, 255, 255, 0.12)` - Modais, overlays, menus
+- **Ultra Thick**: `rgba(255, 255, 255, 0.18)` - Destaques máximos, seções críticas
+
+**Blur Levels:**
+- `blur(8px)` - Elementos sutis, bordas de containers
+- `blur(20px)` - Padrão para cards e superfícies
+- `blur(40px)` - Modais, menus overlay, background de diálogos
+
+**Sombras de Profundidade:**
+- **Depth 1**: `0 2px 8px rgba(0, 0, 0, 0.2)` - Elementos base
+- **Depth 2**: `0 4px 16px rgba(0, 0, 0, 0.3)` - Cards elevados
+- **Depth 3**: `0 8px 32px rgba(0, 0, 0, 0.4)` - Modais, overlays
 
 **Glassmorphism:**
 - Backdrop blur: `blur(20px)` em containers
-- Transparência variável: 5% a 12% de opacidade branca
-- Bordas arredondadas: `border-radius: 16px` (cards), `12px` (botões)
-- Sombras sutis: `box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3)`
+- Transparência variável: 3% a 18% de opacidade branca (material system)
+- Bordas arredondadas: `8px` (botões), `12px` (inputs), `16px` (cards), `24px` (modais), `32px` (tela cheia)
+- Sombras de profundidade por hierarquia visual
 
 **Gradientes:**
 - Gradiente de fundo: `linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(20, 184, 166, 0.1))`
@@ -128,6 +148,42 @@ Adotamos um Design System baseado em **Glassmorphism** com tema escuro permanent
 - Usado para status "Líquido", "Pendente"
 - Background com gradiente
 
+#### 2.3 Novos Componentes para Fluxo Avatar -> Planner
+
+**AvatarSelector:**
+- Componente para seleção de avatar/perfil do usuário
+- Material: Ultra Thick glass para cards selecionáveis
+- Tamanhos: `xl` (96px) para tela de seleção, `lg` (64px) para header
+- Estados: default, hover, selected (ring de destaque violeta #7C3AED)
+- Badge de ações: editar, excluir, adicionar novo
+- Animação: scale(1.05) no hover, glow sutil no selected
+
+**PlannerCard:**
+- Card de "save file" para seleção de planner (.planner)
+- Layout horizontal: thumbnail (64x64) + informações
+- Material: Thick glass
+- Preview: saldo atual, número de membros, data do último acesso
+- Ações: abrir (primário), exportar, deletar (com confirmação)
+- Estados: empty (novo), populated (com dados), loading
+- Hover: elevação + border glow violet
+
+**SidebarNavigation:**
+- Navegação lateral estilo VS Code / macOS
+- Material: Regular glass
+- Seções: Dashboard, Transações, Metas, Membros, Configurações
+- Ícones SF Pro style, monocromáticos
+- Badge de notificações em vermelho
+- Colapsável: ícone only ou ícone + texto
+- Item ativo: border-left violet + background Thick
+
+**MenuOverlay:**
+- Menu estilo "pause" de jogos / overlay da Apple
+- Material: Ultra Thick glass + blur(40px)
+- Posicionamento: centralizado ou lateral
+- Animação: fade-in + scale desde origem
+- Itens em grid ou lista vertical
+- Fundo: backdrop blur intenso do conteúdo atrás
+
 ### 3. Estrutura de Arquivos
 
 ```
@@ -141,10 +197,17 @@ src/lib/
 │   │   ├── GlassInput.svelte
 │   │   ├── GlassSelect.svelte
 │   │   └── LiquidBadge.svelte
-│   └── domain/                # Componentes específicos do domínio
-│       ├── BalanceCard.svelte
-│       ├── TransactionItem.svelte
-│       └── MemberAvatar.svelte
+  │ ├── domain/                       # Componentes específicos do domínio
+  │ │   ├── BalanceCard.svelte
+  │ │   ├── TransactionItem.svelte
+  │ │   ├── MemberAvatar.svelte
+  │ │   ├── TransactionForm.svelte
+  │ │   ├── AvatarSelector.svelte     # [NOVO] Seleção de avatar/perfil
+  │ │   ├── PlannerCard.svelte        # [NOVO] Card de save file
+  │ │   └── SidebarNavigation.svelte  # [NOVO] Navegação lateral
+  │ └── layout/
+  │     ├── MenuOverlay.svelte        # [NOVO] Menu overlay estilo pause
+  │     └── AppHeader.svelte          # [NOVO] Header global
 ├── stores/
 │   ├── transactions.ts        # Store de transações
 │   └── members.ts            # Store de membros
@@ -233,11 +296,26 @@ export const effects = {
   },
   transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
   borderRadius: {
-    sm: '8px',
-    md: '12px',
-    lg: '16px',
-    full: '9999px',
+    sm: '8px',      // Botões, badges
+    md: '12px',     // Inputs, cards pequenos
+    lg: '16px',     // Cards padrão
+    xl: '24px',     // Modais
+    '2xl': '32px',  // Telas cheias
+    full: '9999px', // Círculos
   },
+  shadow: {
+    depth1: '0 2px 8px rgba(0, 0, 0, 0.2)',
+    depth2: '0 4px 16px rgba(0, 0, 0, 0.3)',
+    depth3: '0 8px 32px rgba(0, 0, 0, 0.4)',
+  },
+};
+
+export const materials = {
+  ultraThin: 'rgba(255, 255, 255, 0.03)',
+  thin: 'rgba(255, 255, 255, 0.05)',
+  regular: 'rgba(255, 255, 255, 0.08)',
+  thick: 'rgba(255, 255, 255, 0.12)',
+  ultraThick: 'rgba(255, 255, 255, 0.18)',
 };
 ```
 
@@ -316,9 +394,25 @@ module.exports = {
 ### Sistema de Cores Claras
 - **Rejeitada**: Modo escuro é padrão moderno para apps desktop financeiros
 
+## Atualizações
+
+### 2026-03-21 - Sistema de Materials e Componentes de Navegação
+
+**Adições:**
+- Material System com 5 níveis de profundidade glass
+- Novos componentes: AvatarSelector, PlannerCard, SidebarNavigation, MenuOverlay
+- Tokens de sombra com sistema de profundidade (depth1-3)
+- Border radius expandido: xl (24px), 2xl (32px)
+- Documentação de componentes para fluxo Avatar -> Planner
+
+**Racional:**
+Navegação de jogos (Minecraft, RPGs) + IDEs (VS Code) requer componentes de seleção hierárquica. Sistema de materials permite hierarquia visual clara entre telas (ultraThin) e modais (ultraThick).
+
 ## Referências
 
 - [Apple Design Resources](https://developer.apple.com/design/resources/)
+- [Apple Human Interface Guidelines - Materials](https://developer.apple.com/design/human-interface-guidelines/materials)
+- [Apple Human Interface Guidelines - Typography](https://developer.apple.com/design/human-interface-guidelines/typography)
 - [Glassmorphism CSS Generator](https://glassmorphism.com/)
 - [ADR-001](001-transaction-schema-and-engine.md) - Arquitetura de componentes
 - [GUARDRAILS.md](../GUARDRAILS.md) - G-STYLE-01 (sem emojis)
@@ -326,4 +420,5 @@ module.exports = {
 ---
 
 **Status:** Accepted
-**Data:** 2026-03-20
+**Criado:** 2026-03-20
+**Atualizado:** 2026-03-21

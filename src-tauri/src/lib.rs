@@ -3,6 +3,7 @@ use std::path::Path;
 // Re-export modules for testing and internal use
 pub mod commands;
 pub mod engine;
+pub mod mocks;
 pub mod models;
 pub mod repositories;
 
@@ -37,21 +38,146 @@ impl AppState {
             db: std::sync::Mutex::new(db),
         })
     }
-}
 
-/// Initializes the database on app startup
-fn init_database(app_handle: &tauri::AppHandle) -> Result<(), Box<dyn std::error::Error>> {
-    // Get app data directory
-    let app_dir = app_handle.path().app_data_dir()?;
-    std::fs::create_dir_all(&app_dir)?;
+  /// Reloads the database connection with a new path
+  /// This is used when switching between planners
+  pub fn reload_db(&self, db_path: &Path) -> Result<(), String> {
+    let mut db = self.db.lock().map_err(|_| "Failed to acquire database lock".to_string())?;
+    db.close().map_err(|e| format!("Failed to close database: {}", e))?;
+    db.connect(db_path).map_err(|e| format!("Failed to connect to database: {}", e))?;
+    db.run_migrations().map_err(|e| format!("Failed to run migrations: {}", e))?;
 
-    let db_path = app_dir.join("continha.db");
-
-    // Initialize app state
-    let state = AppState::new(&db_path)?;
-    app_handle.manage(state);
+    println!("Reloaded database connection: {:?}", db_path);
 
     Ok(())
+  }
+}
+
+/// Initializes the app state without a database
+/// The database will be loaded when a planner is selected
+fn init_app_state(app_handle: &tauri::AppHandle) -> Result<(), Box<dyn std::error::Error>> {
+    println!("Initializing app state...");
+
+    // Create empty database (not connected)
+    let db = Database::new();
+    let state = AppState {
+        db: std::sync::Mutex::new(db),
+    };
+    
+    app_handle.manage(state);
+    
+    println!("App state initialized. No database loaded yet.");
+    
+    Ok(())
+}
+
+/// Loads mock data for testing into a specific planner
+/// This should be called after a planner is created
+#[cfg(debug_assertions)]
+pub fn load_mock_data_into_planner(db: &mut repositories::Database) -> Result<(), Box<dyn std::error::Error>> {
+  use repositories::{MemberRepository, TransactionRepository};
+  use models::{TransactionType, TransactionStatus, Transaction, Member};
+  use mocks::transactions::{get_mock_members, get_mock_transactions};
+  use chrono::NaiveDate;
+
+  println!("Loading mock data into planner...");
+
+  // Check if we already have members
+  {
+    let member_repo = MemberRepository::new(db);
+    let existing_members = member_repo.find_all()?;
+    if !existing_members.is_empty() {
+      println!("Mock data already loaded, skipping...");
+      return Ok(());
+    }
+  }
+
+  // Create members
+  let mock_members = get_mock_members();
+  for member_req in &mock_members {
+    let member = if let Some(email) = member_req.email {
+      Member::with_email(member_req.name, email)
+    } else {
+      Member::new(member_req.name)
+    };
+    let mut member_repo = MemberRepository::new(db);
+    let member_id = member_repo.create(&member)?;
+    println!("Created mock member: {} (ID: {})", member_req.name, member_id);
+  }
+
+  // Reload to get the IDs
+  let members = {
+    let member_repo = MemberRepository::new(db);
+    member_repo.find_all()?
+  };
+
+  // Create transactions
+  let mock_transactions = get_mock_transactions();
+  for tx_req in &mock_transactions {
+    // Adjust payer_id to use the first member
+    let payer_id = members.first().map(|m| m.id).unwrap_or(1);
+    let payee_id = tx_req.payee_id.map(|_| {
+      members.get(1).map(|m| m.id).unwrap_or(1)
+    });
+
+    // Parse transaction type
+    let tx_type = match tx_req.transaction_type {
+      "income" => TransactionType::Income,
+      "transfer" => TransactionType::Transfer,
+      _ => TransactionType::Expense,
+    };
+
+    // Parse transaction date
+    let tx_date = NaiveDate::parse_from_str(tx_req.transaction_date, "%Y-%m-%d")
+      .unwrap_or_else(|_| chrono::Local::now().naive_local().date());
+
+    // Parse status
+    let _status = tx_req.status.map_or(TransactionStatus::Confirmed, |s| match s {
+      "pending" => TransactionStatus::Pending,
+      "cancelled" => TransactionStatus::Cancelled,
+      _ => TransactionStatus::Confirmed,
+    });
+
+    // Create transaction using the constructor
+    let transaction = match tx_type {
+      TransactionType::Income => Transaction::income(
+        tx_req.description,
+        tx_req.amount_cents,
+        payer_id,
+        tx_date,
+        "mock"
+      ),
+      TransactionType::Transfer => Transaction::transfer(
+        tx_req.description,
+        tx_req.amount_cents,
+        payer_id,
+        payee_id.unwrap_or(1),
+        tx_date,
+        "mock"
+      ),
+      _ => Transaction::expense(
+        tx_req.description,
+        tx_req.amount_cents,
+        payer_id,
+        tx_date,
+        "mock"
+      ),
+    };
+
+    let mut tx_repo = TransactionRepository::new(db);
+    let tx_id = tx_repo.create(&transaction)?;
+
+    println!(
+      "Created mock transaction: {} (ID: {})",
+      tx_req.description, tx_id
+    );
+  }
+
+  println!("Mock data loaded successfully!");
+  println!(" - {} members created", mock_members.len());
+  println!(" - {} transactions created", mock_transactions.len());
+
+  Ok(())
 }
 
 #[tauri::command]
@@ -59,17 +185,50 @@ fn greet(name: &str) -> String {
     format!("Hello, {}! You've been greeted from Rust!", name)
 }
 
+/// Checks if database is connected, returns error if not
+#[allow(dead_code)]
+fn check_db_connected(db: &repositories::Database) -> Result<(), commands::member_cmds::CommandError> {
+    if !db.is_connected() {
+        return Err(commands::member_cmds::CommandError {
+            message: "No database loaded. Please select a planner first.".to_string(),
+            code: "NO_DATABASE".to_string(),
+        });
+    }
+    Ok(())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
-        .plugin(tauri_plugin_opener::init())
-        .setup(|app| {
-            // Initialize database on startup
-            init_database(&app.app_handle())?;
-            Ok(())
-        })
-        .invoke_handler(tauri::generate_handler![
+    .plugin(tauri_plugin_opener::init())
+    .setup(|app| {
+        // Initialize app state without database
+        // Database will be loaded when a planner is selected
+        init_app_state(&app.app_handle())?;
+        Ok(())
+    })
+.invoke_handler(tauri::generate_handler![
             greet,
+            // Planner commands
+            commands::create_planner,
+            commands::load_planner_db,
+            commands::list_planners,
+            commands::delete_planner,
+            commands::restore_planner,
+            commands::hard_delete_planner,
+            commands::update_planner_metadata,
+            // Planner member commands (ADR-008)
+            commands::get_planner_members,
+            commands::get_active_planner_members,
+            commands::invite_member,
+            commands::accept_invitation,
+            commands::revoke_invitation,
+            commands::remove_member_from_planner,
+            commands::update_member_role,
+            commands::has_permission,
+            commands::is_planner_owner,
+            commands::get_pending_invitations,
+            commands::get_sent_invitations,
             // Member commands
             commands::create_member,
             commands::get_member,
@@ -104,8 +263,8 @@ pub fn run() {
             commands::list_contributions,
             commands::get_goal_progress,
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running tauri application");
+    .run(tauri::generate_context!())
+    .expect("error while running tauri application");
 }
 
 #[cfg(test)]

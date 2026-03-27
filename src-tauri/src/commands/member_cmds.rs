@@ -1,12 +1,8 @@
 use crate::models::{Member, MemberId};
 use crate::repositories::{Database, MemberRepository};
+use crate::AppState;
 use serde::{Deserialize, Serialize};
 use tauri::State;
-
-/// Shared application state containing the database connection
-pub struct AppState {
-    pub db: std::sync::Mutex<Database>,
-}
 
 /// Error response for commands
 #[derive(Debug, Clone, Serialize)]

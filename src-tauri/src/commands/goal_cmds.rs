@@ -1,11 +1,12 @@
 use chrono::NaiveDate;
 
-use crate::commands::member_cmds::{AppState, CommandError};
+use crate::commands::member_cmds::CommandError;
 use crate::models::{
     ContributionId, Goal, GoalCategory, GoalContribution, GoalId, GoalProgress, GoalStatus,
     MemberId, TransactionId,
 };
 use crate::repositories::{GoalContributionRepository, GoalRepository};
+use crate::AppState;
 use serde::{Deserialize, Serialize};
 use tauri::State;
 

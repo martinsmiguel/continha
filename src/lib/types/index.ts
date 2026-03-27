@@ -215,3 +215,83 @@ export interface ApiError {
 export type ApiResult<T> =
   | { success: true; data: T }
   | { success: false; error: ApiError };
+
+// =============================================================================
+// APP TYPES - Avatar and Planner Management
+// =============================================================================
+
+export type AvatarId = string;
+export type PlannerId = string;
+
+export interface Avatar {
+  id: AvatarId;
+  name: string;
+  email: string | null;
+  color: string; // hex color for avatar background
+  initials: string;
+  imageUrl: string | null;
+  isArchived: boolean; // Soft delete flag
+  createdAt: string; // ISO 8601
+  lastAccessedAt: string; // ISO 8601
+  archivedAt: string | null; // ISO 8601, null if not archived
+}
+
+export interface CreateAvatarRequest {
+  name: string;
+  email?: string;
+  color?: string;
+  imageUrl?: string;
+  isArchived?: boolean;
+}
+
+export interface UpdateAvatarRequest {
+  id: AvatarId;
+  name?: string;
+  email?: string | null;
+  color?: string;
+  imageUrl?: string | null;
+}
+
+export interface Planner {
+  id: PlannerId;
+  name: string;
+  filePath: string;
+  avatarId: AvatarId;
+  totalBalance: number;
+  memberCount: number;
+  transactionCount: number;
+  lastAccessedAt: string; // ISO 8601
+  createdAt: string; // ISO 8601
+  isLoaded: boolean;
+}
+
+export interface PlannerPreview {
+  id: PlannerId;
+  name: string;
+  totalBalance: number;
+  memberCount: number;
+  transactionCount: number;
+  lastAccessedAt: string;
+}
+
+export interface CreatePlannerRequest {
+  name: string;
+  avatarId: AvatarId;
+}
+
+export interface UpdatePlannerRequest {
+  id: PlannerId;
+  name?: string;
+}
+
+// =============================================================================
+// APP STATE TYPES
+// =============================================================================
+
+export interface AppSession {
+  currentAvatar: Avatar | null;
+  currentPlanner: Planner | null;
+  isAuthenticated: boolean;
+}
+
+export type AppView = 'launcher' | 'planner-select' | 'dashboard';

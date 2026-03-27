@@ -58,7 +58,17 @@ impl Database {
         self.connection.as_mut().ok_or(DatabaseError::NotConnected)
     }
 
-    /// Closes the current connection
+    /// Closes the current connection gracefully
+    pub fn close(&mut self) -> Result<(), DatabaseError> {
+        if let Some(conn) = self.connection.take() {
+            // Connection is automatically closed when dropped
+            // But we can ensure any pending operations complete
+            drop(conn);
+        }
+        Ok(())
+    }
+
+    /// Closes the current connection (alias for close)
     pub fn disconnect(&mut self) {
         self.connection = None;
     }
@@ -189,19 +199,110 @@ impl Database {
         [],
     )?;
 
-        // Create schema_migrations table to track migrations
+        // Create planner_members table (Migration 008)
         conn.execute(
-            "CREATE TABLE IF NOT EXISTS schema_migrations (
-        version INTEGER PRIMARY KEY,
-        applied_at TEXT NOT NULL
-    )",
+            "CREATE TABLE IF NOT EXISTS planner_members (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                planner_id INTEGER NOT NULL,
+                member_id INTEGER NOT NULL REFERENCES members(id) ON DELETE CASCADE,
+                role TEXT NOT NULL DEFAULT 'member' CHECK(role IN ('owner', 'admin', 'member')),
+                can_create_transactions BOOLEAN NOT NULL DEFAULT 1,
+                can_edit_transactions BOOLEAN NOT NULL DEFAULT 0,
+                can_delete_transactions BOOLEAN NOT NULL DEFAULT 0,
+                can_view_financials BOOLEAN NOT NULL DEFAULT 1,
+                can_invite_members BOOLEAN NOT NULL DEFAULT 0,
+                is_active BOOLEAN NOT NULL DEFAULT 0,
+                invited_by_member_id INTEGER REFERENCES members(id),
+                invited_at TEXT NOT NULL,
+                accepted_at TEXT,
+                accepted_by_member_id INTEGER REFERENCES members(id),
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL,
+                UNIQUE(planner_id, member_id)
+            )",
             [],
         )?;
 
-        // Record this migration
+        // Create indexes for planner_members
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_planner_members_planner ON planner_members(planner_id)",
+            [],
+        )?;
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_planner_members_member ON planner_members(member_id)",
+            [],
+        )?;
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_planner_members_role ON planner_members(role)",
+            [],
+        )?;
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_planner_members_active ON planner_members(is_active)",
+            [],
+        )?;
+
+        // Create invitations table (Migration 008)
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS invitations (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                planner_id INTEGER NOT NULL,
+                sender_member_id INTEGER NOT NULL REFERENCES members(id),
+                recipient_member_id INTEGER REFERENCES members(id),
+                token TEXT NOT NULL UNIQUE,
+                email TEXT,
+                message TEXT,
+                role TEXT NOT NULL DEFAULT 'member' CHECK(role IN ('owner', 'admin', 'member')),
+                status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending', 'accepted', 'expired', 'cancelled')),
+                attempts_count INTEGER DEFAULT 0,
+                created_at TEXT NOT NULL,
+                expires_at TEXT NOT NULL,
+                sent_at TEXT,
+                accepted_at TEXT,
+                cancelled_at TEXT,
+                UNIQUE(planner_id, recipient_member_id, role)
+            )",
+            [],
+        )?;
+
+        // Create indexes for invitations
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_invitations_planner ON invitations(planner_id)",
+            [],
+        )?;
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_invitations_token ON invitations(token)",
+            [],
+        )?;
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_invitations_sender ON invitations(sender_member_id)",
+            [],
+        )?;
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_invitations_recipient ON invitations(recipient_member_id)",
+            [],
+        )?;
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_invitations_status ON invitations(status)",
+            [],
+        )?;
+
+        // Create schema_migrations table to track migrations
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS schema_migrations (
+                version INTEGER PRIMARY KEY,
+                applied_at TEXT NOT NULL
+            )",
+            [],
+        )?;
+
+        // Record migrations
         let now = chrono::Utc::now().to_rfc3339();
         let _ = conn.execute(
             "INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (1, ?1)",
+            [&now],
+        );
+        let _ = conn.execute(
+            "INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (8, ?1)",
             [&now],
         );
 
@@ -292,8 +393,8 @@ mod tests {
         // Run migrations
         db.run_migrations().unwrap();
 
-        // Should be at version 1
-        assert_eq!(db.schema_version().unwrap(), 1);
+        // Should be at version 8 (includes migration 008)
+        assert_eq!(db.schema_version().unwrap(), 8);
 
         // Tables should exist
         let conn = db.connection().unwrap();

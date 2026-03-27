@@ -5,24 +5,50 @@
    * Page for creating a new transaction.
    */
   
-  import { onMount } from 'svelte';
-  import { goto } from '$app/navigation';
-  import { membersStore, transactionsStore } from '$lib/stores';
-  import TransactionForm from '$lib/components/domain/TransactionForm.svelte';
-  import GlassButton from '$lib/components/base/GlassButton.svelte';
-  import type { CreateTransactionRequest } from '$lib/types';
-  
-  // Load members on mount
-  onMount(() => {
-    membersStore.loadAll();
-  });
-  
-  async function handleSubmit(data: CreateTransactionRequest) {
-    const transaction = await transactionsStore.create(data);
-    if (transaction) {
-      goto('/transactions');
+import { onMount } from 'svelte';
+import { goto } from '$app/navigation';
+import { membersStore, transactionsStore } from '$lib/stores';
+import TransactionForm from '$lib/components/domain/TransactionForm.svelte';
+import GlassButton from '$lib/components/base/GlassButton.svelte';
+import type { CreateTransactionRequest, UpdateTransactionRequest } from '$lib/types';
+
+// Load members on mount and create default member if needed
+onMount(async () => {
+    console.log('Loading members...');
+    await membersStore.loadAll();
+    console.log('Members loaded:', $membersStore.members);
+    
+    // If no members exist, create one from current avatar
+    if ($membersStore.members.length === 0) {
+        console.log('No members found, creating default member...');
+        // Get avatar info from localStorage
+        const stored = localStorage.getItem('continha_avatars');
+        const selectedId = localStorage.getItem('continha_selected_avatar');
+        if (stored && selectedId) {
+            const avatars = JSON.parse(stored);
+            const avatar = avatars.find((a: { id: string }) => a.id === selectedId);
+            if (avatar) {
+                console.log('Creating member from avatar:', avatar.name);
+                await membersStore.create({
+                    name: avatar.name,
+                    email: avatar.email || '',
+                });
+                // Reload members
+                await membersStore.loadAll();
+                console.log('Member created, new members list:', $membersStore.members);
+            }
+        }
     }
-  }
+});
+  
+async function handleSubmit(data: CreateTransactionRequest | UpdateTransactionRequest) {
+    // This is a new transaction page, so data is always CreateTransactionRequest
+    const createData = data as CreateTransactionRequest;
+    const transaction = await transactionsStore.create(createData);
+    if (transaction) {
+        goto('/transactions');
+    }
+}
   
   function handleCancel() {
     goto('/transactions');
