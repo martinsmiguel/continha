@@ -15,7 +15,7 @@ export function usePlanner() {
   const loadByAvatar = usePlannerStore(state => state.loadByAvatar)
   const create = usePlannerStore(state => state.create)
   const select = usePlannerStore(state => state.select)
-  const delete: (id: string) => Promise<boolean> = usePlannerStore(state => state.delete)
+  const deletePlanner: (id: string) => Promise<boolean> = usePlannerStore(state => state.delete)
   const unload = usePlannerStore(state => state.unload)
   const loadSelected = usePlannerStore(state => state.loadSelected)
   const clearError = usePlannerStore(state => state.clearError)
@@ -30,7 +30,7 @@ export function usePlanner() {
     loadByAvatar,
     create,
     select,
-    delete,
+    deletePlanner,
     unload,
     loadSelected,
     clearError,

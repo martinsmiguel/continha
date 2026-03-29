@@ -78,7 +78,7 @@ function generateAvatarColor(name: string): string {
 
 export const useAvatarStore = create<AvatarStore>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       ...initialState,
 
       loadAll: async () => {

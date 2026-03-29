@@ -5,6 +5,7 @@
  */
 
 import { useAppStore } from '../stores/app-store'
+import type { AppState } from '../stores/app-store'
 
 export function useApp() {
   const current = useAppStore(state => state.current)
@@ -28,7 +29,7 @@ export function useApp() {
   }
 }
 
-export function useAppState() {
+export function useAppState(): AppState {
   return useAppStore(state => state.current)
 }
 

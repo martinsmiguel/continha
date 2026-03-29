@@ -29,7 +29,7 @@ export type AppState = 'LOADING' | 'FIRST_LAUNCH' | 'NEEDS_AVATAR' | 'NEEDS_PLAN
 // STATE
 // =============================================================================
 
-interface AppState {
+interface AppStateData {
   current: AppState
 }
 
@@ -43,7 +43,7 @@ interface AppActions {
   getStateDescription: () => string
 }
 
-type AppStore = AppState & AppActions
+type AppStore = AppStateData & AppActions
 
 // =============================================================================
 // CONSTANTS
@@ -57,10 +57,8 @@ const ONBOARDING_ONLY_ROUTES = ['/welcome', '/launcher', '/planner-select']
 // STORE
 // =============================================================================
 
-export const useAppStore = create<AppStore>((set, get) => ({
-  current: 'LOADING',
-
-  getCurrentState: () => {
+export const useAppStore = create<AppStore>(() => {
+  const getCurrentState = (): AppState => {
     const avatarState = useAvatarStore.getState()
     const plannerState = usePlannerStore.getState()
 
@@ -81,96 +79,102 @@ export const useAppStore = create<AppStore>((set, get) => ({
     }
 
     return 'READY'
-  },
+  }
 
-  getHomeRoute: () => {
-    const state = get().getCurrentState()
+  return {
+    current: getCurrentState(),
 
-    switch (state) {
-      case 'FIRST_LAUNCH':
-        return '/welcome'
-      case 'NEEDS_AVATAR':
-        return '/profiles'
-      case 'NEEDS_PLANNER':
-        return '/menu'
-      case 'READY':
-        return '/'
-      default:
-        return '/welcome'
-    }
-  },
+    getCurrentState,
 
-  enforceAppState: (targetPath: string) => {
-    const currentState = get().getCurrentState()
+    getHomeRoute: () => {
+      const state = getCurrentState()
 
-    if (currentState === 'LOADING') {
-      return null
-    }
-
-    if (targetPath === '/welcome' || targetPath === '/launcher') {
-      return null
-    }
-
-    if (targetPath === '/menu' && (currentState === 'NEEDS_AVATAR' || currentState === 'FIRST_LAUNCH')) {
-      return '/profiles'
-    }
-
-    if (targetPath === '/' && currentState !== 'READY') {
-      return '/menu'
-    }
-
-    if (targetPath === '/menu') {
-      if (currentState === 'FIRST_LAUNCH') {
-        return '/launcher'
+      switch (state) {
+        case 'FIRST_LAUNCH':
+          return '/welcome'
+        case 'NEEDS_AVATAR':
+          return '/profiles'
+        case 'NEEDS_PLANNER':
+          return '/menu'
+        case 'READY':
+          return '/'
+        default:
+          return '/welcome'
       }
+    },
+
+    enforceAppState: (targetPath: string) => {
+      const currentState = getCurrentState()
+
+      if (currentState === 'LOADING') {
+        return null
+      }
+
+      if (targetPath === '/welcome' || targetPath === '/launcher') {
+        return null
+      }
+
+      if (targetPath === '/menu' && (currentState === 'NEEDS_AVATAR' || currentState === 'FIRST_LAUNCH')) {
+        return '/profiles'
+      }
+
+      if (targetPath === '/' && currentState !== 'READY') {
+        return '/menu'
+      }
+
+      if (targetPath === '/menu') {
+        if (currentState === 'FIRST_LAUNCH') {
+          return '/launcher'
+        }
+        return null
+      }
+
       return null
-    }
+    },
 
-    return null
-  },
+    isPublicRoute: (path: string) => {
+      return PUBLIC_ROUTES.some((route) => path.startsWith(route))
+    },
 
-  isPublicRoute: (path: string) => {
-    return PUBLIC_ROUTES.some((route) => path.startsWith(route))
-  },
+    isOnboardingOnlyRoute: (path: string) => {
+      return ONBOARDING_ONLY_ROUTES.some((route) => route === path)
+    },
 
-  isOnboardingOnlyRoute: (path: string) => {
-    return ONBOARDING_ONLY_ROUTES.some((route) => route === path)
-  },
+    getNextStepSuggestion: () => {
+      const state = getCurrentState()
 
-  getNextStepSuggestion: () => {
-    const state = get().getCurrentState()
+      switch (state) {
+        case 'FIRST_LAUNCH':
+          return { label: 'Começar', route: '/onboarding/avatar' }
+        case 'NEEDS_AVATAR':
+          return { label: 'Selecionar Perfil', route: '/profiles' }
+        case 'NEEDS_PLANNER':
+          return { label: 'Selecionar Planner', route: '/planners' }
+        case 'READY':
+          return null
+        default:
+          return null
+      }
+    },
 
-    switch (state) {
-      case 'FIRST_LAUNCH':
-        return { label: 'Começar', route: '/onboarding/avatar' }
-      case 'NEEDS_AVATAR':
-        return { label: 'Selecionar Perfil', route: '/profiles' }
-      case 'NEEDS_PLANNER':
-        return { label: 'Selecionar Planner', route: '/planners' }
-      case 'READY':
-        return null
-      default:
-        return null
-    }
-  },
+    getStateDescription: () => {
+      const state = getCurrentState()
 
-  getStateDescription: () => {
-    const state = get().getCurrentState()
-
-    switch (state) {
-      case 'FIRST_LAUNCH':
-        return 'Bem-vindo! Vamos configurar seu perfil.'
-      case 'NEEDS_AVATAR':
-        return 'Selecione um perfil para continuar.'
-      case 'NEEDS_PLANNER':
-        return 'Escolha ou crie um planner.'
-      case 'READY':
-        return 'Pronto para usar!'
-      default:
-        return ''
-    }
-  },
-}))
+      switch (state) {
+        case 'FIRST_LAUNCH':
+          return 'Bem-vindo! Vamos configurar seu perfil.'
+        case 'NEEDS_AVATAR':
+          return 'Selecione um perfil para continuar.'
+        case 'NEEDS_PLANNER':
+          return 'Escolha ou crie um planner.'
+        case 'READY':
+          return 'Pronto para usar!'
+        default:
+          return ''
+      }
+    },
+  }
+})
 
 // =============================================================================
 // SELECTORS

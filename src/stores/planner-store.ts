@@ -53,7 +53,7 @@ export const usePlannerStore = create<PlannerStore>()(
     (set, get) => ({
       ...initialState,
 
-      loadByAvatar: async (avatarId: AvatarId) => {
+      loadByAvatar: async (_avatarId: AvatarId) => {
         set({ loading: true, error: null })
 
         try {
@@ -77,7 +77,7 @@ export const usePlannerStore = create<PlannerStore>()(
         }
       },
 
-      create: async (name: string, avatarId: AvatarId, avatarName: string, avatarEmail?: string) => {
+      create: async (name: string, avatarId: AvatarId, _avatarName: string, _avatarEmail?: string) => {
         set({ loading: true, error: null })
 
         try {
