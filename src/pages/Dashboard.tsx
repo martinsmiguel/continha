@@ -51,45 +51,49 @@ export function Dashboard() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <GlassCard padding="lg">
+          <GlassCard padding="lg" className="cursor-pointer" onClick={() => navigate('/transactions')}>
             <h3 className="text-lg font-semibold text-white mb-2">Saldo Atual</h3>
             <p className="text-3xl font-bold text-white">
               R$ {selectedPlanner.totalBalance.toFixed(2)}
             </p>
           </GlassCard>
 
-          <GlassCard padding="lg">
+          <GlassCard padding="lg" className="cursor-pointer" onClick={() => navigate('/members')}>
             <h3 className="text-lg font-semibold text-white mb-2">Membros</h3>
             <p className="text-3xl font-bold text-white">
               {selectedPlanner.memberCount}
             </p>
           </GlassCard>
 
-          <GlassCard padding="lg">
-            <h3 className="text-lg font-semibold text-white mb-2">Transações</h3>
+          <GlassCard padding="lg" className="cursor-pointer" onClick={() => navigate('/goals')}>
+            <h3 className="text-lg font-semibold text-white mb-2">Metas</h3>
             <p className="text-3xl font-bold text-white">
-              {selectedPlanner.transactionCount}
+              0
             </p>
           </GlassCard>
         </div>
 
-        <GlassCard padding="lg">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-semibold text-white">Transações Recentes</h2>
-            <GlassButton onClick={() => navigate('/transactions')}>
-              Ver Todas
-            </GlassButton>
-          </div>
-
-          <div className="text-center py-12">
-            <p className="text-white/70 mb-4">
-              Nenhuma transação registrada ainda
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <GlassCard padding="lg" className="cursor-pointer" onClick={() => navigate('/transactions')}>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-xl font-semibold text-white">Transações</h2>
+              <div className="text-4xl">→</div>
+            </div>
+            <p className="text-white/70">
+              {selectedPlanner.transactionCount} transações registradas
             </p>
-            <GlassButton onClick={() => navigate('/transactions/new')}>
-              Adicionar Transação
-            </GlassButton>
-          </div>
-        </GlassCard>
+          </GlassCard>
+
+          <GlassCard padding="lg" className="cursor-pointer" onClick={() => navigate('/goals')}>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-xl font-semibold text-white">Metas</h2>
+              <div className="text-4xl">→</div>
+            </div>
+            <p className="text-white/70">
+              Acompanhe seus objetivos financeiros
+            </p>
+          </GlassCard>
+        </div>
       </div>
     </div>
   )

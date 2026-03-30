@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
-import { Welcome, Profiles, Menu, Planners, WizardCreate, Dashboard, Invite, Settings } from './pages'
+import { Welcome, Profiles, Menu, Planners, WizardCreate, Dashboard, Invite, Settings, Transactions, NewTransaction, TransactionDetail, Members, Goals } from './pages'
 
 function App() {
   return (
@@ -13,6 +13,11 @@ function App() {
         <Route path="/wizard/create" element={<WizardCreate />} />
         <Route path="/invite" element={<Invite />} />
         <Route path="/settings" element={<Settings />} />
+        <Route path="/transactions" element={<Transactions />} />
+        <Route path="/transactions/new" element={<NewTransaction />} />
+        <Route path="/transactions/:id" element={<TransactionDetail />} />
+        <Route path="/members" element={<Members />} />
+        <Route path="/goals" element={<Goals />} />
         <Route path="*" element={<Navigate to="/welcome" replace />} />
       </Routes>
     </Router>
