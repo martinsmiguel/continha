@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAvatar, useActiveAvatars } from '../hooks'
 import { GlassCard } from '../components/base'
 import { GlassButton } from '../components/base'
+import { LoadingCard } from '../components/ui'
 
 export function Profiles() {
   const navigate = useNavigate()
@@ -27,13 +28,13 @@ export function Profiles() {
   if (loading) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-violet-900 via-purple-900 to-indigo-900 flex items-center justify-center">
-        <p className="text-white">Carregando perfis...</p>
+        <LoadingCard message="Carregando perfis..." />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-violet-900 via-purple-900 to-indigo-900 p-4">
+    <div className="min-h-screen bg-gradient-to-br from-violet-900 via-purple-900 to-indigo-900 p-4 animate-fade-in">
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <GlassButton onClick={handleBack} variant="ghost">
@@ -44,7 +45,7 @@ export function Profiles() {
         </div>
 
         {activeAvatars.length === 0 ? (
-          <GlassCard padding="lg" className="text-center">
+          <GlassCard padding="lg" className="text-center animate-scale-in">
             <h2 className="text-xl font-semibold text-white mb-4">
               Nenhum perfil encontrado
             </h2>

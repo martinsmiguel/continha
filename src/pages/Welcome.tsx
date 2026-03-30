@@ -11,7 +11,7 @@ export function Welcome() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-violet-900 via-purple-900 to-indigo-900 flex items-center justify-center p-4">
-      <GlassCard padding="xl" className="max-w-md w-full text-center">
+      <GlassCard padding="xl" className="max-w-md w-full text-center animate-scale-in">
         <h1 className="text-4xl font-bold text-white mb-4">Continha</h1>
         <p className="text-white/80 mb-8">
           Planejador financeiro pessoal e colaborativo
