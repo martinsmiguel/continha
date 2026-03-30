@@ -2,6 +2,8 @@ import { useNavigate } from 'react-router-dom'
 import { usePlanner } from '../hooks'
 import { GlassCard } from '../components/base'
 import { GlassButton } from '../components/base'
+import { LoadingCard } from '../components/ui'
+import { ArrowLeft, Plus, FolderOpen } from 'lucide-react'
 
 export function Planners() {
   const navigate = useNavigate()
@@ -29,7 +31,7 @@ export function Planners() {
   if (loading) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-violet-900 via-purple-900 to-indigo-900 flex items-center justify-center">
-        <p className="text-white">Carregando planners...</p>
+        <LoadingCard message="Carregando planners..." />
       </div>
     )
   }
@@ -39,7 +41,7 @@ export function Planners() {
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <GlassButton onClick={handleBack} variant="ghost">
-            Voltar ao Menu
+            <ArrowLeft className="w-5 h-5" />
           </GlassButton>
           <h1 className="text-3xl font-bold text-white">Seus Planners</h1>
           <div className="w-32" />
@@ -47,6 +49,7 @@ export function Planners() {
 
         {planners.length === 0 ? (
           <GlassCard padding="lg" className="text-center">
+            <FolderOpen className="w-16 h-16 text-white/50 mx-auto mb-4" />
             <h2 className="text-xl font-semibold text-white mb-4">
               Nenhum planner encontrado
             </h2>
@@ -54,6 +57,7 @@ export function Planners() {
               Crie seu primeiro planner para começar
             </p>
             <GlassButton onClick={handleCreatePlanner}>
+              <Plus className="w-5 h-5 inline mr-2" />
               Criar Planner
             </GlassButton>
           </GlassCard>
@@ -67,9 +71,12 @@ export function Planners() {
                 className="cursor-pointer"
                 onClick={() => handleSelectPlanner(planner.id)}
               >
-                <h3 className="text-lg font-semibold text-white mb-2">
-                  {planner.name}
-                </h3>
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="text-lg font-semibold text-white">
+                    {planner.name}
+                  </h3>
+                  <FolderOpen className="w-5 h-5 text-white/70" />
+                </div>
                 <div className="space-y-2 text-sm text-white/70">
                   <p>Saldo: R$ {planner.totalBalance.toFixed(2)}</p>
                   <p>Membros: {planner.memberCount}</p>
@@ -88,7 +95,7 @@ export function Planners() {
               onClick={handleCreatePlanner}
             >
               <div className="text-center">
-                <div className="text-4xl font-bold text-white/50 mb-2">+</div>
+                <Plus className="w-12 h-12 text-white/50 mx-auto mb-2" />
                 <p className="text-white/70">Criar novo planner</p>
               </div>
             </GlassCard>

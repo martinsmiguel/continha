@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { GlassCard } from '../components/base'
 import { GlassButton } from '../components/base'
+import { ArrowLeft, Plus, Filter } from 'lucide-react'
 
 export function Transactions() {
   const navigate = useNavigate()
@@ -21,15 +22,20 @@ export function Transactions() {
       <div className="max-w-6xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <GlassButton onClick={handleBack} variant="ghost">
-            Voltar ao Dashboard
+            <ArrowLeft className="w-5 h-5" />
           </GlassButton>
           <h1 className="text-3xl font-bold text-white">Transações</h1>
           <GlassButton onClick={handleNewTransaction}>
+            <Plus className="w-5 h-5 inline mr-2" />
             Nova Transação
           </GlassButton>
         </div>
 
         <GlassCard padding="lg" className="mb-6">
+          <div className="flex items-center gap-2 mb-4">
+            <Filter className="w-5 h-5 text-white/70" />
+            <h3 className="text-lg font-semibold text-white">Filtros</h3>
+          </div>
           <div className="flex flex-wrap gap-4">
             <div className="flex-1 min-w-[200px]">
               <label className="block text-sm font-medium text-white mb-2">
@@ -71,6 +77,7 @@ export function Transactions() {
               Nenhuma transação encontrada
             </p>
             <GlassButton onClick={handleNewTransaction}>
+              <Plus className="w-5 h-5 inline mr-2" />
               Adicionar Primeira Transação
             </GlassButton>
           </div>

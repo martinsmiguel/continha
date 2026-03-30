@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { usePlanner } from '../hooks'
 import { GlassCard } from '../components/base'
 import { GlassButton } from '../components/base'
+import { ArrowRight, DollarSign, Users, Target, Menu as MenuIcon, LogOut } from 'lucide-react'
 
 export function Dashboard() {
   const navigate = useNavigate()
@@ -39,34 +40,43 @@ export function Dashboard() {
         <div className="flex items-center justify-between mb-8">
           <div className="flex items-center space-x-4">
             <GlassButton onClick={handleMenu} variant="ghost">
-              Menu
+              <MenuIcon className="w-5 h-5" />
             </GlassButton>
             <h1 className="text-3xl font-bold text-white">
               {selectedPlanner.name}
             </h1>
           </div>
           <GlassButton onClick={handleLogout} variant="ghost">
-            Sair
+            <LogOut className="w-5 h-5" />
           </GlassButton>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <GlassCard padding="lg" className="cursor-pointer" onClick={() => navigate('/transactions')}>
-            <h3 className="text-lg font-semibold text-white mb-2">Saldo Atual</h3>
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="text-lg font-semibold text-white">Saldo Atual</h3>
+              <DollarSign className="w-5 h-5 text-white/70" />
+            </div>
             <p className="text-3xl font-bold text-white">
               R$ {selectedPlanner.totalBalance.toFixed(2)}
             </p>
           </GlassCard>
 
           <GlassCard padding="lg" className="cursor-pointer" onClick={() => navigate('/members')}>
-            <h3 className="text-lg font-semibold text-white mb-2">Membros</h3>
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="text-lg font-semibold text-white">Membros</h3>
+              <Users className="w-5 h-5 text-white/70" />
+            </div>
             <p className="text-3xl font-bold text-white">
               {selectedPlanner.memberCount}
             </p>
           </GlassCard>
 
           <GlassCard padding="lg" className="cursor-pointer" onClick={() => navigate('/goals')}>
-            <h3 className="text-lg font-semibold text-white mb-2">Metas</h3>
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="text-lg font-semibold text-white">Metas</h3>
+              <Target className="w-5 h-5 text-white/70" />
+            </div>
             <p className="text-3xl font-bold text-white">
               0
             </p>
@@ -77,7 +87,7 @@ export function Dashboard() {
           <GlassCard padding="lg" className="cursor-pointer" onClick={() => navigate('/transactions')}>
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-semibold text-white">Transações</h2>
-              <div className="text-4xl">→</div>
+              <ArrowRight className="w-6 h-6 text-white" />
             </div>
             <p className="text-white/70">
               {selectedPlanner.transactionCount} transações registradas
@@ -87,7 +97,7 @@ export function Dashboard() {
           <GlassCard padding="lg" className="cursor-pointer" onClick={() => navigate('/goals')}>
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-semibold text-white">Metas</h2>
-              <div className="text-4xl">→</div>
+              <ArrowRight className="w-6 h-6 text-white" />
             </div>
             <p className="text-white/70">
               Acompanhe seus objetivos financeiros

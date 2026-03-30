@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { GlassCard } from '../components/base'
 import { GlassButton } from '../components/base'
 import { GlassInput } from '../components/base'
+import { ArrowLeft, Plus, UserPlus, X } from 'lucide-react'
 
 export function Members() {
   const navigate = useNavigate()
@@ -41,10 +42,11 @@ export function Members() {
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <GlassButton onClick={handleBack} variant="ghost">
-            Voltar ao Dashboard
+            <ArrowLeft className="w-5 h-5" />
           </GlassButton>
           <h1 className="text-3xl font-bold text-white">Membros</h1>
           <GlassButton onClick={handleAddMember}>
+            <Plus className="w-5 h-5 inline mr-2" />
             Adicionar Membro
           </GlassButton>
         </div>
@@ -55,6 +57,7 @@ export function Members() {
               Nenhum membro encontrado
             </p>
             <GlassButton onClick={handleAddMember}>
+              <UserPlus className="w-5 h-5 inline mr-2" />
               Adicionar Primeiro Membro
             </GlassButton>
           </div>
@@ -63,9 +66,14 @@ export function Members() {
         {showAddModal && (
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
             <GlassCard padding="xl" className="max-w-md w-full">
-              <h2 className="text-2xl font-bold text-white mb-6">
-                Adicionar Membro
-              </h2>
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-bold text-white">
+                  Adicionar Membro
+                </h2>
+                <GlassButton onClick={handleCancelAdd} variant="ghost" className="p-2">
+                  <X className="w-5 h-5" />
+                </GlassButton>
+              </div>
 
               <form onSubmit={handleSubmitMember} className="space-y-6">
                 <div>

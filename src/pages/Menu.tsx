@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAvatar, usePlanner } from '../hooks'
 import { GlassCard } from '../components/base'
 import { GlassButton } from '../components/base'
+import { Plus, User, Mail, Settings, ArrowRight, FolderOpen } from 'lucide-react'
 
 export function Menu() {
   const navigate = useNavigate()
@@ -10,25 +11,31 @@ export function Menu() {
 
   const menuOptions = [
     {
-      icon: '➕',
+      icon: <FolderOpen className="w-8 h-8" />,
+      title: 'Meus Planners',
+      description: 'Selecione ou crie planners',
+      destination: '/planners',
+    },
+    {
+      icon: <Plus className="w-8 h-8" />,
       title: 'Criar Novo Planejador',
       description: 'Cria perfil + planner',
       destination: '/wizard/create',
     },
     {
-      icon: '👤',
+      icon: <User className="w-8 h-8" />,
       title: 'Meus Perfis',
       description: 'Acessa perfis existentes',
       destination: '/profiles',
     },
     {
-      icon: '✉️',
+      icon: <Mail className="w-8 h-8" />,
       title: 'Participar de Convite',
       description: 'Aceita convite de outro',
       destination: '/invite',
     },
     {
-      icon: '⚙️',
+      icon: <Settings className="w-8 h-8" />,
       title: 'Configurações',
       description: 'Preferências do app',
       destination: '/settings',
@@ -73,7 +80,7 @@ export function Menu() {
                   Saldo: R$ {selectedPlanner.totalBalance.toFixed(2)}
                 </p>
               </div>
-              <div className="text-4xl">→</div>
+              <ArrowRight className="w-8 h-8 text-white" />
             </div>
           </GlassCard>
         )}
@@ -88,7 +95,7 @@ export function Menu() {
               onClick={() => handleOptionClick(option.destination)}
             >
               <div className="flex items-start space-x-4">
-                <div className="text-4xl">{option.icon}</div>
+                <div className="text-white">{option.icon}</div>
                 <div>
                   <h3 className="text-lg font-semibold text-white mb-1">
                     {option.title}

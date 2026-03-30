@@ -1,6 +1,7 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { GlassCard } from '../components/base'
 import { GlassButton } from '../components/base'
+import { ArrowLeft, Edit, Trash2 } from 'lucide-react'
 
 export function TransactionDetail() {
   const navigate = useNavigate()
@@ -25,7 +26,7 @@ export function TransactionDetail() {
       <div className="max-w-2xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <GlassButton onClick={handleBack} variant="ghost">
-            Voltar
+            <ArrowLeft className="w-5 h-5" />
           </GlassButton>
           <h1 className="text-3xl font-bold text-white">Transação #{id}</h1>
           <div className="w-20" />
@@ -83,9 +84,11 @@ export function TransactionDetail() {
 
             <div className="flex gap-3 pt-6 border-t border-white/10">
               <GlassButton onClick={handleEdit} className="flex-1">
+                <Edit className="w-4 h-4 inline mr-2" />
                 Editar
               </GlassButton>
               <GlassButton onClick={handleDelete} variant="ghost" className="flex-1">
+                <Trash2 className="w-4 h-4 inline mr-2" />
                 Excluir
               </GlassButton>
             </div>

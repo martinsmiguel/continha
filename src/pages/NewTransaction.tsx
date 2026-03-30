@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { GlassCard } from '../components/base'
 import { GlassButton } from '../components/base'
 import { GlassInput } from '../components/base'
+import { ArrowLeft, DollarSign, ArrowDown, ArrowUp, ArrowLeftRight, X } from 'lucide-react'
 
 export function NewTransaction() {
   const navigate = useNavigate()
@@ -38,7 +39,7 @@ export function NewTransaction() {
       <div className="max-w-2xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <GlassButton onClick={handleBack} variant="ghost">
-            Voltar
+            <ArrowLeft className="w-5 h-5" />
           </GlassButton>
           <h1 className="text-3xl font-bold text-white">Nova Transação</h1>
           <div className="w-20" />
@@ -77,22 +78,42 @@ export function NewTransaction() {
                 Tipo
               </label>
               <div className="grid grid-cols-3 gap-3">
-                {(['expense', 'income', 'transfer'] as const).map((type) => (
-                  <button
-                    key={type}
-                    type="button"
-                    onClick={() => setTransactionType(type)}
-                    className={`p-3 rounded-lg border-2 transition-all ${
-                      transactionType === type
-                        ? 'border-[var(--accent-violet)] bg-[var(--accent-violet)]/20'
-                        : 'border-white/20 hover:border-white/50'
-                    }`}
-                  >
-                    <span className="text-white capitalize">
-                      {type === 'expense' ? 'Despesa' : type === 'income' ? 'Receita' : 'Transferência'}
-                    </span>
-                  </button>
-                ))}
+                <button
+                  type="button"
+                  onClick={() => setTransactionType('expense')}
+                  className={`p-3 rounded-lg border-2 transition-all flex items-center justify-center gap-2 ${
+                    transactionType === 'expense'
+                      ? 'border-red-400 bg-red-400/20'
+                      : 'border-white/20 hover:border-white/50'
+                  }`}
+                >
+                  <ArrowDown className="w-5 h-5" />
+                  <span className="text-white">Despesa</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTransactionType('income')}
+                  className={`p-3 rounded-lg border-2 transition-all flex items-center justify-center gap-2 ${
+                    transactionType === 'income'
+                      ? 'border-green-400 bg-green-400/20'
+                      : 'border-white/20 hover:border-white/50'
+                  }`}
+                >
+                  <ArrowUp className="w-5 h-5" />
+                  <span className="text-white">Receita</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTransactionType('transfer')}
+                  className={`p-3 rounded-lg border-2 transition-all flex items-center justify-center gap-2 ${
+                    transactionType === 'transfer'
+                      ? 'border-blue-400 bg-blue-400/20'
+                      : 'border-white/20 hover:border-white/50'
+                  }`}
+                >
+                  <ArrowLeftRight className="w-5 h-5" />
+                  <span className="text-white">Transferência</span>
+                </button>
               </div>
             </div>
 
@@ -101,22 +122,28 @@ export function NewTransaction() {
                 Status
               </label>
               <div className="grid grid-cols-2 gap-3">
-                {(['pending', 'confirmed'] as const).map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => setStatus(s)}
-                    className={`p-3 rounded-lg border-2 transition-all ${
-                      status === s
-                        ? 'border-[var(--accent-violet)] bg-[var(--accent-violet)]/20'
-                        : 'border-white/20 hover:border-white/50'
-                    }`}
-                  >
-                    <span className="text-white capitalize">
-                      {s === 'pending' ? 'Pendente' : 'Confirmado'}
-                    </span>
-                  </button>
-                ))}
+                <button
+                  type="button"
+                  onClick={() => setStatus('pending')}
+                  className={`p-3 rounded-lg border-2 transition-all ${
+                    status === 'pending'
+                      ? 'border-yellow-400 bg-yellow-400/20'
+                      : 'border-white/20 hover:border-white/50'
+                  }`}
+                >
+                  <span className="text-white">Pendente</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStatus('confirmed')}
+                  className={`p-3 rounded-lg border-2 transition-all ${
+                    status === 'confirmed'
+                      ? 'border-green-400 bg-green-400/20'
+                      : 'border-white/20 hover:border-white/50'
+                  }`}
+                >
+                  <span className="text-white">Confirmado</span>
+                </button>
               </div>
             </div>
 
@@ -164,9 +191,11 @@ export function NewTransaction() {
 
             <div className="flex gap-3">
               <GlassButton onClick={handleBack} variant="ghost" className="flex-1">
+                <X className="w-5 h-5 inline mr-2" />
                 Cancelar
               </GlassButton>
               <GlassButton type="submit" className="flex-1">
+                <DollarSign className="w-5 h-5 inline mr-2" />
                 Criar Transação
               </GlassButton>
             </div>

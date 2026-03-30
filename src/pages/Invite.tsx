@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { GlassCard } from '../components/base'
 import { GlassButton } from '../components/base'
 import { GlassInput } from '../components/base'
+import { ArrowLeft, Mail, Send } from 'lucide-react'
 
 export function Invite() {
   const navigate = useNavigate()
@@ -15,7 +16,7 @@ export function Invite() {
       <div className="max-w-2xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <GlassButton onClick={handleBack} variant="ghost">
-            Voltar ao Menu
+            <ArrowLeft className="w-5 h-5" />
           </GlassButton>
           <h1 className="text-3xl font-bold text-white">Participar de Convite</h1>
           <div className="w-32" />
@@ -23,6 +24,13 @@ export function Invite() {
 
         <GlassCard padding="xl">
           <div className="space-y-6">
+            <div className="flex items-center gap-3 mb-4">
+              <Mail className="w-8 h-8 text-white/70" />
+              <h2 className="text-2xl font-bold text-white">
+                Aceitar Convite
+              </h2>
+            </div>
+
             <div>
               <label className="block text-sm font-medium text-white mb-2">
                 Código do convite
@@ -31,6 +39,7 @@ export function Invite() {
             </div>
 
             <GlassButton className="w-full">
+              <Send className="w-5 h-5 inline mr-2" />
               Aceitar Convite
             </GlassButton>
           </div>

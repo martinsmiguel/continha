@@ -4,6 +4,7 @@ import { useAvatar, usePlanner } from '../hooks'
 import { GlassCard } from '../components/base'
 import { GlassButton } from '../components/base'
 import { GlassInput } from '../components/base'
+import { ArrowLeft, User, FolderOpen, X } from 'lucide-react'
 
 export function WizardCreate() {
   const navigate = useNavigate()
@@ -102,20 +103,23 @@ export function WizardCreate() {
       <div className="max-w-2xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <GlassButton onClick={handleBack} variant="ghost">
-            Voltar ao Menu
+            <ArrowLeft className="w-5 h-5" />
           </GlassButton>
           <div className="text-white/80">
             Passo {step} de 2
           </div>
-          <div className="w-32" />
+          <div className="w-20" />
         </div>
 
         <GlassCard padding="xl">
           {step === 1 && (
             <div className="space-y-6">
-              <h2 className="text-2xl font-bold text-white mb-4">
-                Criar Perfil
-              </h2>
+              <div className="flex items-center gap-3 mb-4">
+                <User className="w-8 h-8 text-white/70" />
+                <h2 className="text-2xl font-bold text-white">
+                  Criar Perfil
+                </h2>
+              </div>
 
               <div>
                 <label className="block text-sm font-medium text-white mb-2">
@@ -125,6 +129,7 @@ export function WizardCreate() {
                   value={avatarName}
                   onChange={(e) => setAvatarName(e.target.value)}
                   placeholder="Seu nome"
+                  required
                 />
               </div>
 
@@ -179,7 +184,10 @@ export function WizardCreate() {
               )}
 
               {error && (
-                <p className="text-red-400 text-sm">{error}</p>
+                <div className="flex items-center gap-2 text-red-400 text-sm">
+                  <X className="w-4 h-4" />
+                  <span>{error}</span>
+                </div>
               )}
 
               <GlassButton onClick={handleContinue} disabled={loading} className="w-full">
@@ -190,9 +198,12 @@ export function WizardCreate() {
 
           {step === 2 && (
             <div className="space-y-6">
-              <h2 className="text-2xl font-bold text-white mb-4">
-                Criar Planner
-              </h2>
+              <div className="flex items-center gap-3 mb-4">
+                <FolderOpen className="w-8 h-8 text-white/70" />
+                <h2 className="text-2xl font-bold text-white">
+                  Criar Planner
+                </h2>
+              </div>
 
               <div>
                 <label className="block text-sm font-medium text-white mb-2">
@@ -226,7 +237,10 @@ export function WizardCreate() {
               </div>
 
               {error && (
-                <p className="text-red-400 text-sm">{error}</p>
+                <div className="flex items-center gap-2 text-red-400 text-sm">
+                  <X className="w-4 h-4" />
+                  <span>{error}</span>
+                </div>
               )}
 
               <div className="space-y-3">

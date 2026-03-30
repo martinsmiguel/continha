@@ -3,6 +3,7 @@ import { useAvatar, useActiveAvatars } from '../hooks'
 import { GlassCard } from '../components/base'
 import { GlassButton } from '../components/base'
 import { LoadingCard } from '../components/ui'
+import { ArrowLeft, Plus, User } from 'lucide-react'
 
 export function Profiles() {
   const navigate = useNavigate()
@@ -38,7 +39,7 @@ export function Profiles() {
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <GlassButton onClick={handleBack} variant="ghost">
-            Voltar
+            <ArrowLeft className="w-5 h-5" />
           </GlassButton>
           <h1 className="text-3xl font-bold text-white">Seus Perfis</h1>
           <div className="w-20" />
@@ -46,6 +47,7 @@ export function Profiles() {
 
         {activeAvatars.length === 0 ? (
           <GlassCard padding="lg" className="text-center animate-scale-in">
+            <User className="w-16 h-16 text-white/50 mx-auto mb-4" />
             <h2 className="text-xl font-semibold text-white mb-4">
               Nenhum perfil encontrado
             </h2>
@@ -53,6 +55,7 @@ export function Profiles() {
               Crie seu primeiro perfil para começar
             </p>
             <GlassButton onClick={handleCreateAvatar}>
+              <Plus className="w-5 h-5 inline mr-2" />
               Criar Perfil
             </GlassButton>
           </GlassCard>
@@ -95,7 +98,7 @@ export function Profiles() {
               onClick={handleCreateAvatar}
             >
               <div className="text-center">
-                <div className="text-4xl font-bold text-white/50 mb-2">+</div>
+                <Plus className="w-12 h-12 text-white/50 mx-auto mb-2" />
                 <p className="text-white/70">Criar novo perfil</p>
               </div>
             </GlassCard>
