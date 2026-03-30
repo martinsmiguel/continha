@@ -47,9 +47,9 @@ Provide a simple, offline, and portable tool that replaces chaotic spreadsheets 
 ```
 ┌─────────────────────────────────────────────┐
 │ PRESENTATION LAYER                          │
-│ (SvelteKit Components + Stores)             │
+│ (React 18 + Vite + Zustand)                  │
 │ - UI/UX                                     │
-│ - State Management                          │
+│ - State Management (Zustand)                │
 │ - Event Handling                            │
 └─────────────────────────────────────────────┘
 │
@@ -87,7 +87,7 @@ Provide a simple, offline, and portable tool that replaces chaotic spreadsheets 
 
 | Component | Technology | Responsibility |
 |-----------|------------|----------------|
-| Frontend | SvelteKit 5 + TS | User interface |
+| Frontend | React 18 + Vite + Zustand + shadcn/ui | User interface |
 | Backend | Rust + Tauri 2.0 | Business logic |
 | Database | SQLite | Data persistence |
 | IPC | Tauri Commands | Frontend/backend communication |
@@ -163,7 +163,7 @@ npm run tauri build
 ## Roadmap
 
 ### Phase 1: Foundation (Weeks 1-4)
-- [x] Tauri 2.0 + SvelteKit setup
+- [x] Tauri 2.0 + React 18 + Vite setup
 - [x] Documentation structure
 - [x] Initial SQLite schema
 - [x] Basic Transaction Engine
@@ -171,7 +171,8 @@ npm run tauri build
 - [x] Liquid Glass Design System
 - [x] Dashboard with real data
 - [x] Transaction CRUD pages
-- [x] Svelte stores for state management
+- [x] Zustand stores for state management
+- [x] shadcn/ui components
 
 ### Phase 2: Essential Features (Weeks 5-12)
 - [ ] Goals System (Sinking Funds)
@@ -214,6 +215,8 @@ npm run tauri build
 | ADR-002 | Core/Shell Architecture | proposed |
 | ADR-003 | SQLite with constraints | proposed |
 | ADR-004 | Versioned migrations | proposed |
+| ADR-009 | Flexible Navigation Architecture | proposed |
+| ADR-010 | Frontend Migration to React | proposed |
 
 ---
 

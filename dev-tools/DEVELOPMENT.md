@@ -97,7 +97,7 @@ A feature is done when:
 |-------|-------------|
 | `core` | Business logic, domain models |
 | `db` | Database, migrations, repositories |
-| `ui` | Frontend components, Svelte |
+| `ui` | Frontend components, React |
 | `api` | Tauri commands, IPC |
 | `docs` | Documentation files |
 | `config` | Configurations, build files |
@@ -239,7 +239,7 @@ git rebase -i develop
 | Modules | snake_case | `transaction_repo` |
 | Constants | SCREAMING_SNAKE_CASE | `MAX_TRANSACTION_AMOUNT` |
 
-### TypeScript/Svelte (Frontend)
+### TypeScript/React (Frontend)
 
 | Type | Convention | Example |
 |------|------------|---------|
@@ -250,15 +250,19 @@ git rebase -i develop
 | Functions | camelCase | `createTransaction` |
 | Variables | camelCase | `transactionId` |
 | Constants | SCREAMING_SNAKE_CASE | `API_BASE_URL` |
-| Components | PascalCase.svelte | `TransactionForm.svelte` |
+| Components | PascalCase.tsx | `TransactionForm.tsx` |
 | Props | PascalCase + Props | `TransactionFormProps` |
+| Hooks | camelCase starting with 'use' | `useTransaction` |
+| Stores | camelCase + 'Store' | `useTransactionStore` |
 
 ### Files
 
 | Type | Convention | Example |
 |------|------------|---------|
 | General files | kebab-case | `transaction-form.ts` |
-| Svelte components | PascalCase.svelte | `TransactionForm.svelte` |
+| React components | PascalCase.tsx | `TransactionForm.tsx` |
+| React hooks | camelCase.ts | `useTransaction.ts` |
+| Zustand stores | camelCase-store.ts | `transaction-store.ts` |
 | Rust | snake_case.rs | `transaction_repo.rs` |
 
 ---
@@ -328,11 +332,12 @@ cargo run --bin seed
 ### Extensions
 
 - `rust-lang.rust-analyzer` - Rust
-- `svelte.svelte-vscode` - Svelte
 - `tauri-apps.tauri-vscode` - Tauri
 - `dbaeumer.vscode-eslint` - ESLint
 - `esbenp.prettier-vscode` - Prettier
 - `bradlc.vscode-tailwindcss` - Tailwind
+- `dsznajder.es7-react-js-snippets` - React snippets
+- `formulahendry.auto-rename-tag` - React auto-rename
 
 ### Settings
 
@@ -348,8 +353,11 @@ cargo run --bin seed
   "[rust]": {
     "editor.defaultFormatter": "rust-lang.rust-analyzer"
   },
-  "[svelte]": {
-    "editor.defaultFormatter": "svelte.svelte-vscode"
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   }
 }
 ```

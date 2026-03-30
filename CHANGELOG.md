@@ -9,6 +9,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- **ADR-010: Frontend Migration from Svelte to React** (2026-03-29)
+  - **ADR-010: Frontend Migration from Svelte to React**
+  - Complete migration from SvelteKit 5 to React 18
+  - New stack: React 18 + Vite + Zustand + shadcn/ui + Tailwind CSS
+  - State management migrated from Svelte stores to Zustand
+  - All pages migrated to React components
+  - Design System preserved: Liquid Glass tokens via Tailwind CSS
+  - Backend Rust maintained 100% unchanged
+  - New pages: Transactions, NewTransaction, TransactionDetail, Members, Goals
+  - CRUD features implemented for transactions, members, and goals
+  - Animations and transitions added (fadeIn, slideUp, scaleIn)
+  - Error boundaries and loading states implemented
+  - Performance audit script created
+  - Bundle size: 226.10 kB JS + 16.25 kB CSS (acceptable)
+  - Build time: ~1.7s
+  - All guardrails validated
+  - Documentation updated (OVERVIEW.md, DEVELOPMENT.md)
+
 - **ADR-009: Flexible Navigation Architecture - "Jornada Fluida"** (2026-03-24)
   - Nova arquitetura de navegacao com menu central (hub) e rotas desacopladas
   - Fluxo Netflix-style: welcome -> launcher (seletor de perfis) -> menu
