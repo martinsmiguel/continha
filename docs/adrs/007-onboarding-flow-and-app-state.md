@@ -1,12 +1,13 @@
 ---
 id: ADR-007
 title: Onboarding Flow and App State Management
-status: accepted
+status: superseded
 created: 2026-03-21
-last_updated: 2026-03-21
+last_updated: 2026-06-30
 author: Miguel Martins
 language: pt
 supersedes: []
+superseded_by: [ADR-009]
 tags: [onboarding, navigation, state-management, ux]
 ---
 
@@ -311,7 +312,7 @@ export function enforceAppState(
 
 ## Referências
 
-- [SvelteKit Routing](https://kit.svelte.dev/docs/routing)
+- [ADR-010](./010-frontend-migration-react.md) - Migracao para React
 - [VS Code Welcome Page](https://code.visualstudio.com/docs/getstarted/userinterface)
 - [Apple Human Interface Guidelines - Onboarding](https://developer.apple.com/design/human-interface-guidelines/patterns)
 - [GUARDRAILS.md](../GUARDRAILS.md) - G-A01 Core-First

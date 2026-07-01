@@ -6,12 +6,12 @@ created: 2026-03-17
 author: Miguel Martins
 language: pt
 supersedes: []
-tags: [documentation, process, tauri, svelte]
+tags: [documentation, process, tauri, nextjs, react]
 ---
 
 ## Contexto
 
-O projeto Continha e um sistema financeiro offline para grupos pequenos (2-8 pessoas). Como e um projeto de longo prazo com arquitetura complexa (Tauri 2.0 + Rust + SQLite + SvelteKit), precisamos de uma estrategia de documentacao que:
+O projeto Continha e um sistema financeiro offline para grupos pequenos (2-8 pessoas). Como e um projeto de longo prazo com arquitetura complexa (Tauri 2.0 + Rust + SQLite + Next.js), precisamos de uma estrategia de documentacao que:
 
 1. **Nao fique desatualizada** - Documentacao tradicional separada do codigo rapidamente perde sincronia
 2. **Facilite onboarding** - Novos desenvolvedores precisam entender decisoes arquiteturais rapidamente
@@ -23,10 +23,9 @@ O projeto Continha e um sistema financeiro offline para grupos pequenos (2-8 pes
 Nos decidimos adotar **Documentation as Code** com a seguinte estrutura:
 
 1. **Documentacao vive no mesmo repositorio** que o codigo (pasta `docs/`)
-2. **Markdown como formato unico** para todos os documentos
+2. **Markdown como formato unico** para todos os documentos  
 3. **Git como fonte de verdade** - versionamento automatico
-4. **Scripts de validacao automatica** - `./dev-tools/scripts/validate-*.sh`
-5. **Templates padronizados** para cada tipo de documento
+4. **Revisao manual** de conformidade com GUARDRAILS.md e conventions
 
 ## Consequencias
 
@@ -37,14 +36,14 @@ Nos decidimos adotar **Documentation as Code** com a seguinte estrutura:
 - Facil de auditar mudancas (git blame, git log)
 - Links e exemplos podem ser testados no CI
 - Onboarding acelerado com estrutura clara
-- Validacao automatica garante qualidade
+- Revisao manual simples com checklist
 
 ### Negativas / Trade-offs
 
 - Curva de aprendizado para nao-desenvolvedores
 - Requer disciplina para manter atualizado
 - Menos flexivel que wikis para rascunhos rapidos
-- Necessita configuracao inicial de scripts e templates
+- Necessita disciplina para manter atualizado
 
 ## Alternativas Consideradas
 
@@ -84,12 +83,7 @@ docs/
 └── memory/                # Licoes aprendidas
 ```
 
-### Scripts de Validacao
-
-- `dev-tools/scripts/validate-docs.sh` - Valida estrutura e formato
-- `dev-tools/scripts/validate-guardrails.sh` - Valida conformidade com regras
-
-## Referencias
+### Referencias
 
 - [GUARDRAILS.md](../GUARDRAILS.md)
 - [README.md](../README.md)

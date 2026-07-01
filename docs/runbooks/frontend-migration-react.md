@@ -3,7 +3,7 @@ title: Frontend Migration Runbook
 type: runbook
 created: 2026-03-29
 author: Miguel Martins
-language: pt
+language: en
 last_validated: 2026-03-29
 ---
 
@@ -12,6 +12,8 @@ last_validated: 2026-03-29
 **Purpose:** Document the migration process from SvelteKit to React
 
 **Status:** Completed
+
+> **Nota sobre a stack final:** A migracao descreve o plano original (React 18 + Vite). Durante a implementacao, a stack evoluiu para Next.js 16 + React 19 + Tailwind 4, mantendo o objetivo central (migrar de Svelte para React). Consulte ADR-011 para o racional completo.
 
 **Last Validated:** 2026-03-29
 
@@ -211,15 +213,13 @@ src/routes/wizard/create/+page.svelte → src/pages/WizardCreate.tsx
 **Status:** Completed
 
 **Steps:**
-1. Updated docs/product/OVERVIEW.md (stack frontend)
-2. Updated dev-tools/DEVELOPMENT.md (React conventions)
-3. Updated CHANGELOG.md (migration entry)
-4. Created this runbook
-5. Validated guardrails
+1. Updated docs/product/OVERVIEW.md (stack frontend + React conventions)
+2. Updated CHANGELOG.md (migration entry)
+3. Created this runbook
+4. Validated guardrails
 
 **Documents Updated:**
 - docs/product/OVERVIEW.md
-- dev-tools/DEVELOPMENT.md
 - CHANGELOG.md
 - docs/runbooks/frontend-migration-react.md
 
@@ -300,7 +300,7 @@ If migration needs to be rolled back:
 - [ADR-010](../adrs/010-frontend-migration-react.md) - Frontend Migration Decision
 - [ADR-009](../adrs/009-flexible-navigation-architecture.md) - Navigation Architecture
 - [OVERVIEW.md](../product/OVERVIEW.md) - Product Overview
-- [DEVELOPMENT.md](../../dev-tools/DEVELOPMENT.md) - Development Standards
+- [Guardrails](../GUARDRAILS.md) - Development Standards
 - [CHANGELOG.md](../../CHANGELOG.md) - Change Log
 
 ---

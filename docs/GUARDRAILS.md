@@ -4,7 +4,7 @@ type: guardrails
 created: 2026-03-17
 author: Miguel Martins
 language: en
-last_updated: 2026-03-17
+last_updated: 2026-06-30
 ---
 
 # Continha Guardrails
@@ -125,9 +125,9 @@ grep -r "file.*lock\|flock\|lockf" src-tauri/src/ 2>/dev/null
 
 **Validate:**
 ```bash
-# Check for complex logic in Svelte components
-grep -r "calculo\|validacao\|regra" src/routes/*.svelte 2>/dev/null | wc -l
-# Should be 0 (or very low)
+# Check for complex logic in React components
+grep -r "calculo\|validacao\|regra" src/components/*.tsx 2>/dev/null | wc -l
+# Should be 0 (business logic belongs in src-tauri/src/engine/)
 ```
 
 **Exception:** Only with justifying ADR
@@ -144,9 +144,13 @@ grep -r "calculo\|validacao\|regra" src/routes/*.svelte 2>/dev/null | wc -l
 
 **Validate:**
 ```bash
-# Check for external HTTP calls
-grep -r "reqwest\|http::\|fetch\|axios" src-tauri/src/ 2>/dev/null | grep -v "tauri::http"
+# Check for external HTTP calls in Rust backend
+grep -r "reqwest\|http::" src-tauri/src/ 2>/dev/null | grep -v "tauri::http"
 # Must return empty (except Tauri plugins)
+
+# Check for external HTTP calls in frontend
+grep -r "fetch\|axios" src/ 2>/dev/null | grep -v "api\/" | grep -v "tauri"
+# Must return empty (only allowed for internal API routes)
 ```
 
 **Exception:** Auto-update (only with explicit permission)
@@ -165,7 +169,7 @@ grep -r "reqwest\|http::\|fetch\|axios" src-tauri/src/ 2>/dev/null | grep -v "ta
 
 **Validate:**
 ```bash
-./dev-tools/scripts/validate-guardrails.sh
+# Manual review of PR diff for TODO/FIXME/XXX/HACK
 ```
 
 **If found:**
@@ -247,7 +251,7 @@ grep -r "const.*=.*[0-9]\{3,\}" src-tauri/src/ | grep -v "test"
 
 **Validate:**
 ```bash
-./dev-tools/scripts/validate-guardrails.sh
+# Manual review for emoji characters in PR diff
 ```
 
 **Substitutions:**
@@ -316,7 +320,7 @@ ls docs/adrs/*.md 2>/dev/null | wc -l
 [ ] G-Q03: Error handling in IO
 [ ] G-D01: ADR created if architectural change
 [ ] CI passing
-[ ] ./dev-tools/scripts/validate-guardrails.sh passes
+[ ] Manual guardrails validation reviewed
 ```
 
 ### PR Reviewer (before approving)
@@ -398,7 +402,8 @@ QUALITY (blocking):
 ## REFERENCES
 
 - ADR-000: Documentation Strategy
-- [README.md](README.md): Project documentation
+- [README.md](README.md): Documentation index
+- [PRINCIPIOS-DE-TRABALHO.md](../user_refs/PRINCIPIOS-DE-TRABALHO.md): Working principles (pt)
 
 ---
 
@@ -406,4 +411,5 @@ QUALITY (blocking):
 
 | Date | Change | ADR |
 |------|--------|-----|
+| 2026-06-30 | Removed references to non-existent dev-tools scripts; updated G-A01/A02 validation patterns | ADR-011 |
 | 2026-03-17 | Initial creation | - |

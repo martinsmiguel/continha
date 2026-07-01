@@ -1,7 +1,7 @@
 ---
 id: ADR-009
 title: Flexible Navigation Architecture - "Jornada Fluida"
-status: proposed
+status: accepted
 created: 2026-03-23
 author: Miguel Martins
 language: pt
@@ -49,10 +49,10 @@ ENTERING → MENU → { WIZARD | PROFILES | PLANNERS | INVITE | SETTINGS | DASHB
 ```
 
 **Mudancas principais:**
-- ✅ Remover bloqueios obrigatorios entre estados
-- ✅ Permitir READY mesmo sem planner (modo "so participar")
-- ✅ Menu central sempre acessivel
-- ✅ Botao "Voltar ao Menu" em todas as telas
+- [OK] Remover bloqueios obrigatorios entre estados
+- [OK] Permitir READY mesmo sem planner (modo "so participar")
+- [OK] Menu central sempre acessivel
+- [OK] Botao "Voltar ao Menu" em todas as telas
 
 ### 2. Estrutura de Navegacao - "Hub e Spokes"
 
@@ -68,10 +68,10 @@ ENTERING → MENU → { WIZARD | PROFILES | PLANNERS | INVITE | SETTINGS | DASHB
 
 | Opcao | Icone | Descricao | Destino |
 |-------|-------|-----------|---------|
-| Criar Novo Planejador | ➕ | Cria perfil + planner | /wizard/create |
-| Meus Perfis | 👤 | Acessa perfis existentes | /profiles |
-| Participar de Convite | ✉️ | Aceita convite de outro | /invite |
-| Configuracoes | ⚙️ | Preferencias do app | /settings |
+| Criar Novo Planejador | [ADD] | Cria perfil + planner | /wizard/create |
+| Meus Perfis | [USER] | Acessa perfis existentes | /profiles |
+| Participar de Convite | [INFO] | Aceita convite de outro | /invite |
+| Configuracoes | [INFO] | Preferencias do app | /settings |
 
 #### Acesso Rapido
 - Lista de ultimos planners acessados (se houver)
@@ -91,8 +91,8 @@ ENTERING → MENU → { WIZARD | PROFILES | PLANNERS | INVITE | SETTINGS | DASHB
 - Se criar, vai para Dashboard
 
 **Permissoes para pular:**
-- ✅ Sempre permitido
-- ✅ Mensagem: "Voce pode criar um planner depois em 'Meus Perfis'"
+- [OK] Sempre permitido
+- [OK] Mensagem: "Voce pode criar um planner depois em 'Meus Perfis'"
 
 ### 4. Novas Rotas
 
@@ -133,9 +133,9 @@ DASHBOARD → requer apenas: hasSelectedProfile && hasSelectedPlanner
 ```
 
 **Nova logica:**
-- ✅ Se nao tem perfil selecionado: mostra opcao de criar/selecionar
-- ✅ Se nao tem planner selecionado: mostra opcao de criar/participar
-- ✅ Nunca redireciona forcado, apenas mostra estado atual
+- [OK] Se nao tem perfil selecionado: mostra opcao de criar/selecionar
+- [OK] Se nao tem planner selecionado: mostra opcao de criar/participar
+- [OK] Nunca redireciona forcado, apenas mostra estado atual
 
 ### 7. Integracao com Multi-Usuario (ADR-008)
 
@@ -159,18 +159,18 @@ Menu → Trocar Perfil (se quiser criar o proprio)
 ## Consequencias
 
 ### Positivas
-- ✅ Liberdade total de navegacao
-- ✅ Suporta caso de uso "so participar"
-- ✅ Reduz friccao no onboarding
-- ✅ Menu sempre acessivel (nao se sente preso)
-- ✅ Facilita testes e exploracao
-- ✅ Integra naturalmente com convites
+- [OK] Liberdade total de navegacao
+- [OK] Suporta caso de uso "so participar"
+- [OK] Reduz friccao no onboarding
+- [OK] Menu sempre acessivel (nao se sente preso)
+- [OK] Facilita testes e exploracao
+- [OK] Integra naturalmente com convites
 
 ### Trade-offs
-- ⚠️ Complexidade aumentada (mais rotas)
-- ⚠️ Estado da aplicacao menos previsivel
-- ⚠️ Pode confundir usuarios que esperam linearidade
-- ⚠️ Requer testes mais extensivos
+- [WARN] Complexidade aumentada (mais rotas)
+- [WARN] Estado da aplicacao menos previsivel
+- [WARN] Pode confundir usuarios que esperam linearidade
+- [WARN] Requer testes mais extensivos
 
 ### Neutralizacoes
 - **Previsibilidade:** Menu sempre visivel no dashboard
@@ -199,38 +199,38 @@ Menu → Trocar Perfil (se quiser criar o proprio)
 ## Implementacao
 
 ### Fase 1: Fundacao
-1. Criar ADR-009 ✅
-2. Modificar `/` (welcome) para versao simplificada ✅
-3. Criar `/menu` com 4 opcoes ✅
-4. Simplificar sistema de guards ✅
+1. Criar ADR-009 [OK]
+2. Modificar `/` (welcome) para versao simplificada [OK]
+3. Criar `/menu` com 4 opcoes [OK]
+4. Simplificar sistema de guards [OK]
 
 ### Fase 2: Wizards e Selecao
-1. Criar `/wizard/create` desacoplado ⏳ **PENDENTE**
-2. Adicionar botao "Pular" no Step 2 ⏳ **PENDENTE**
-3. Criar `/profiles` (refatorar launcher) ⏳ **PENDENTE**
-4. Criar `/planners` (refatorar planner-select) ⏳ **PENDENTE**
+1. Criar `/wizard/create` desacoplado [PENDING] **PENDENTE**
+2. Adicionar botao "Pular" no Step 2 [PENDING] **PENDENTE**
+3. Criar `/profiles` (refatorar launcher) [PENDING] **PENDENTE**
+4. Criar `/planners` (refatorar planner-select) [PENDING] **PENDENTE**
 
 ### Fase 3: Convites
-1. Criar `/invite` ⏳ **PENDENTE**
-2. Integrar com commands existentes ⏳ **PENDENTE**
-3. Fluxo de aceitar convite ⏳ **PENDENTE**
+1. Criar `/invite` [PENDING] **PENDENTE**
+2. Integrar com commands existentes [PENDING] **PENDENTE**
+3. Fluxo de aceitar convite [PENDING] **PENDENTE**
 
 ### Fase 4: Integracao
-1. Acesso rapido no menu ✅
-2. Breadcrumb navigation ⏳ **PENDENTE**
-3. Animacoes e polimento ✅
+1. Acesso rapido no menu [OK]
+2. Breadcrumb navigation [PENDING] **PENDENTE**
+3. Animacoes e polimento [OK]
 
 ## Mapeamento de Rotas - Implementacao vs Proposta
 
 | Rota Proposta (ADR-009) | Rota Atual | Status | Acao Necessaria |
 |-------------------------|------------|--------|-----------------|
-| `/` | `/welcome` | ⚠️ **INCONSISTENTE** | `/` deve ser landing, nao `/welcome` |
-| `/menu` | `/menu` | ✅ **OK** | Ja implementado |
-| `/wizard/create` | NAO EXISTE | ❌ **FALTANDO** | Criar wizard desacoplado |
-| `/profiles` | `/launcher` | ⚠️ **INCONSISTENTE** | Renomear launcher para profiles |
-| `/planners` | `/planner-select` | ⚠️ **INCONSISTENTE** | Renomear ou manter como alias |
-| `/invite` | NAO EXISTE | ❌ **FALTANDO** | Criar tela de convites |
-| `/settings` | NAO EXISTE | ❌ **FALTANDO** | Criar tela de configuracoes |
+| `/` | `/welcome` | [WARN] **INCONSISTENTE** | `/` deve ser landing, nao `/welcome` |
+| `/menu` | `/menu` | [OK] **OK** | Ja implementado |
+| `/wizard/create` | NAO EXISTE | [FAIL] **FALTANDO** | Criar wizard desacoplado |
+| `/profiles` | `/launcher` | [WARN] **INCONSISTENTE** | Renomear launcher para profiles |
+| `/planners` | `/planner-select` | [WARN] **INCONSISTENTE** | Renomear ou manter como alias |
+| `/invite` | NAO EXISTE | [FAIL] **FALTANDO** | Criar tela de convites |
+| `/settings` | NAO EXISTE | [FAIL] **FALTANDO** | Criar tela de configuracoes |
 
 ## Revisao de Fluxos - Implementacao Atual
 
@@ -243,7 +243,7 @@ Menu → Trocar Perfil (se quiser criar o proprio)
 3. → Clica "ENTRAR"
 4. → /menu (hub)
 5. → Clica "Criar Novo Planejador"
-6. → /wizard/create ⏳ **NAO EXISTE**
+6. → /wizard/create [PENDING] **NAO EXISTE**
    → Deveria: Criar avatar → Criar planner → Dashboard
    → Atual: Provavelmente vai para /onboarding/avatar
 ```
@@ -288,9 +288,9 @@ goto('/menu');
 ```typescript
 Linha 248-261: getHomeRoute(state)
   case 'NEEDS_AVATAR':
-    return '/launcher';  // ❌ Deveria ser '/profiles'
+    return '/launcher';  // [FAIL] Deveria ser '/profiles'
   case 'NEEDS_PLANNER':
-    return '/planner-select';  // ❌ Deveria ser '/menu'
+    return '/planner-select';  // [FAIL] Deveria ser '/menu'
 ```
 
 **Problema:** Ainda usa rotas antigas nos redirecionamentos.
@@ -302,9 +302,9 @@ getHomeRoute(state: AppState): string {
     case 'FIRST_LAUNCH':
       return '/welcome';
     case 'NEEDS_AVATAR':
-      return '/profiles';  // ✅ Atualizado
+      return '/profiles';  // [OK] Atualizado
     case 'NEEDS_PLANNER':
-      return '/menu';  // ✅ Atualizado - usuario pode escolher criar ou participar
+      return '/menu';  // [OK] Atualizado - usuario pode escolher criar ou participar
     case 'READY':
       return '/';
     default:

@@ -3,7 +3,7 @@
 **Offline Collaborative Financial Coordination System**
 
 **Version:** 0.1.0
-**Date:** 2026-03-17
+**Date:** 2026-06-30
 **Status:** Active Development
 
 ---
@@ -47,7 +47,7 @@ Provide a simple, offline, and portable tool that replaces chaotic spreadsheets 
 ```
 ┌─────────────────────────────────────────────┐
 │ PRESENTATION LAYER                          │
-│ (React 18 + Vite + Zustand)                  │
+│ (Next.js 16 + React 19 + Zustand)            │
 │ - UI/UX                                     │
 │ - State Management (Zustand)                │
 │ - Event Handling                            │
@@ -87,7 +87,7 @@ Provide a simple, offline, and portable tool that replaces chaotic spreadsheets 
 
 | Component | Technology | Responsibility |
 |-----------|------------|----------------|
-| Frontend | React 18 + Vite + Zustand + shadcn/ui | User interface |
+| Frontend | Next.js 16 + React 19 + Zustand + shadcn/ui | User interface |
 | Backend | Rust + Tauri 2.0 | Business logic |
 | Database | SQLite | Data persistence |
 | IPC | Tauri Commands | Frontend/backend communication |
@@ -163,7 +163,7 @@ npm run tauri build
 ## Roadmap
 
 ### Phase 1: Foundation (Weeks 1-4)
-- [x] Tauri 2.0 + React 18 + Vite setup
+- [x] Tauri 2.0 + Next.js 16 + React 19 setup
 - [x] Documentation structure
 - [x] Initial SQLite schema
 - [x] Basic Transaction Engine
@@ -211,12 +211,15 @@ npm run tauri build
 | ID | Title | Status |
 |----|-------|--------|
 | ADR-000 | Documentation as Code Strategy | accepted |
-| ADR-001 | Stack Tauri+Rust+SQLite | proposed |
-| ADR-002 | Core/Shell Architecture | proposed |
-| ADR-003 | SQLite with constraints | proposed |
-| ADR-004 | Versioned migrations | proposed |
-| ADR-009 | Flexible Navigation Architecture | proposed |
-| ADR-010 | Frontend Migration to React | proposed |
+| ADR-001 | Transaction Schema and Engine | accepted |
+| ADR-002 | Valores monetarios em centavos | accepted |
+| ADR-005 | Liquid Glass UI Design System | accepted |
+| ADR-006 | Goals System Architecture | accepted |
+| ADR-007 | Onboarding Flow and App State | superseded |
+| ADR-008 | Multi-User Planner System | proposed |
+| ADR-009 | Flexible Navigation Architecture | accepted |
+| ADR-010 | Frontend Migration to React | accepted |
+| ADR-011 | Next.js + Tauri Architecture | accepted |
 
 ---
 

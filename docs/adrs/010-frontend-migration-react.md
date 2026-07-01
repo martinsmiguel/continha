@@ -2,12 +2,13 @@
 id: ADR-010
 title: Frontend Migration from Svelte to React
 type: adr
-status: proposed
+status: accepted
 created: 2026-03-27
+last_updated: 2026-06-30
 author: Miguel Martins
 language: pt
 supersedes: []
-tags: [frontend, migration, react, zustand, architecture, ui]
+tags: [frontend, migration, react, nextjs, tauri, architecture, ui]
 ---
 
 ## Contexto
@@ -226,21 +227,21 @@ src-tauri/                    # Rust backend (INALTERADO)
 ## Consequências
 
 ### Positivas
-- ✅ Stack mais popular e documentada
-- ✅ Melhor DX (Developer Experience)
-- ✅ Navegação simplificada (React Router)
-- ✅ Melhor suporte de IA (mais exemplos, melhor familiaridade)
-- ✅ Ecossistema massivo de bibliotecas
-- ✅ Facilidade em atrair contribuidores
-- ✅ Debugging mais fácil (React DevTools)
-- ✅ Preservação do design Liquid Glass
-- ✅ Backend Rust inalterado
+- [OK] Stack mais popular e documentada
+- [OK] Melhor DX (Developer Experience)
+- [OK] Navegação simplificada (React Router)
+- [OK] Melhor suporte de IA (mais exemplos, melhor familiaridade)
+- [OK] Ecossistema massivo de bibliotecas
+- [OK] Facilidade em atrair contribuidores
+- [OK] Debugging mais fácil (React DevTools)
+- [OK] Preservação do design Liquid Glass
+- [OK] Backend Rust inalterado
 
 ### Trade-offs
-- ⚠️ Tempo de migração (~10-12 dias)
-- ⚠️ Bundle ligeiramente maior (React ~40kb vs Svelte ~2kb)
-- ⚠️ Curva de aprendizado inicial (se time não conhece React)
-- ⚠️ Perda de reatividade granular do Svelte
+- [WARN] Tempo de migração (~10-12 dias)
+- [WARN] Bundle ligeiramente maior (React ~40kb vs Svelte ~2kb)
+- [WARN] Curva de aprendizado inicial (se time não conhece React)
+- [WARN] Perda de reatividade granular do Svelte
 
 ### Neutralizações
 - **Bundle size:** Code splitting lazy loading, tree-shaking
@@ -333,7 +334,7 @@ src/routes/wizard/create/+page.svelte → src/pages/WizardCreate.tsx
 
 ### Fase 7: Documentação (Dia 11-12)
 1. Atualizar OVERVIEW.md (stack frontend)
-2. Atualizar DEVELOPMENT.md (convenções React)
+2. Atualizar docs/GUARDRAILS.md (convenções React)
 3. Criar runbook de migração
 4. Atualizar CHANGELOG.md
 5. Validar guardrails
@@ -381,17 +382,15 @@ src/routes/wizard/create/+page.svelte → src/pages/WizardCreate.tsx
 
 ### Documentos a Atualizar
 - [ ] `docs/product/OVERVIEW.md` - Atualizar stack frontend
-- [ ] `dev-tools/DEVELOPMENT.md` - Adicionar convenções React
-- [ ] `CHANGELOG.md` - Entrada para migração
+- [ ] `CHANGELOG.md` - Entrada para migracao (se existir)
 - [ ] `docs/runbooks/frontend-migration.md` - Novo runbook (opcional)
 
 ## Referências
 
 - [ADR-009](009-flexible-navigation-architecture.md) - Flexible Navigation Architecture
-- [ADR-001](001-stack-tauri-rust-sqlite.md) - Stack Tauri+Rust+SQLite
+- [ADR-001](001-transaction-schema-and-engine.md) - Transaction Schema and Engine
 - [GUARDRAILS.md](../GUARDRAILS.md) - G-D01 Architectural Change
 - [OVERVIEW.md](../product/OVERVIEW.md) - Arquitetura atual
-- [DEVELOPMENT.md](../dev-tools/DEVELOPMENT.md) - Padrões de desenvolvimento
 
 ---
 
@@ -401,3 +400,10 @@ src/routes/wizard/create/+page.svelte → src/pages/WizardCreate.tsx
 
 **Notas de Revisão:**
 ADR criado seguindo processo estrito de AI_INSTRUCTIONS.md. Migração de frontend é mudança arquitetural significativa que afeta toda a camada de apresentação. Backend Rust mantido 100% inalterado. Design Liquid Glass preservado via Tailwind CSS.
+
+**Evolucao da Stack (Junho 2026):**
+Durante a implementacao, a stack final divergiu do plano original por razoes de integracao com Tauri e roteamento:
+- **Plano original:** React 18 + Vite + React Router
+- **Stack final:** Next.js 16 (App Router) + React 19 + Tailwind 4 + Zustand 5
+
+O Next.js App Router substituiu o React Router, e a versao do React foi atualizada para 19. O Vite permanece como build tool interna do Next.js (via Turbopack). A decisao arquitetural central (migrar de Svelte para React) foi mantida. Consulte ADR-011 para o racional completo da escolha por Next.js.
