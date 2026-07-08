@@ -9,9 +9,6 @@ yarn.lock
 pnpm-lock.yaml
 
 # Build
-/build
-/.svelte-kit
-/package
 /dist
 
 # Environment
@@ -43,6 +40,8 @@ yarn-error.log*
 
 # Testing
 /coverage
+/tests/e2e/videos
+/tests/e2e/screenshots
 
 # Vite
 vite.config.js.timestamp-*

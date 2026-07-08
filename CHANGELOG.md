@@ -6,11 +6,40 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.3.0] - 2026-07-03
+
+### Added
+
+- **Title:** Navegacao estilo Launcher
+- [User] Tela inicial com botao ABRIR central
+- [User] Selecao de perfil com avatares tematicos
+- [User] Menu principal com cards animados
+- [User] Temas Dracula, Monokai e GitHub
+
+## [1.2.0] - 2026-07-02
+
+### Added
+
+- **Title:** Integracao com backend Tauri
+- [User] Conexao com banco de dados SQLite via Rust
+- [User] CRUD de membros, transacoes e metas
+- [User] Sistema de planners com compartilhamento
+
+## [1.1.0] - 2026-07-01
+
+### Added
+
+- **Title:** UI Glassmorphism
+- [User] Design tokens em OKLCH
+- [User] Efeito glass nos cards e botoes
+- [User] Animacoes com framer-motion
+
+---
+
 ## [Unreleased]
 
 ### Added
 - **ADR-010: Frontend Migration from Svelte to React** (2026-03-29)
-  - **ADR-010: Frontend Migration from Svelte to React**
   - Complete migration from SvelteKit 5 to React 18
   - New stack: React 18 + Vite + Zustand + shadcn/ui + Tailwind CSS
   - State management migrated from Svelte stores to Zustand
@@ -59,7 +88,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Onboarding progress indicator (1/2, 2/2)
   - Form validation and error handling
   - Auto-select created avatar and planner
-  - Flow: welcome → onboarding/avatar → onboarding/planner → dashboard
+  - Flow: welcome -> onboarding/avatar -> onboarding/planner -> dashboard
 
 - **Avatar CRUD with Soft Delete** (2026-03-21)
   - Avatar interface: Added isArchived, archivedAt fields
@@ -83,7 +112,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Pages:
     - /launcher: Avatar selection screen (shows active avatars)
     - /planner-select: Planner selection screen
-  - Flow: launcher → planner-select → dashboard (current)
+  - Flow: launcher -> planner-select -> dashboard (current)
 
 - **ADR-005 Update: Liquid Glass Material System** (2026-03-21)
   - Material system with 5 glass depth levels (ultraThin to ultraThick)
