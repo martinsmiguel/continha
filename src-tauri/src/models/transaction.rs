@@ -82,15 +82,27 @@ pub struct Transaction {
     pub status: TransactionStatus,
     /// Member who paid/received (required)
     pub payer_id: Option<MemberId>,
+    /// Denormalized name of the payer at time of transaction
+    pub payer_name: Option<String>,
     /// Member who received (required for transfers)
     pub payee_id: Option<MemberId>,
+    /// Denormalized name of the payee at time of transaction
+    pub payee_name: Option<String>,
     pub payment_method: Option<PaymentMethod>,
     /// Date when the transaction occurred
     pub transaction_date: NaiveDate,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
-    /// Identifier of who created this transaction
+    /// Identifier of who created this transaction ("user" or "system")
     pub created_by: String,
+    /// Member ID who created this transaction (null for system-generated)
+    pub created_by_member_id: Option<MemberId>,
+    /// Denormalized name of who created this transaction
+    pub created_by_name: Option<String>,
+    /// Member ID who last edited this transaction
+    pub updated_by_member_id: Option<MemberId>,
+    /// Denormalized name of who last edited this transaction
+    pub updated_by_name: Option<String>,
     pub notes: Option<String>,
 }
 
@@ -101,7 +113,7 @@ impl Transaction {
         amount_cents: i64,
         payer_id: MemberId,
         transaction_date: NaiveDate,
-        created_by: impl Into<String>,
+        created_by_member_id: Option<MemberId>,
     ) -> Self {
         let now = Utc::now();
         Self {
@@ -112,12 +124,22 @@ impl Transaction {
             transaction_type: TransactionType::Expense,
             status: TransactionStatus::Confirmed,
             payer_id: Some(payer_id),
+            payer_name: None,
             payee_id: None,
+            payee_name: None,
             payment_method: None,
             transaction_date,
             created_at: now,
             updated_at: now,
-            created_by: created_by.into(),
+            created_by: if created_by_member_id.is_some() {
+                "user".to_string()
+            } else {
+                "system".to_string()
+            },
+            created_by_member_id,
+            created_by_name: None,
+            updated_by_member_id: None,
+            updated_by_name: None,
             notes: None,
         }
     }
@@ -128,14 +150,14 @@ impl Transaction {
         amount_cents: i64,
         payer_id: MemberId,
         transaction_date: NaiveDate,
-        created_by: impl Into<String>,
+        created_by_member_id: Option<MemberId>,
     ) -> Self {
         let mut tx = Self::expense(
             description,
             amount_cents,
             payer_id,
             transaction_date,
-            created_by,
+            created_by_member_id,
         );
         tx.transaction_type = TransactionType::Income;
         tx
@@ -148,14 +170,14 @@ impl Transaction {
         payer_id: MemberId,
         payee_id: MemberId,
         transaction_date: NaiveDate,
-        created_by: impl Into<String>,
+        created_by_member_id: Option<MemberId>,
     ) -> Self {
         let mut tx = Self::expense(
             description,
             amount_cents,
             payer_id,
             transaction_date,
-            created_by,
+            created_by_member_id,
         );
         tx.transaction_type = TransactionType::Transfer;
         tx.payee_id = Some(payee_id);
@@ -243,58 +265,67 @@ mod tests {
 
     #[test]
     fn test_expense_creation() {
-        let tx = Transaction::expense("Mercado", 15000, 1, today(), "system");
+        let tx = Transaction::expense("Mercado", 15000, 1, today(), Some(1));
         assert_eq!(tx.description, "Mercado");
         assert_eq!(tx.amount_cents, 15000);
         assert_eq!(tx.transaction_type, TransactionType::Expense);
         assert_eq!(tx.status, TransactionStatus::Confirmed);
         assert_eq!(tx.payer_id, Some(1));
         assert!(tx.payee_id.is_none());
+        assert_eq!(tx.created_by_member_id, Some(1));
+        assert_eq!(tx.created_by, "user");
+    }
+
+    #[test]
+    fn test_system_transaction() {
+        let tx = Transaction::expense("Sistema", 100, 1, today(), None);
+        assert_eq!(tx.created_by_member_id, None);
+        assert_eq!(tx.created_by, "system");
     }
 
     #[test]
     fn test_transfer_requires_payee() {
-        let tx = Transaction::transfer("Empréstimo", 5000, 1, 2, today(), "system");
+        let tx = Transaction::transfer("Empréstimo", 5000, 1, 2, today(), Some(1));
         assert_eq!(tx.transaction_type, TransactionType::Transfer);
         assert_eq!(tx.payee_id, Some(2));
     }
 
     #[test]
     fn test_amount_decimal() {
-        let tx = Transaction::expense("Test", 15050, 1, today(), "system");
+        let tx = Transaction::expense("Test", 15050, 1, today(), Some(1));
         assert_eq!(tx.amount_decimal(), 150.50);
     }
 
     #[test]
     fn test_impact_on_member() {
-        let tx = Transaction::expense("Mercado", 10000, 1, today(), "system");
+        let tx = Transaction::expense("Mercado", 10000, 1, today(), Some(1));
         assert_eq!(tx.impact_on_member(1), -10000); // Payer loses money
         assert_eq!(tx.impact_on_member(2), 0); // Other member unaffected
 
-        let tx2 = Transaction::income("Salário", 50000, 1, today(), "system");
+        let tx2 = Transaction::income("Salário", 50000, 1, today(), Some(1));
         assert_eq!(tx2.impact_on_member(1), 50000); // Payer gains money
 
-        let tx3 = Transaction::transfer("Pagamento", 10000, 1, 2, today(), "system");
+        let tx3 = Transaction::transfer("Pagamento", 10000, 1, 2, today(), Some(1));
         assert_eq!(tx3.impact_on_member(1), -10000); // Payer loses
         assert_eq!(tx3.impact_on_member(2), 10000); // Payee gains
     }
 
     #[test]
     fn test_pending_no_impact() {
-        let mut tx = Transaction::expense("Futuro", 10000, 1, today(), "system");
+        let mut tx = Transaction::expense("Futuro", 10000, 1, today(), None);
         tx.status = TransactionStatus::Pending;
         assert_eq!(tx.impact_on_member(1), 0); // Pending doesn't affect balance
     }
 
     #[test]
     fn test_validation() {
-        let tx = Transaction::expense("Válido", 10000, 1, today(), "system");
+        let tx = Transaction::expense("Válido", 10000, 1, today(), Some(1));
         assert!(tx.is_valid());
 
-        let mut tx2 = Transaction::expense("Inválido", -100, 1, today(), "system");
+        let tx2 = Transaction::expense("Inválido", -100, 1, today(), Some(1));
         assert!(!tx2.is_valid()); // Negative amount
 
-        let mut tx3 = Transaction::transfer("Inválido", 10000, 1, 2, today(), "system");
+        let mut tx3 = Transaction::transfer("Inválido", 10000, 1, 2, today(), Some(1));
         tx3.payee_id = None;
         assert!(!tx3.is_valid()); // Transfer without payee
     }

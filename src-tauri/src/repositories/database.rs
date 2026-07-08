@@ -106,8 +106,8 @@ impl Database {
                 currency TEXT NOT NULL DEFAULT 'BRL',
                 type TEXT NOT NULL CHECK(type IN ('expense', 'income', 'transfer')),
                 status TEXT NOT NULL DEFAULT 'confirmed' CHECK(status IN ('pending', 'confirmed', 'cancelled')),
-                payer_id INTEGER REFERENCES members(id),
-                payee_id INTEGER REFERENCES members(id),
+                payer_id INTEGER,
+                payee_id INTEGER,
                 payment_method TEXT CHECK(payment_method IN ('cash', 'debit', 'credit', 'transfer', 'other')),
                 transaction_date TEXT NOT NULL,
                 created_at TEXT NOT NULL,
@@ -242,12 +242,15 @@ impl Database {
         )?;
 
         // Create invitations table (Migration 008)
+        // Note: sender_member_id and recipient_member_id are catalog IDs,
+        // not local member IDs — no FK constraints because members may not
+        // exist locally until they accept (notification-based invite flow)
         conn.execute(
             "CREATE TABLE IF NOT EXISTS invitations (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 planner_id INTEGER NOT NULL,
-                sender_member_id INTEGER NOT NULL REFERENCES members(id),
-                recipient_member_id INTEGER REFERENCES members(id),
+                sender_member_id INTEGER NOT NULL,
+                recipient_member_id INTEGER,
                 token TEXT NOT NULL UNIQUE,
                 email TEXT,
                 message TEXT,
@@ -258,8 +261,7 @@ impl Database {
                 expires_at TEXT NOT NULL,
                 sent_at TEXT,
                 accepted_at TEXT,
-                cancelled_at TEXT,
-                UNIQUE(planner_id, recipient_member_id, role)
+                cancelled_at TEXT
             )",
             [],
         )?;
@@ -305,6 +307,213 @@ impl Database {
             "INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (8, ?1)",
             [&now],
         );
+
+        // Migration 009: Remove FK constraints from transactions table
+        // so payer_id/payee_id can store catalog member IDs without FK failure
+        let migration_9_applied: bool = conn
+            .query_row(
+                "SELECT 1 FROM schema_migrations WHERE version = 9",
+                [],
+                |_| Ok(true),
+            )
+            .unwrap_or(false);
+
+        if !migration_9_applied {
+            conn.execute("PRAGMA foreign_keys = OFF", [])?;
+
+            conn.execute_batch(
+                "
+                CREATE TABLE transactions_new (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    description TEXT NOT NULL,
+                    amount_cents INTEGER NOT NULL,
+                    currency TEXT NOT NULL DEFAULT 'BRL',
+                    type TEXT NOT NULL CHECK(type IN ('expense', 'income', 'transfer')),
+                    status TEXT NOT NULL DEFAULT 'confirmed' CHECK(status IN ('pending', 'confirmed', 'cancelled')),
+                    payer_id INTEGER,
+                    payee_id INTEGER,
+                    payment_method TEXT CHECK(payment_method IN ('cash', 'debit', 'credit', 'transfer', 'other')),
+                    transaction_date TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL,
+                    created_by TEXT NOT NULL,
+                    notes TEXT
+                );
+                INSERT INTO transactions_new SELECT * FROM transactions;
+                DROP TABLE transactions;
+                ALTER TABLE transactions_new RENAME TO transactions;
+                "
+            )?;
+
+            // Recreate indexes
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_transactions_date ON transactions(transaction_date)",
+                [],
+            )?;
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_transactions_payer ON transactions(payer_id)",
+                [],
+            )?;
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_transactions_status ON transactions(status)",
+                [],
+            )?;
+            conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_transactions_type ON transactions(type)",
+                [],
+            )?;
+
+            conn.execute("PRAGMA foreign_keys = ON", [])?;
+
+            let _ = conn.execute(
+                "INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (9, ?1)",
+                [&now],
+            );
+        }
+
+        // Migration 010: Create notifications table (catalog-level notifications)
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS notifications (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                recipient_member_id INTEGER NOT NULL,
+                notification_type TEXT NOT NULL,
+                title TEXT NOT NULL,
+                message TEXT NOT NULL,
+                planner_db_path TEXT NOT NULL,
+                planner_name TEXT NOT NULL,
+                invitation_token TEXT NOT NULL,
+                sender_name TEXT NOT NULL,
+                is_read BOOLEAN NOT NULL DEFAULT 0,
+                created_at TEXT NOT NULL
+            )",
+            [],
+        )?;
+
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_notifications_recipient ON notifications(recipient_member_id)",
+            [],
+        )?;
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_notifications_token ON notifications(invitation_token)",
+            [],
+        )?;
+
+        let _ = conn.execute(
+            "INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (10, ?1)",
+            [&now],
+        );
+
+        // Migration 011: Remove FK constraints from invitations table
+        // (sender/recipient are catalog IDs, may not exist as local members)
+        let version_11: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM schema_migrations WHERE version = 11",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap_or(0);
+
+        if version_11 == 0 {
+            // Recreate invitations table without FK constraints
+            conn.execute("CREATE TABLE invitations_new (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                planner_id INTEGER NOT NULL,
+                sender_member_id INTEGER NOT NULL,
+                recipient_member_id INTEGER,
+                token TEXT NOT NULL UNIQUE,
+                email TEXT,
+                message TEXT,
+                role TEXT NOT NULL DEFAULT 'member' CHECK(role IN ('owner', 'admin', 'member')),
+                status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending', 'accepted', 'expired', 'cancelled')),
+                attempts_count INTEGER DEFAULT 0,
+                created_at TEXT NOT NULL,
+                expires_at TEXT NOT NULL,
+                sent_at TEXT,
+                accepted_at TEXT,
+                cancelled_at TEXT
+            )", [])?;
+
+            conn.execute("INSERT INTO invitations_new SELECT * FROM invitations", [])?;
+            conn.execute("DROP TABLE invitations", [])?;
+            conn.execute("ALTER TABLE invitations_new RENAME TO invitations", [])?;
+
+            // Recreate indexes
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_invitations_planner ON invitations(planner_id)", [])?;
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_invitations_token ON invitations(token)", [])?;
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_invitations_status ON invitations(status)", [])?;
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_invitations_recipient ON invitations(recipient_member_id)", [])?;
+
+            let _ = conn.execute(
+                "INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (11, ?1)",
+                [&now],
+            );
+        }
+
+        // Migration 012: Add denormalized member names to transactions
+        let version_12: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM schema_migrations WHERE version = 12",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap_or(0);
+
+        if version_12 == 0 {
+            conn.execute("ALTER TABLE transactions ADD COLUMN payer_name TEXT", [])?;
+            conn.execute("ALTER TABLE transactions ADD COLUMN payee_name TEXT", [])?;
+            conn.execute("ALTER TABLE transactions ADD COLUMN created_by_name TEXT", [])?;
+
+            // Backfill existing rows: resolve names from the members table
+            conn.execute(
+                "UPDATE transactions SET payer_name = COALESCE((SELECT name FROM members WHERE members.id = transactions.payer_id), 'Desconhecido') WHERE payer_name IS NULL AND payer_id IS NOT NULL",
+                [],
+            )?;
+            conn.execute(
+                "UPDATE transactions SET payee_name = COALESCE((SELECT name FROM members WHERE members.id = transactions.payee_id), 'Desconhecido') WHERE payee_name IS NULL AND payee_id IS NOT NULL",
+                [],
+            )?;
+
+            let _ = conn.execute(
+                "INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (12, ?1)",
+                [&now],
+            );
+        }
+
+        // Migration 013: audit trail to track which member created/edited each transaction
+        let version_13: i64 = conn
+            .query_row(
+                "SELECT COUNT(*) FROM schema_migrations WHERE version = 13",
+                [],
+                |row| row.get(0),
+            )
+            .unwrap_or(0);
+
+        if version_13 == 0 {
+            conn.execute("ALTER TABLE transactions ADD COLUMN created_by_member_id INTEGER", [])?;
+            conn.execute("ALTER TABLE transactions ADD COLUMN updated_by_member_id INTEGER", [])?;
+            conn.execute("ALTER TABLE transactions ADD COLUMN updated_by_name TEXT", [])?;
+
+            conn.execute(
+                "UPDATE transactions SET created_by_member_id = CAST(created_by AS INTEGER) WHERE created_by != 'system' AND created_by GLOB '[0-9]*'",
+                [],
+            )?;
+
+            // Fix broken backfill from migration 012 (CAST("user" AS INTEGER) produced NULL)
+            conn.execute(
+                "UPDATE transactions SET created_by_name = COALESCE((SELECT name FROM members WHERE members.id = transactions.created_by_member_id), 'Desconhecido') WHERE created_by_name IS NULL AND created_by_member_id IS NOT NULL",
+                [],
+            )?;
+            
+            conn.execute(
+                "UPDATE transactions SET created_by_name = 'Sistema' WHERE created_by = 'system' AND created_by_name IS NULL",
+                [],
+            )?;
+
+            let _ = conn.execute(
+                "INSERT OR IGNORE INTO schema_migrations (version, applied_at) VALUES (13, ?1)",
+                [&now],
+            );
+        }
 
         Ok(())
     }
@@ -393,19 +602,19 @@ mod tests {
         // Run migrations
         db.run_migrations().unwrap();
 
-        // Should be at version 8 (includes migration 008)
-        assert_eq!(db.schema_version().unwrap(), 8);
+        // Should be at version 13 (includes migrations 008, 009, 010, 011, 012, 013)
+        assert_eq!(db.schema_version().unwrap(), 13);
 
         // Tables should exist
         let conn = db.connection().unwrap();
         let tables: i64 = conn
             .query_row(
-                "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name IN ('members', 'transactions', 'goals', 'goal_contributions', 'schema_migrations')",
+                "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name IN ('members', 'transactions', 'goals', 'goal_contributions', 'schema_migrations', 'notifications')",
                 [],
                 |row| row.get(0),
             )
             .unwrap();
-        assert_eq!(tables, 5);
+        assert_eq!(tables, 6);
     }
 
     #[test]
