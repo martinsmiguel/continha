@@ -1,0 +1,25 @@
+{
+  "id": "simples",
+  "nome": "Simples",
+  "descricao": "Apenas resumo financeiro e liquidez",
+  "pagina": {
+    "formato": "a4",
+    "orientacao": "portrait",
+    "margem_mm": [20, 20, 20, 20]
+  },
+  "cores": {
+    "primaria": [41, 98, 255],
+    "positivo": [34, 197, 94],
+    "negativo": [239, 68, 68]
+  },
+  "secoes": ["summary", "liquidity"],
+  "cabecalho": {
+    "titulo": "Resumo Financeiro",
+    "subtitulo": "Continha - {{periodo}}"
+  },
+  "formatacao": {
+    "negativos": "parenteses",
+    "decimais": 2,
+    "data": "pt-BR"
+  }
+}
