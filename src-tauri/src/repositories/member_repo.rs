@@ -34,6 +34,25 @@ impl<'a> MemberRepository<'a> {
         Ok(id)
     }
 
+    /// Creates a member with an explicit ID (used for syncing catalog member IDs)
+    pub fn create_with_id(&mut self, member: &Member) -> Result<MemberId, DatabaseError> {
+        let conn = self.db.connection()?;
+
+        conn.execute(
+            "INSERT INTO members (id, name, email, created_at, is_active) 
+             VALUES (?1, ?2, ?3, ?4, ?5)",
+            params![
+                member.id,
+                member.name,
+                member.email,
+                member.created_at.to_rfc3339(),
+                member.is_active as i64
+            ],
+        )?;
+
+        Ok(member.id)
+    }
+
     /// Finds a member by ID
     pub fn find_by_id(&self, id: MemberId) -> Result<Option<Member>, DatabaseError> {
         let conn = self.db.connection()?;

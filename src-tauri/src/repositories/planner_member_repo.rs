@@ -538,7 +538,7 @@ mod tests {
         let owner = PlannerMember::new_owner(1, member1);
         repo.create(&owner).unwrap();
 
-        let mut member = PlannerMember::new(1, member2, PlannerRole::Member, Some(member1));
+        let member = PlannerMember::new(1, member2, PlannerRole::Member, Some(member1));
         repo.create(&member).unwrap();
 
         // Only owner is active initially
@@ -595,7 +595,7 @@ mod tests {
         let mut repo = PlannerMemberRepository::new(&mut db);
 
         let owner = PlannerMember::new_owner(1, member1);
-        let owner_id = repo.create(&owner).unwrap();
+        let _owner_id = repo.create(&owner).unwrap();
 
         let member = PlannerMember::new(1, member2, PlannerRole::Member, Some(member1));
         let member_id = repo.create(&member).unwrap();

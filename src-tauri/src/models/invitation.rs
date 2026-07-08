@@ -305,7 +305,7 @@ mod tests {
 
         // Should be approximately 7 days (the default)
         let days = invitation.days_until_expiration();
-        assert!(days >= 6 && days <= 7);
+        assert!((6..=7).contains(&days));
 
         // Create an expired invitation
         let mut expired = Invitation::new(1, 2, None, None, None, PlannerRole::Member);

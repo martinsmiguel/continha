@@ -61,7 +61,7 @@ impl<'a> GoalRepository<'a> {
              FROM goals WHERE id = ?1",
         )?;
 
-        let goal = stmt.query_row([id], |row| Self::map_row_to_goal(row));
+        let goal = stmt.query_row([id], Self::map_row_to_goal);
 
         match goal {
             Ok(g) => Ok(Some(g)),
@@ -83,7 +83,7 @@ impl<'a> GoalRepository<'a> {
              ORDER BY display_order ASC, priority ASC, created_at DESC",
         )?;
 
-        let goals = stmt.query_map([], |row| Self::map_row_to_goal(row))?;
+        let goals = stmt.query_map([], Self::map_row_to_goal)?;
 
         goals.collect::<Result<Vec<_>, _>>().map_err(|e| e.into())
     }
@@ -121,7 +121,7 @@ impl<'a> GoalRepository<'a> {
              ORDER BY display_order ASC, priority ASC, created_at DESC",
         )?;
 
-        let goals = stmt.query_map([owner_id], |row| Self::map_row_to_goal(row))?;
+        let goals = stmt.query_map([owner_id], Self::map_row_to_goal)?;
 
         goals.collect::<Result<Vec<_>, _>>().map_err(|e| e.into())
     }
@@ -323,7 +323,7 @@ impl<'a> GoalContributionRepository<'a> {
              ORDER BY contribution_date DESC, created_at DESC",
         )?;
 
-        let contributions = stmt.query_map([goal_id], |row| Self::map_row_to_contribution(row))?;
+        let contributions = stmt.query_map([goal_id], Self::map_row_to_contribution)?;
 
         contributions
             .collect::<Result<Vec<_>, _>>()
@@ -346,7 +346,7 @@ impl<'a> GoalContributionRepository<'a> {
         )?;
 
         let contributions =
-            stmt.query_map([member_id], |row| Self::map_row_to_contribution(row))?;
+            stmt.query_map([member_id], Self::map_row_to_contribution)?;
 
         contributions
             .collect::<Result<Vec<_>, _>>()
