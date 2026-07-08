@@ -157,7 +157,7 @@ mod tests {
     #[test]
     fn test_process_expense() {
         let processor = TransactionProcessor::new();
-        let tx = Transaction::expense("Mercado", 15000, 1, today(), "system");
+        let tx = Transaction::expense("Mercado", 15000, 1, today(), None);
 
         let result = processor.process(&tx).unwrap();
         assert_eq!(result.payer_impact, -15000);
@@ -168,7 +168,7 @@ mod tests {
     #[test]
     fn test_process_income() {
         let processor = TransactionProcessor::new();
-        let tx = Transaction::income("Salário", 50000, 1, today(), "system");
+        let tx = Transaction::income("Salário", 50000, 1, today(), None);
 
         let result = processor.process(&tx).unwrap();
         assert_eq!(result.payer_impact, 50000);
@@ -178,7 +178,7 @@ mod tests {
     #[test]
     fn test_process_transfer() {
         let processor = TransactionProcessor::new();
-        let tx = Transaction::transfer("Empréstimo", 10000, 1, 2, today(), "system");
+        let tx = Transaction::transfer("Empréstimo", 10000, 1, 2, today(), None);
 
         let result = processor.process(&tx).unwrap();
         assert_eq!(result.payer_impact, -10000);
@@ -188,7 +188,7 @@ mod tests {
     #[test]
     fn test_process_pending_expense() {
         let processor = TransactionProcessor::new();
-        let mut tx = Transaction::expense("Futuro", 10000, 1, today(), "system");
+        let mut tx = Transaction::expense("Futuro", 10000, 1, today(), None);
         tx.status = TransactionStatus::Pending;
 
         let result = processor.process(&tx).unwrap();
@@ -198,7 +198,7 @@ mod tests {
     #[test]
     fn test_process_cancelled_expense() {
         let processor = TransactionProcessor::new();
-        let mut tx = Transaction::expense("Cancelado", 10000, 1, today(), "system");
+        let mut tx = Transaction::expense("Cancelado", 10000, 1, today(), None);
         tx.status = TransactionStatus::Cancelled;
 
         let result = processor.process(&tx).unwrap();
@@ -208,7 +208,7 @@ mod tests {
     #[test]
     fn test_process_invalid_transaction() {
         let processor = TransactionProcessor::new();
-        let mut tx = Transaction::expense("", 10000, 1, today(), "system");
+        let mut tx = Transaction::expense("", 10000, 1, today(), None);
         tx.description = "".to_string();
 
         let result = processor.process(&tx);
@@ -218,7 +218,7 @@ mod tests {
     #[test]
     fn test_confirm_transaction() {
         let processor = TransactionProcessor::new();
-        let mut tx = Transaction::expense("Futuro", 10000, 1, today(), "system");
+        let mut tx = Transaction::expense("Futuro", 10000, 1, today(), None);
         tx.status = TransactionStatus::Pending;
 
         processor.confirm(&mut tx).unwrap();
@@ -228,7 +228,7 @@ mod tests {
     #[test]
     fn test_confirm_non_pending_fails() {
         let processor = TransactionProcessor::new();
-        let mut tx = Transaction::expense("Já confirmado", 10000, 1, today(), "system");
+        let mut tx = Transaction::expense("Já confirmado", 10000, 1, today(), None);
         // Already confirmed by default
 
         let result = processor.confirm(&mut tx);
@@ -238,7 +238,7 @@ mod tests {
     #[test]
     fn test_cancel_transaction() {
         let processor = TransactionProcessor::new();
-        let mut tx = Transaction::expense("A cancelar", 10000, 1, today(), "system");
+        let mut tx = Transaction::expense("A cancelar", 10000, 1, today(), None);
 
         processor.cancel(&mut tx).unwrap();
         assert_eq!(tx.status, TransactionStatus::Cancelled);
@@ -247,7 +247,7 @@ mod tests {
     #[test]
     fn test_cancel_already_cancelled_fails() {
         let processor = TransactionProcessor::new();
-        let mut tx = Transaction::expense("Já cancelado", 10000, 1, today(), "system");
+        let mut tx = Transaction::expense("Já cancelado", 10000, 1, today(), None);
         tx.status = TransactionStatus::Cancelled;
 
         let result = processor.cancel(&mut tx);

@@ -17,12 +17,26 @@ use tauri::State;
 pub struct CreateTransactionRequest {
     pub description: String,
     pub amount_cents: i64,
-    pub transaction_type: String, // "expense", "income", "transfer"
+    pub transaction_type: String,
     pub payer_id: MemberId,
-    pub payee_id: Option<MemberId>,     // Required for transfers
-    pub payment_method: Option<String>, // "cash", "debit", "credit", "transfer", "other"
-    pub transaction_date: String,       // ISO 8601 date
-    pub status: Option<String>,         // "pending", "confirmed", "cancelled"
+    pub payee_id: Option<MemberId>,
+    pub payment_method: Option<String>,
+    pub transaction_date: String,
+    pub status: Option<String>,
+    pub created_by_member_id: Option<MemberId>,
+    pub notes: Option<String>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct UpdateTransactionRequest {
+    pub id: TransactionId,
+    pub description: Option<String>,
+    pub amount_cents: Option<i64>,
+    pub payer_id: Option<MemberId>,
+    pub payee_id: Option<MemberId>,
+    pub payment_method: Option<String>,
+    pub transaction_date: Option<String>,
+    pub updated_by_member_id: Option<MemberId>,
     pub notes: Option<String>,
 }
 
@@ -36,12 +50,18 @@ pub struct TransactionResponse {
     pub transaction_type: String,
     pub status: String,
     pub payer_id: Option<MemberId>,
+    pub payer_name: Option<String>,
     pub payee_id: Option<MemberId>,
+    pub payee_name: Option<String>,
     pub payment_method: Option<String>,
     pub transaction_date: String,
     pub created_at: String,
     pub updated_at: String,
     pub created_by: String,
+    pub created_by_name: Option<String>,
+    pub created_by_member_id: Option<MemberId>,
+    pub updated_by_member_id: Option<MemberId>,
+    pub updated_by_name: Option<String>,
     pub notes: Option<String>,
 }
 
@@ -63,7 +83,9 @@ impl From<Transaction> for TransactionResponse {
                 TransactionStatus::Cancelled => "cancelled".to_string(),
             },
             payer_id: tx.payer_id,
+            payer_name: tx.payer_name,
             payee_id: tx.payee_id,
+            payee_name: tx.payee_name,
             payment_method: tx.payment_method.map(|p| match p {
                 PaymentMethod::Cash => "cash".to_string(),
                 PaymentMethod::Debit => "debit".to_string(),
@@ -75,6 +97,10 @@ impl From<Transaction> for TransactionResponse {
             created_at: tx.created_at.to_rfc3339(),
             updated_at: tx.updated_at.to_rfc3339(),
             created_by: tx.created_by,
+            created_by_name: tx.created_by_name,
+            created_by_member_id: tx.created_by_member_id,
+            updated_by_member_id: tx.updated_by_member_id,
+            updated_by_name: tx.updated_by_name,
             notes: tx.notes,
         }
     }
@@ -157,14 +183,14 @@ pub fn create_transaction(
             request.amount_cents,
             request.payer_id,
             transaction_date,
-            "user",
+            request.created_by_member_id,
         ),
         TransactionType::Income => Transaction::income(
             &request.description,
             request.amount_cents,
             request.payer_id,
             transaction_date,
-            "user",
+            request.created_by_member_id,
         ),
         TransactionType::Transfer => {
             let payee_id = request.payee_id.ok_or(CommandError {
@@ -177,7 +203,7 @@ pub fn create_transaction(
                 request.payer_id,
                 payee_id,
                 transaction_date,
-                "user",
+                request.created_by_member_id,
             )
         }
     };
@@ -293,67 +319,76 @@ pub fn list_transactions_by_date_range(
         .collect())
 }
 
-/// Updates a transaction
 #[tauri::command]
 pub fn update_transaction(
     state: State<'_, AppState>,
-    request: TransactionResponse,
-) -> Result<(), CommandError> {
+    request: UpdateTransactionRequest,
+) -> Result<TransactionResponse, CommandError> {
     let mut db = state.db.lock()?;
     let mut tx_repo = TransactionRepository::new(&mut db);
 
-    // Convert request back to transaction
-    let transaction_type = match request.transaction_type.as_str() {
-        "income" => TransactionType::Income,
-        "transfer" => TransactionType::Transfer,
-        _ => TransactionType::Expense,
-    };
+    let mut transaction = tx_repo.find_by_id(request.id)?.ok_or(CommandError {
+        message: "Transaction not found".to_string(),
+        code: "NOT_FOUND".to_string(),
+    })?;
 
-    let status = match request.status.as_str() {
-        "pending" => TransactionStatus::Pending,
-        "cancelled" => TransactionStatus::Cancelled,
-        _ => TransactionStatus::Confirmed,
-    };
+    if let Some(description) = request.description {
+        transaction.description = description;
+    }
 
-    let payment_method = request.payment_method.as_ref().map(|pm| match pm.as_str() {
-        "cash" => PaymentMethod::Cash,
-        "debit" => PaymentMethod::Debit,
-        "credit" => PaymentMethod::Credit,
-        "transfer" => PaymentMethod::Transfer,
-        _ => PaymentMethod::Other,
-    });
+    if let Some(amount_cents) = request.amount_cents {
+        transaction.amount_cents = amount_cents;
+    }
 
-    let transaction_date = NaiveDate::parse_from_str(&request.transaction_date, "%Y-%m-%d")
-        .map_err(|e| CommandError {
-            message: format!("Invalid date: {}", e),
-            code: "INVALID_DATE".to_string(),
-        })?;
+    if let Some(payer_id) = request.payer_id {
+        transaction.payer_id = Some(payer_id);
+        transaction.payer_name = None;
+    }
 
-    let created_at = chrono::DateTime::parse_from_rfc3339(&request.created_at)
-        .map(|dt| dt.with_timezone(&chrono::Utc))
-        .unwrap_or_else(|_| chrono::Utc::now());
+    if request.payee_id.is_some() {
+        transaction.payee_id = request.payee_id;
+        transaction.payee_name = None;
+    }
 
-    let updated_at = chrono::Utc::now();
+    if let Some(payment_method) = request.payment_method {
+        transaction.payment_method = Some(match payment_method.as_str() {
+            "cash" => PaymentMethod::Cash,
+            "debit" => PaymentMethod::Debit,
+            "credit" => PaymentMethod::Credit,
+            "transfer" => PaymentMethod::Transfer,
+            _ => PaymentMethod::Other,
+        });
+    }
 
-    let transaction = Transaction {
-        id: request.id,
-        description: request.description,
-        amount_cents: request.amount_cents,
-        currency: request.currency,
-        transaction_type,
-        status,
-        payer_id: request.payer_id,
-        payee_id: request.payee_id,
-        payment_method,
-        transaction_date,
-        created_at,
-        updated_at,
-        created_by: request.created_by,
-        notes: request.notes,
-    };
+    if let Some(transaction_date) = request.transaction_date {
+        transaction.transaction_date =
+            NaiveDate::parse_from_str(&transaction_date, "%Y-%m-%d").map_err(|e| {
+                CommandError {
+                    message: format!("Invalid date: {}", e),
+                    code: "INVALID_DATE".to_string(),
+                }
+            })?;
+    }
+
+    if let Some(updated_by_member_id) = request.updated_by_member_id {
+        transaction.updated_by_member_id = Some(updated_by_member_id);
+        transaction.updated_by_name = None;
+    }
+
+    if let Some(notes) = request.notes {
+        transaction.notes = Some(notes);
+    }
+
+    transaction.updated_at = chrono::Utc::now();
+
+    let validator = TransactionValidator::new();
+    validator.validate(&transaction).map_err(|e| CommandError {
+        message: e.to_string(),
+        code: "VALIDATION_ERROR".to_string(),
+    })?;
 
     tx_repo.update(&transaction)?;
-    Ok(())
+    Ok(TransactionResponse::from(transaction))
 }
 
 /// Deletes a transaction
@@ -466,7 +501,7 @@ pub fn check_insolvency(
         amount_cents,
         member_id,
         chrono::Local::now().naive_local().date(),
-        "system",
+        None,
     );
     let would_be_insolvent =
         LiquidityCalculator::would_be_insolvent(&transactions, member_id, &mock_tx);

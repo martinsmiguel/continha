@@ -1,4 +1,4 @@
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 // Re-export modules for testing and internal use
 pub mod commands;
@@ -13,6 +13,18 @@ use tauri::Manager;
 /// Shared application state
 pub struct AppState {
     pub db: std::sync::Mutex<Database>,
+    pub catalog_db: std::sync::Mutex<Database>,
+    pub current_planner_path: std::sync::Mutex<Option<PathBuf>>,
+}
+
+fn get_continha_dir() -> Result<PathBuf, Box<dyn std::error::Error>> {
+    let docs = dirs::document_dir()
+        .ok_or("Could not find Documents directory")?;
+    Ok(docs.join("Continha"))
+}
+
+fn get_catalog_path() -> Result<PathBuf, Box<dyn std::error::Error>> {
+    Ok(get_continha_dir()?.join("catalog.db"))
 }
 
 impl AppState {
@@ -22,8 +34,15 @@ impl AppState {
         db.connect(db_path)?;
         db.run_migrations()?;
 
+        let mut catalog_db = Database::new();
+        let catalog_path = get_catalog_path()?;
+        catalog_db.connect(&catalog_path)?;
+        catalog_db.run_migrations()?;
+
         Ok(Self {
             db: std::sync::Mutex::new(db),
+            catalog_db: std::sync::Mutex::new(catalog_db),
+            current_planner_path: std::sync::Mutex::new(Some(db_path.to_path_buf())),
         })
     }
 
@@ -34,8 +53,14 @@ impl AppState {
         db.connect_in_memory()?;
         db.run_migrations()?;
 
+        let mut catalog_db = Database::new();
+        catalog_db.connect_in_memory()?;
+        catalog_db.run_migrations()?;
+
         Ok(Self {
             db: std::sync::Mutex::new(db),
+            catalog_db: std::sync::Mutex::new(catalog_db),
+            current_planner_path: std::sync::Mutex::new(None),
         })
     }
 
@@ -43,30 +68,43 @@ impl AppState {
   /// This is used when switching between planners
   pub fn reload_db(&self, db_path: &Path) -> Result<(), String> {
     let mut db = self.db.lock().map_err(|_| "Failed to acquire database lock".to_string())?;
-    db.close().map_err(|e| format!("Failed to close database: {}", e))?;
     db.connect(db_path).map_err(|e| format!("Failed to connect to database: {}", e))?;
     db.run_migrations().map_err(|e| format!("Failed to run migrations: {}", e))?;
+    drop(db);
 
-    println!("Reloaded database connection: {:?}", db_path);
+    let mut current = self.current_planner_path.lock().map_err(|_| "Failed to acquire lock".to_string())?;
+    *current = Some(db_path.to_path_buf());
 
     Ok(())
   }
 }
 
-/// Initializes the app state without a database
-/// The database will be loaded when a planner is selected
+/// Initializes the app state with a catalog database
+/// The planner database will be loaded when a planner is selected
 fn init_app_state(app_handle: &tauri::AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     println!("Initializing app state...");
 
-    // Create empty database (not connected)
-    let db = Database::new();
+    let continha_dir = get_continha_dir()?;
+    std::fs::create_dir_all(&continha_dir)?;
+
+    let catalog_path = get_catalog_path()?;
+    println!("Catalog database: {:?}", catalog_path);
+
+    let mut catalog_db = Database::new();
+    catalog_db.connect(&catalog_path)?;
+    catalog_db.run_migrations()?;
+
+    // Create empty planner database (not connected)
+    let planner_db = Database::new();
     let state = AppState {
-        db: std::sync::Mutex::new(db),
+        db: std::sync::Mutex::new(planner_db),
+        catalog_db: std::sync::Mutex::new(catalog_db),
+        current_planner_path: std::sync::Mutex::new(None),
     };
     
     app_handle.manage(state);
     
-    println!("App state initialized. No database loaded yet.");
+    println!("App state initialized. Catalog database ready.");
     
     Ok(())
 }
@@ -145,7 +183,7 @@ pub fn load_mock_data_into_planner(db: &mut repositories::Database) -> Result<()
         tx_req.amount_cents,
         payer_id,
         tx_date,
-        "mock"
+        None
       ),
       TransactionType::Transfer => Transaction::transfer(
         tx_req.description,
@@ -153,14 +191,14 @@ pub fn load_mock_data_into_planner(db: &mut repositories::Database) -> Result<()
         payer_id,
         payee_id.unwrap_or(1),
         tx_date,
-        "mock"
+        None
       ),
       _ => Transaction::expense(
         tx_req.description,
         tx_req.amount_cents,
         payer_id,
         tx_date,
-        "mock"
+        None
       ),
     };
 
@@ -204,7 +242,7 @@ pub fn run() {
     .setup(|app| {
         // Initialize app state without database
         // Database will be loaded when a planner is selected
-        init_app_state(&app.app_handle())?;
+        init_app_state(app.app_handle())?;
         Ok(())
     })
 .invoke_handler(tauri::generate_handler![
@@ -229,6 +267,11 @@ pub fn run() {
             commands::is_planner_owner,
             commands::get_pending_invitations,
             commands::get_sent_invitations,
+            commands::reset_all_data,
+            // Notification commands
+            commands::get_notifications,
+            commands::mark_notification_read,
+            commands::reject_invitation,
             // Member commands
             commands::create_member,
             commands::get_member,

@@ -81,15 +81,6 @@ impl TransactionValidator {
             }
         }
 
-        // Expense/Income validations
-        if transaction.transaction_type != TransactionType::Transfer {
-            // Payee should not be set for non-transfers
-            if transaction.payee_id.is_some() {
-                // This is a warning in some systems, but we'll allow it
-                // as it might indicate a "paid to" relationship
-            }
-        }
-
         Ok(())
     }
 
@@ -139,14 +130,14 @@ mod tests {
     #[test]
     fn test_valid_expense() {
         let validator = TransactionValidator::new();
-        let tx = Transaction::expense("Mercado", 15000, 1, today(), "system");
+        let tx = Transaction::expense("Mercado", 15000, 1, today(), None);
         assert!(validator.validate(&tx).is_ok());
     }
 
     #[test]
     fn test_missing_description() {
         let validator = TransactionValidator::new();
-        let mut tx = Transaction::expense("Mercado", 15000, 1, today(), "system");
+        let mut tx = Transaction::expense("Mercado", 15000, 1, today(), None);
         tx.description = "".to_string();
         assert_eq!(
             validator.validate(&tx),
@@ -157,13 +148,13 @@ mod tests {
     #[test]
     fn test_invalid_amount() {
         let validator = TransactionValidator::new();
-        let tx = Transaction::expense("Test", 0, 1, today(), "system");
+        let tx = Transaction::expense("Test", 0, 1, today(), None);
         assert_eq!(
             validator.validate(&tx),
             Err(TransactionValidationError::InvalidAmount)
         );
 
-        let tx2 = Transaction::expense("Test", -100, 1, today(), "system");
+        let tx2 = Transaction::expense("Test", -100, 1, today(), None);
         assert_eq!(
             validator.validate(&tx2),
             Err(TransactionValidationError::InvalidAmount)
@@ -173,7 +164,7 @@ mod tests {
     #[test]
     fn test_missing_payer() {
         let validator = TransactionValidator::new();
-        let mut tx = Transaction::expense("Test", 10000, 1, today(), "system");
+        let mut tx = Transaction::expense("Test", 10000, 1, today(), None);
         tx.payer_id = None;
         assert_eq!(
             validator.validate(&tx),
@@ -184,7 +175,7 @@ mod tests {
     #[test]
     fn test_transfer_missing_payee() {
         let validator = TransactionValidator::new();
-        let mut tx = Transaction::transfer("Pagamento", 5000, 1, 2, today(), "system");
+        let mut tx = Transaction::transfer("Pagamento", 5000, 1, 2, today(), None);
         tx.payee_id = None;
         assert_eq!(
             validator.validate(&tx),
@@ -195,7 +186,7 @@ mod tests {
     #[test]
     fn test_self_transfer() {
         let validator = TransactionValidator::new();
-        let tx = Transaction::transfer("Auto-pagamento", 5000, 1, 1, today(), "system");
+        let tx = Transaction::transfer("Auto-pagamento", 5000, 1, 1, today(), None);
         assert_eq!(
             validator.validate(&tx),
             Err(TransactionValidationError::SelfTransfer)
@@ -205,14 +196,14 @@ mod tests {
     #[test]
     fn test_valid_transfer() {
         let validator = TransactionValidator::new();
-        let tx = Transaction::transfer("Empréstimo", 5000, 1, 2, today(), "system");
+        let tx = Transaction::transfer("Empréstimo", 5000, 1, 2, today(), None);
         assert!(validator.validate(&tx).is_ok());
     }
 
     #[test]
     fn test_missing_creator() {
         let validator = TransactionValidator::new();
-        let mut tx = Transaction::expense("Test", 10000, 1, today(), "system");
+        let mut tx = Transaction::expense("Test", 10000, 1, today(), None);
         tx.created_by = "".to_string();
         assert_eq!(
             validator.validate(&tx),
@@ -226,18 +217,18 @@ mod tests {
         let valid_members = vec![1, 2, 3];
 
         // Valid member
-        let tx = Transaction::expense("Test", 10000, 1, today(), "system");
+        let tx = Transaction::expense("Test", 10000, 1, today(), None);
         assert!(validator.validate_with_members(&tx, &valid_members).is_ok());
 
         // Invalid payer
-        let tx2 = Transaction::expense("Test", 10000, 999, today(), "system");
+        let tx2 = Transaction::expense("Test", 10000, 999, today(), None);
         assert_eq!(
             validator.validate_with_members(&tx2, &valid_members),
             Err(TransactionValidationError::MissingPayer)
         );
 
         // Invalid payee in transfer
-        let tx3 = Transaction::transfer("Test", 10000, 1, 999, today(), "system");
+        let tx3 = Transaction::transfer("Test", 10000, 1, 999, today(), None);
         assert_eq!(
             validator.validate_with_members(&tx3, &valid_members),
             Err(TransactionValidationError::MissingPayee)

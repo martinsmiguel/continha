@@ -51,9 +51,9 @@ impl LiquidityState {
 
     /// Formats cents as decimal string (e.g., 15000 -> "150.00")
     pub fn format_cents(amount: i64) -> String {
-        let reais = amount / 100;
-        let centavos = amount.abs() % 100;
-        format!("{}.{:02}", reais, centavos)
+        let whole = amount / 100;
+        let fraction = amount.abs() % 100;
+        format!("{}.{:02}", whole, fraction)
     }
 
     /// Returns formatted available balance
@@ -236,9 +236,9 @@ mod tests {
     #[test]
     fn test_global_calculation() {
         let transactions = vec![
-            Transaction::income("Salário", 50000, 1, today(), "system"),
-            Transaction::expense("Mercado", 15000, 1, today(), "system"),
-            Transaction::expense("Aluguel", 20000, 1, today(), "system"),
+            Transaction::income("Salário", 50000, 1, today(), None),
+            Transaction::expense("Mercado", 15000, 1, today(), None),
+            Transaction::expense("Aluguel", 20000, 1, today(), None),
         ];
 
         let state = LiquidityCalculator::calculate_global(&transactions);
@@ -249,12 +249,12 @@ mod tests {
 
     #[test]
     fn test_pending_transactions() {
-        let mut tx1 = Transaction::expense("Futuro", 5000, 1, today(), "system");
+        let mut tx1 = Transaction::expense("Futuro", 5000, 1, today(), None);
         tx1.status = TransactionStatus::Pending;
 
         let transactions = vec![
-            Transaction::income("Salário", 50000, 1, today(), "system"),
-            Transaction::expense("Atual", 20000, 1, today(), "system"),
+            Transaction::income("Salário", 50000, 1, today(), None),
+            Transaction::expense("Atual", 20000, 1, today(), None),
             tx1,
         ];
 
@@ -267,11 +267,11 @@ mod tests {
     #[test]
     fn test_member_calculation() {
         let transactions = vec![
-            Transaction::income("Salário João", 50000, 1, today(), "system"),
-            Transaction::expense("Mercado João", 15000, 1, today(), "system"),
-            Transaction::income("Salário Maria", 60000, 2, today(), "system"),
-            Transaction::expense("Mercado Maria", 20000, 2, today(), "system"),
-            Transaction::transfer("João para Maria", 10000, 1, 2, today(), "system"),
+            Transaction::income("Salário João", 50000, 1, today(), None),
+            Transaction::expense("Mercado João", 15000, 1, today(), None),
+            Transaction::income("Salário Maria", 60000, 2, today(), None),
+            Transaction::expense("Mercado Maria", 20000, 2, today(), None),
+            Transaction::transfer("João para Maria", 10000, 1, 2, today(), None),
         ];
 
         // João: 50000 - 15000 - 10000 (transfer out) = 25000
@@ -285,12 +285,12 @@ mod tests {
 
     #[test]
     fn test_would_be_insolvent() {
-        let transactions = vec![Transaction::income("Salário", 10000, 1, today(), "system")];
+        let transactions = vec![Transaction::income("Salário", 10000, 1, today(), None)];
 
-        let calc = LiquidityCalculator::new();
+        let _calc = LiquidityCalculator::new();
 
         // Expense of 15000 would make member insolvent
-        let big_expense = Transaction::expense("Carro", 15000, 1, today(), "system");
+        let big_expense = Transaction::expense("Carro", 15000, 1, today(), None);
         assert!(LiquidityCalculator::would_be_insolvent(
             &transactions,
             1,
@@ -298,7 +298,7 @@ mod tests {
         ));
 
         // Expense of 5000 would be fine
-        let small_expense = Transaction::expense("Mercado", 5000, 1, today(), "system");
+        let small_expense = Transaction::expense("Mercado", 5000, 1, today(), None);
         assert!(!LiquidityCalculator::would_be_insolvent(
             &transactions,
             1,
@@ -331,9 +331,9 @@ mod tests {
     #[test]
     fn test_transfer_no_global_impact() {
         let transactions = vec![
-            Transaction::income("Salário", 50000, 1, today(), "system"),
-            Transaction::expense("Mercado", 15000, 1, today(), "system"),
-            Transaction::transfer("Para Maria", 10000, 1, 2, today(), "system"),
+            Transaction::income("Salário", 50000, 1, today(), None),
+            Transaction::expense("Mercado", 15000, 1, today(), None),
+            Transaction::transfer("Para Maria", 10000, 1, 2, today(), None),
         ];
 
         // Global liquidity should not count transfers (internal movement)
