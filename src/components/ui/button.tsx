@@ -6,12 +6,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-[var(--accent-violet)] text-white hover:bg-[var(--accent-violet)]/90",
-        destructive: "bg-red-500 text-white hover:bg-red-500/90",
-        outline: "border border-[var(--glass-border)] bg-transparent hover:bg-[var(--glass-bg-hover)]",
-        secondary: "bg-[var(--glass-bg)] text-white hover:bg-[var(--glass-bg-hover)]",
-        ghost: "hover:bg-[var(--glass-bg-hover)] text-white",
-        link: "text-[var(--accent-violet)] underline-offset-4 hover:underline",
+        default: "bg-[var(--accent-violet)] text-white hover:opacity-90",
+        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+        outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+        secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        ghost: "hover:bg-accent hover:text-accent-foreground",
+        link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
         default: "h-10 px-4 py-2",

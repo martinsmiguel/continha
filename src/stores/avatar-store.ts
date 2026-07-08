@@ -1,18 +1,8 @@
-/**
- * Avatar Store (Zustand)
- *
- * Manages user avatar/profile state.
- * Handles avatar creation, selection, and switching.
- * Migrated from Svelte store to Zustand.
- */
-
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { Avatar, AvatarId, CreateAvatarRequest, UpdateAvatarRequest } from '../lib/types'
-
-// =============================================================================
-// STATE
-// =============================================================================
+import type { Member } from '../lib/types'
+import * as tauri from '../services/tauri'
 
 interface AvatarState {
   avatars: Avatar[]
@@ -43,10 +33,6 @@ const initialState: AvatarState = {
   error: null,
 }
 
-// =============================================================================
-// UTILS
-// =============================================================================
-
 function getInitials(name: string): string {
   return name
     .split(' ')
@@ -58,23 +44,33 @@ function getInitials(name: string): string {
 
 function generateAvatarColor(name: string): string {
   const colors = [
-    '#7C3AED', // violet
-    '#14B8A6', // teal
-    '#F87171', // coral
-    '#60A5FA', // blue
-    '#FBBF24', // yellow
-    '#A78BFA', // purple
-    '#34D399', // green
-    '#F472B6', // pink
+    '#7C3AED',
+    '#14B8A6',
+    '#F87171',
+    '#60A5FA',
+    '#FBBF24',
+    '#A78BFA',
+    '#34D399',
+    '#F472B6',
   ]
-  
   const index = name.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)
   return colors[index % colors.length]
 }
 
-// =============================================================================
-// STORE
-// =============================================================================
+function memberToAvatar(member: Member): Avatar {
+  return {
+    id: String(member.id),
+    name: member.name,
+    email: member.email,
+    color: generateAvatarColor(member.name),
+    initials: getInitials(member.name),
+    imageUrl: null,
+    isArchived: !member.isActive,
+    createdAt: member.createdAt,
+    lastAccessedAt: new Date().toISOString(),
+    archivedAt: null,
+  }
+}
 
 export const useAvatarStore = create<AvatarStore>()(
   persist(
@@ -85,12 +81,19 @@ export const useAvatarStore = create<AvatarStore>()(
         set({ loading: true, error: null })
 
         try {
-          const stored = localStorage.getItem('continha_avatars')
-          const avatars = stored ? JSON.parse(stored) : []
+          const result = await tauri.listActiveMembers()
 
-          set({ avatars, loading: false })
+          if (result.success) {
+            const avatars: Avatar[] = result.data.map(memberToAvatar)
+            set({ avatars, loading: false })
+          } else {
+            set({
+              avatars: [],
+              loading: false,
+              error: result.error.message,
+            })
+          }
         } catch (error) {
-          console.error('Failed to load avatars:', error)
           set({
             avatars: [],
             loading: false,
@@ -103,31 +106,25 @@ export const useAvatarStore = create<AvatarStore>()(
         set({ loading: true, error: null })
 
         try {
-          const avatar: Avatar = {
-            id: crypto.randomUUID(),
+          const result = await tauri.createMember({
             name: request.name,
-            email: request.email || null,
-            color: request.color || generateAvatarColor(request.name),
-            initials: getInitials(request.name),
-            imageUrl: request.imageUrl || null,
-            isArchived: false,
-            createdAt: new Date().toISOString(),
-            lastAccessedAt: new Date().toISOString(),
-            archivedAt: null,
-          }
-
-          set(state => {
-            const newAvatars = [...state.avatars, avatar]
-            localStorage.setItem('continha_avatars', JSON.stringify(newAvatars))
-            
-            return {
-              ...state,
-              avatars: newAvatars,
-              loading: false,
-            }
+            email: request.email,
           })
 
-          return avatar
+          if (result.success) {
+            const avatar = memberToAvatar(result.data)
+            set(state => ({
+              avatars: [...state.avatars, avatar],
+              loading: false,
+            }))
+            return avatar
+          } else {
+            set({
+              loading: false,
+              error: result.error.message,
+            })
+            return null
+          }
         } catch (error) {
           set({
             loading: false,
@@ -141,37 +138,35 @@ export const useAvatarStore = create<AvatarStore>()(
         set({ loading: true, error: null })
 
         try {
-          set(state => {
-            const avatarIndex = state.avatars.findIndex(a => a.id === request.id)
-            if (avatarIndex === -1) {
-              return { ...state, loading: false, error: 'Avatar not found' }
-            }
-
-            const updatedAvatar = {
-              ...state.avatars[avatarIndex],
-              ...(request.name !== undefined && { name: request.name }),
-              ...(request.email !== undefined && { email: request.email }),
-              ...(request.color !== undefined && { color: request.color }),
-              ...(request.imageUrl !== undefined && { imageUrl: request.imageUrl }),
-              ...(request.name !== undefined && { initials: getInitials(request.name) }),
-            }
-
-            const newAvatars = [...state.avatars]
-            newAvatars[avatarIndex] = updatedAvatar
-
-            localStorage.setItem('continha_avatars', JSON.stringify(newAvatars))
-
-            return {
-              ...state,
-              avatars: newAvatars,
-              selectedAvatar: state.selectedAvatar?.id === request.id 
-                ? updatedAvatar 
-                : state.selectedAvatar,
-              loading: false,
-            }
+          const memberId = Number(request.id)
+          const result = await tauri.updateMember({
+            id: memberId,
+            name: request.name,
+            email: request.email ?? null,
           })
 
-          return null
+          if (result.success) {
+            const updatedAvatar = memberToAvatar(result.data)
+            set(state => {
+              const newAvatars = state.avatars.map(a =>
+                a.id === request.id ? { ...updatedAvatar, lastAccessedAt: a.lastAccessedAt } : a
+              )
+              return {
+                avatars: newAvatars,
+                selectedAvatar: state.selectedAvatar?.id === request.id
+                  ? { ...updatedAvatar, lastAccessedAt: new Date().toISOString() }
+                  : state.selectedAvatar,
+                loading: false,
+              }
+            })
+            return updatedAvatar
+          } else {
+            set({
+              loading: false,
+              error: result.error.message,
+            })
+            return null
+          }
         } catch (error) {
           set({
             loading: false,
@@ -185,36 +180,24 @@ export const useAvatarStore = create<AvatarStore>()(
         set({ loading: true, error: null })
 
         try {
-          let archivedAvatar: Avatar | null = null
-          
-          set(state => {
-            const avatarIndex = state.avatars.findIndex(a => a.id === id)
-            if (avatarIndex === -1) {
-              return { ...state, loading: false, error: 'Avatar not found' }
-            }
+          const memberId = Number(id)
+          const result = await tauri.deactivateMember(memberId)
 
-            archivedAvatar = {
-              ...state.avatars[avatarIndex],
-              isArchived: true,
-              archivedAt: new Date().toISOString(),
-            }
-
-            const newAvatars = [...state.avatars]
-            newAvatars[avatarIndex] = archivedAvatar
-
-            localStorage.setItem('continha_avatars', JSON.stringify(newAvatars))
-
-            return {
-              ...state,
-              avatars: newAvatars,
-              selectedAvatar: state.selectedAvatar?.id === id
-                ? null
-                : state.selectedAvatar,
+          if (result.success) {
+            const archivedAvatar = memberToAvatar(result.data)
+            set(state => ({
+              avatars: state.avatars.filter(a => a.id !== id),
+              selectedAvatar: state.selectedAvatar?.id === id ? null : state.selectedAvatar,
               loading: false,
-            }
-          })
-
-          return archivedAvatar
+            }))
+            return archivedAvatar
+          } else {
+            set({
+              loading: false,
+              error: result.error.message,
+            })
+            return null
+          }
         } catch (error) {
           set({
             loading: false,
@@ -224,62 +207,28 @@ export const useAvatarStore = create<AvatarStore>()(
         }
       },
 
-      restore: async (id: AvatarId) => {
+      restore: async (_id: AvatarId) => {
         set({ loading: true, error: null })
-
-        try {
-          let restoredAvatar: Avatar | null = null
-          
-          set(state => {
-            const avatarIndex = state.avatars.findIndex(a => a.id === id)
-            if (avatarIndex === -1) {
-              return { ...state, loading: false, error: 'Avatar not found' }
-            }
-
-            restoredAvatar = {
-              ...state.avatars[avatarIndex],
-              isArchived: false,
-              archivedAt: null,
-            }
-
-            const newAvatars = [...state.avatars]
-            newAvatars[avatarIndex] = restoredAvatar
-
-            localStorage.setItem('continha_avatars', JSON.stringify(newAvatars))
-
-            return {
-              ...state,
-              avatars: newAvatars,
-              loading: false,
-            }
-          })
-
-          return restoredAvatar
-        } catch (error) {
-          set({
-            loading: false,
-            error: error instanceof Error ? error.message : 'Failed to restore avatar',
-          })
-          return null
-        }
+        set({
+          loading: false,
+          error: 'Restore not yet supported via backend',
+        })
+        return null
       },
 
       hardDelete: async (id: AvatarId) => {
         try {
-          set(state => {
-            const newAvatars = state.avatars.filter(a => a.id !== id)
-            localStorage.setItem('continha_avatars', JSON.stringify(newAvatars))
+          const memberId = Number(id)
+          const result = await tauri.deleteMember(memberId)
 
-            return {
-              ...state,
-              avatars: newAvatars,
-              selectedAvatar: state.selectedAvatar?.id === id
-                ? null
-                : state.selectedAvatar,
-            }
-          })
-
-          return true
+          if (result.success) {
+            set(state => ({
+              avatars: state.avatars.filter(a => a.id !== id),
+              selectedAvatar: state.selectedAvatar?.id === id ? null : state.selectedAvatar,
+            }))
+            return true
+          }
+          return false
         } catch (error) {
           return false
         }
@@ -292,40 +241,22 @@ export const useAvatarStore = create<AvatarStore>()(
               ...avatar,
               lastAccessedAt: new Date().toISOString(),
             }
-
             const newAvatars = state.avatars.map(a =>
               a.id === avatar.id ? updatedAvatar : a
             )
-
-            localStorage.setItem('continha_avatars', JSON.stringify(newAvatars))
-            localStorage.setItem('continha_selected_avatar', avatar.id)
-
             return {
-              ...state,
               avatars: newAvatars,
               selectedAvatar: updatedAvatar,
             }
           }
-
-          localStorage.removeItem('continha_selected_avatar')
-          return { ...state, selectedAvatar: null }
+          return { selectedAvatar: null }
         })
       },
 
       loadSelected: async () => {
-        try {
-          const selectedId = localStorage.getItem('continha_selected_avatar')
-          if (selectedId) {
-            const stored = localStorage.getItem('continha_avatars')
-            const avatars = stored ? JSON.parse(stored) : []
-            const selected = avatars.find((a: Avatar) => a.id === selectedId)
-            
-            if (selected) {
-              set({ selectedAvatar: selected })
-            }
-          }
-        } catch (error) {
-          console.error('Failed to load selected avatar:', error)
+        const persisted = useAvatarStore.getState().selectedAvatar
+        if (persisted) {
+          set({ selectedAvatar: persisted })
         }
       },
 
@@ -334,24 +265,17 @@ export const useAvatarStore = create<AvatarStore>()(
       },
 
       reset: () => {
-        localStorage.removeItem('continha_avatars')
-        localStorage.removeItem('continha_selected_avatar')
         set(initialState)
       },
     }),
     {
       name: 'continha-avatars',
       partialize: (state) => ({
-        avatars: state.avatars,
         selectedAvatar: state.selectedAvatar,
       }),
     }
   )
 )
-
-// =============================================================================
-// SELECTORS
-// =============================================================================
 
 export const avatarsCount = () => useAvatarStore.getState().avatars.length
 

@@ -8,3 +8,6 @@ export { useAvatarStore, avatarsCount, activeAvatars, archivedAvatars, hasSelect
 export { usePlannerStore, plannersCount, hasSelectedPlanner, isPlannerLoaded } from './planner-store'
 export { useAppStore, isOnboardingComplete, isInOnboarding, onboardingStep, totalOnboardingSteps, onboardingProgress } from './app-store'
 export type { AppState } from './app-store'
+export { useNavigationStore } from './navigation-store'
+export type { AppView, DashboardTab } from './navigation-store'
+export { useTransactionStore, transactionsCount, pendingTransactions, confirmedTransactions } from './transaction-store'

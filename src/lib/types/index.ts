@@ -135,12 +135,18 @@ export interface Transaction {
   transactionType: TransactionType;
   status: TransactionStatus;
   payerId: MemberId | null;
+  payerName: string | null;
   payeeId: MemberId | null;
+  payeeName: string | null;
   paymentMethod: PaymentMethod | null;
   transactionDate: string; // ISO 8601 date
   createdAt: string; // ISO 8601
   updatedAt: string; // ISO 8601
   createdBy: string;
+  createdByName: string | null;
+  createdByMemberId: MemberId | null;
+  updatedByMemberId: MemberId | null;
+  updatedByName: string | null;
   notes: string | null;
 }
 
@@ -153,7 +159,7 @@ export interface CreateTransactionRequest {
   payeeId?: MemberId;
   paymentMethod?: PaymentMethod;
   transactionDate: string;
-  createdBy: string;
+  createdByMemberId: MemberId | null;
   notes?: string;
 }
 
@@ -165,6 +171,7 @@ export interface UpdateTransactionRequest {
   payeeId?: MemberId | null;
   paymentMethod?: PaymentMethod | null;
   transactionDate?: string;
+  updatedByMemberId?: MemberId | null;
   notes?: string | null;
 }
 
@@ -199,8 +206,6 @@ export type InputVariant = 'default' | 'error';
 export interface TransactionDisplay extends Transaction {
   amountFormatted: string;
   isNegative: boolean;
-  payerName?: string;
-  payeeName?: string;
 }
 
 // =============================================================================
