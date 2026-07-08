@@ -1,3 +1,11 @@
+---
+title: Continha Usage Guide
+type: runbook
+created: 2026-03-17
+author: Miguel Martins
+language: pt-br
+---
+
 # Continha - Roteiro de Uso
 
 > Este documento descreve um fluxo completo de uso do aplicativo, percorrendo todas as funcionalidades implementadas na versao atual (0.1.0).
@@ -28,7 +36,7 @@ Maria e seus 3 amigos (Joao, Ana, Pedro) querem controlar as financas compartilh
 
 4. Um dialog e aberto com:
    - Campo "Nome": Maria digita "Maria"
-   - Grade de avatares: Maria seleciona o avatar "Miner" (opcao de 8 avatares tematicos)
+   - Grade de avatares: Maria seleciona o avatar "Aventureiro" (opcao de 8 avatares tematicos)
 
 5. Maria clica em "Salvar". O perfil e criado via `POST /api/profiles` e armazenado no SQLite.
 

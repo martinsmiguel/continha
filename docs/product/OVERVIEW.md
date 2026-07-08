@@ -1,3 +1,11 @@
+---
+title: Continha Product Overview
+type: product-overview
+created: 2026-03-17
+author: Miguel Martins
+language: en-us
+---
+
 # Continha - Product Overview
 
 **Offline Collaborative Financial Coordination System**
@@ -47,7 +55,7 @@ Provide a simple, offline, and portable tool that replaces chaotic spreadsheets 
 ```
 ┌─────────────────────────────────────────────┐
 │ PRESENTATION LAYER                          │
-│ (Next.js 16 + React 19 + Zustand)            │
+│ (React 18 + Vite 6 + Zustand)                │
 │ - UI/UX                                     │
 │ - State Management (Zustand)                │
 │ - Event Handling                            │
@@ -87,7 +95,7 @@ Provide a simple, offline, and portable tool that replaces chaotic spreadsheets 
 
 | Component | Technology | Responsibility |
 |-----------|------------|----------------|
-| Frontend | Next.js 16 + React 19 + Zustand + shadcn/ui | User interface |
+| Frontend | React 18 + Zustand + shadcn/ui | User interface |
 | Backend | Rust + Tauri 2.0 | Business logic |
 | Database | SQLite | Data persistence |
 | IPC | Tauri Commands | Frontend/backend communication |
@@ -124,8 +132,6 @@ Real Liquidity = Available Balance - Future Commitments
 |----|------|-----|
 | G-S01 | Secrets never versioned | Permanent leak in Git |
 | G-S02 | File locking mandatory | Prevents data corruption |
-| G-S03 | Input validation on all entries | Prevents SQL injection |
-| G-S04 | Data sanitization on display | Prevents XSS |
 
 ---
 
@@ -163,7 +169,7 @@ npm run tauri build
 ## Roadmap
 
 ### Phase 1: Foundation (Weeks 1-4)
-- [x] Tauri 2.0 + Next.js 16 + React 19 setup
+- [x] React 18 + Vite 6 setup
 - [x] Documentation structure
 - [x] Initial SQLite schema
 - [x] Basic Transaction Engine
@@ -225,7 +231,7 @@ npm run tauri build
 
 ## Contributing
 
-See [README.md](../../README.md) for contribution details.
+See [README.md](../README.md) for contribution details.
 
 ---
 

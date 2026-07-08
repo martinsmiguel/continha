@@ -1,11 +1,12 @@
 ---
 id: ADR-007
 title: Onboarding Flow and App State Management
+type: adr
 status: superseded
 created: 2026-03-21
 last_updated: 2026-06-30
 author: Miguel Martins
-language: pt
+language: pt-br
 supersedes: []
 superseded_by: [ADR-009]
 tags: [onboarding, navigation, state-management, ux]
@@ -24,7 +25,7 @@ O Continha precisa de um fluxo de inicialização obrigatória que garanta que o
 **Referências:**
 - VS Code: Tela Welcome com "Open Folder" quando não há projeto
 - Microsoft Office: Tela inicial com templates e "Blank document"
-- Jogos (Minecraft): Seleção obrigatória de mundo antes de jogar
+- Jogos: Seleção obrigatória de perfil/mundo antes de começar
 
 ## Decisão
 
@@ -77,7 +78,7 @@ Cada estado só permite acesso a rotas específicas:
 | READY | Todas exceto onboarding | /welcome, /launcher, /planner-select → / |
 
 **Implementação:**
-- Guard executa em `+layout.svelte` (root layout)
+- Guard executa em `RootLayout.tsx` (root layout)
 - Verifica estado atual antes de cada navegação
 - Redireciona automaticamente se necessário
 
@@ -200,7 +201,7 @@ Cada estado só permite acesso a rotas específicas:
 ### 6. Store de Estado da App
 
 ```typescript
-// src/lib/stores/app.ts
+// src/stores/navigation-store.ts
 export type AppState = 
   | 'FIRST_LAUNCH' 
   | 'NEEDS_AVATAR' 
@@ -226,21 +227,17 @@ export const isOnboardingComplete: Readable<boolean> = derived(
 ### 7. Estrutura de Rotas
 
 ```
-src/routes/
-├── +layout.svelte          # Guard de navegação global
-├── welcome/
-│   └── +page.svelte        # Tela de boas-vindas
-├── onboarding/
-│   ├── +layout.svelte      # Layout compartilhado do onboarding
-│   ├── avatar/
-│   │   └── +page.svelte    # Criar primeiro avatar
-│   └── planner/
-│       └── +page.svelte    # Criar primeiro planner
-├── launcher/
-│   └── +page.svelte        # Seleção de avatar (existente)
-├── planner-select/
-│   └── +page.svelte        # Seleção de planner (existente)
-└── +page.svelte            # Dashboard (exige READY)
+src/
+├── layouts/
+│   └── RootLayout.tsx      # Guard de navegação global
+├── pages/
+│   ├── Welcome.tsx         # Tela de boas-vindas
+│   ├── CreateAvatar.tsx    # Criar primeiro avatar
+│   ├── CreatePlanner.tsx   # Criar primeiro planner
+│   ├── Profiles.tsx        # Seleção de avatar (existente)
+│   ├── Planners.tsx        # Seleção de planner (existente)
+│   └── Dashboard.tsx       # Dashboard (exige READY)
+└── router.tsx              # Configuração React Router
 ```
 
 ### 8. Guard de Navegação

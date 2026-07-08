@@ -1,10 +1,10 @@
 ---
 title: Continha Documentation Index
-type: documentation-index
+type: memory
 created: 2026-06-30
 author: Miguel Martins
-language: en
-last_updated: 2026-07-01
+language: en-us
+last_updated: 2026-07-04
 ---
 
 # Continha Documentation
@@ -20,7 +20,7 @@ last_updated: 2026-07-01
 | Attribute | Value |
 |-----------|-------|
 | **Type** | Desktop application (cross-platform) |
-| **Frontend** | Next.js 16 (App Router) + React 19 + Tailwind 4 |
+| **Frontend** | React 18 + Vite 6 + Tailwind 3 |
 | **Shell** | Tauri 2 |
 | **Backend** | Rust + SQLite |
 | **File Format** | `.planner` (SQLite database file) |
@@ -33,11 +33,10 @@ last_updated: 2026-07-01
 | Layer | Technology | Version | Purpose |
 |-------|------------|---------|---------|
 | Desktop Shell | Tauri | 2.x | Native window, IPC, OS integration |
-| UI Framework | Next.js (App Router) | 16.x | Frontend SPA routing, layouts |
-| UI Library | React | 19.x | Component library |
-| Styling | Tailwind CSS | 4.x | Utility-first CSS |
+| UI Library | React | 18.x | Component library |
+| Build Tool | Vite | 6.x | Bundler, dev server, HMR |
+| Styling | Tailwind CSS | 3.x | Utility-first CSS |
 | State Management | Zustand | 5.x | Client-side state (navigation, preferences) |
-| Server State | TanStack Query | 5.x | Cache and sync for invoke() calls |
 | Forms | React Hook Form | 7.x | Form handling |
 | Validation | Zod | 4.x | Schema validation |
 | Backend Language | Rust | 2021 Edition | Business logic, data access |
@@ -50,17 +49,17 @@ last_updated: 2026-07-01
 
 ```
 continha/
-├── src/                          # Next.js frontend
-│   ├── app/                      # App Router (pages, layouts, API routes)
-│   │   ├── api/                  # Internal API routes (seed, reports, etc.)
-│   │   ├── layout.tsx            # Root layout
-│   │   └── page.tsx              # Entry page
-│   ├── components/               # React components (ui, features)
+├── src/                          # React frontend (Vite)
+│   ├── main.tsx                  # Entry point (ReactDOM.createRoot)
+│   ├── App.tsx                   # Root component (state machine view switcher)
+│   ├── global.css                # Design tokens (300+ CSS variables)
+│   ├── components/               # React components (shadcn/ui, base)
 │   ├── contracts/                # Screen contracts (Principle #29)
 │   ├── features/                 # Feature-based modules
 │   ├── hooks/                    # Custom React hooks
 │   ├── lib/                      # Utilities, helpers
-│   └── store/                    # Zustand stores
+│   ├── store/ + stores/          # Zustand stores
+│   └── services/                 # Browser & Tauri service wrappers
 │
 ├── src-tauri/                    # Tauri + Rust backend (camada de dados primaria)
 │   ├── src/
@@ -76,14 +75,14 @@ continha/
 ├── docs/                         # Documentacao
 │   ├── README.md                 # Este arquivo — indice e fonte da verdade
 │   ├── ARQUITETURA.md            # Arquitetura e responsabilidades
-│   ├── GUARDRAILS.md             # Regras nao negociáveis
 │   ├── ROTEIRO_DE_USO.md         # Fluxo de uso
 │   ├── ADRS/                     # Decisoes arquiteturais (permanentes)
 │   ├── product/                  # Documentacao de produto
 │   └── runbooks/                 # Procedimentos operacionais
 │
-├── prisma/                       # Schema Prisma (transicao — sera removido)
-└── user_refs/                    # Principios de trabalho
+├── tests/                        # Testes (Vitest + Testing Library)
+├── public/                       # Ativos estaticos
+└── scripts/                      # Scripts utilitarios
 ```
 
 ---
@@ -92,19 +91,23 @@ continha/
 
 | Document | Type | Language | Status | Description |
 |----------|------|----------|--------|-------------|
-| `ARQUITETURA.md` | Architecture | pt | Active | Architecture, layers, IPC communication |
-| `GUARDRAILS.md` | Guardrails | en | Active | Non-negotiable project rules |
-| `ROTEIRO_DE_USO.md` | Runbook | pt | Active | User journey walkthrough |
-| `ADRS/000-define-documentation-strategy.md` | ADR | pt | Accepted | Documentation strategy |
-| `ADRS/001-transaction-schema-and-engine.md` | ADR | pt | Accepted | Transaction schema and engine |
-| `ADRS/002-valores-em-centavos.md` | ADR | pt | Accepted | Monetary value storage (renumbered) |
-| `ADRS/005-liquid-glass-ui-design-system.md` | ADR | pt | Accepted | UI design system |
-| `ADRS/006-goals-system-architecture.md` | ADR | pt | Accepted | Goals (sinking funds) system |
-| `ADRS/007-onboarding-flow-and-app-state.md` | ADR | pt | Superseded | Rigid onboarding (see ADR-009) |
-| `ADRS/008-multi-user-planner-system.md` | ADR | pt | Proposed | Multi-user invitations and roles |
-| `ADRS/009-flexible-navigation-architecture.md` | ADR | pt | Proposed | Flexible hub-and-spoke navigation |
+| `architecture.md` | Architecture | pt-br | Active | Architecture, layers, IPC communication |
+| `specification.md` | Specification | pt-br | Active | Full system specification |
+| `usage-guide.md` | Runbook | pt-br | Active | User journey walkthrough |
+| `product/OVERVIEW.md` | Product | en | Active | Product overview and security |
+| `runbooks/frontend-migration-react.md` | Runbook | en | Active | Frontend migration runbook |
+| `adrs/000-define-documentation-strategy.md` | ADR | pt-br | Accepted | Documentation strategy |
+| `adrs/001-transaction-schema-and-engine.md` | ADR | pt-br | Accepted | Transaction schema and engine |
+| `adrs/002-valores-em-centavos.md` | ADR | pt-br | Accepted | Monetary value storage |
+| `adrs/005-liquid-glass-ui-design-system.md` | ADR | pt-br | Accepted | UI design system |
+| `adrs/006-goals-system-architecture.md` | ADR | pt-br | Accepted | Goals (sinking funds) system |
+| `adrs/007-onboarding-flow-and-app-state.md` | ADR | pt-br | Superseded | Rigid onboarding (see ADR-009) |
+| `adrs/008-multi-user-planner-system.md` | ADR | pt-br | Proposed | Multi-user invitations and roles |
+| `adrs/009-flexible-navigation-architecture.md` | ADR | pt-br | Accepted | Flexible hub-and-spoke navigation |
+| `adrs/010-frontend-migration-react.md` | ADR | pt-br | Accepted | Frontend migration to React |
+| `adrs/011-nextjs-tauri-architecture.md` | ADR | pt-br | Superseded | Original Next.js proposal (see ADR-010) |
 | `ADRS/010-frontend-migration-react.md` | ADR | pt | Superseded | Migration to React (see ADR-011) |
-| `ADRS/011-nextjs-tauri-architecture.md` | ADR | pt | Accepted | Full architecture: stack + data layer (veja referencias externas no ADR) |
+| `ADRS/011-nextjs-tauri-architecture.md` | ADR | pt | Accepted | Full architecture: stack + data layer |
 | `product/OVERVIEW.md` | Product | en | Active | Product overview and roadmap |
 | `runbooks/frontend-migration-react.md` | Runbook | en | Active | Frontend migration steps |
 
@@ -124,26 +127,25 @@ continha/
 # Install dependencies
 npm install
 
-# Run in development mode (Tauri + Next.js)
-npm run tauri:dev
+# Vite dev server (port 1420)
+npm run dev
 
-# Or separately:
-npm run dev          # Next.js dev server (port 3001)
-npm run tauri dev    # Tauri dev (depends on above)
+# Tauri dev (frontend + backend)
+npm run tauri dev
 ```
 
 ### Building
 
 ```bash
-# Build for production
-npm run tauri:build
+# Build frontend + Tauri desktop app
+npm run tauri build
 ```
 
 ---
 
 ## Architecture Highlights
 
-1. **Tauri IPC as Primary Channel**: The frontend calls Rust via `invoke('commandName', { ... })` — message passing nativo, sem HTTP. Next.js API Routes exist only for auxiliary operations (seed, reports, LLM).
+1. **Tauri IPC as Primary Channel**: The frontend calls Rust via `invoke('commandName', { ... })` — message passing nativo, sem HTTP. All data operations go through Tauri Commands.
 
 2. **Core-First (G-A01)**: Business logic lives in Rust (`src-tauri/src/engine/`). The frontend calls Tauri Commands; never the reverse. Layers: Models → Engine → Repositories → Commands → Frontend.
 
@@ -159,8 +161,6 @@ See [`ARQUITETURA.md`](./ARQUITETURA.md) for the full architecture document.
 
 ## Contributing to Documentation
 
-- Follow the [Guardrails](./GUARDRAILS.md) for all changes
-- See [Principles of Work](../../user_refs/PRINCIPIOS-DE-TRABALHO.md) (pt) for process and collaboration rules
 - ADRs are permanent. Mark superseded ones; do not delete
 - Keep this `README.md` updated when adding or changing documents
 
@@ -170,5 +170,6 @@ See [`ARQUITETURA.md`](./ARQUITETURA.md) for the full architecture document.
 
 | Date | Change | Author |
 |------|--------|--------|
-| 2026-07-01 | Stack corrected: Tauri IPC como canal primario, API Routes auxiliares; react-hook-form + Zod + rusqlite adicionados | Assistant |
+| 2026-07-04 | Stack corrected: React 18 + Vite 6 + Tailwind 3; removed Next.js, TanStack Query, Prisma references | Assistant |
+| 2026-07-01 | Stack corrected: Tauri IPC como canal primario, API Routes auxiliares | Assistant |
 | 2026-06-30 | Created unified documentation index, clarified hybrid Next.js + Tauri architecture | Assistant |

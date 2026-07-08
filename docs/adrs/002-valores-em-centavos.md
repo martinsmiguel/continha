@@ -1,11 +1,11 @@
 ---
 id: ADR-002
-title: Valores monetarios armazenados em centavos
+title: Monetary Values Stored as Integer Cents
 type: adr
 status: accepted
 created: 2026-03-18
 author: Miguel Martins
-language: pt
+language: pt-br
 supersedes: []
 tags: [database, finance, precision, architecture]
 ---

@@ -1,13 +1,13 @@
 ---
-title: Especificacao do Sistema - Continha
-type: specification
+title: System Specification - Continha
+type: memory
 created: 2026-05-11
 author: Miguel Martins
-language: pt
-last_updated: 2026-06-30
+language: pt-br
+last_updated: 2026-07-04
 ---
 
-# Especificacao do Sistema
+# Especificação do Sistema
 
 Documento de requisitos e especificacao funcional do Continha.
 
@@ -22,16 +22,15 @@ O Continha e um aplicativo desktop de controle financeiro colaborativo multi-usu
 | Componente | Tecnologia | Versao |
 |-----------|-----------|--------|
 | Desktop Shell | Tauri | 2.x |
-| Frontend | Next.js (App Router) + React | 16.x + 19.x |
-| Estilizacao | Tailwind CSS | 4.x |
+| Frontend | React + Vite | 18.x + 6.x |
+| Estilizacao | Tailwind CSS | 3.x |
 | State Management | Zustand | 5.x |
-| Server State | TanStack Query | 5.x |
 | Formularios | React Hook Form | 7.x |
 | Validacao | Zod | 4.x |
 | Backend | Rust | 2021 |
 | Database Driver | rusqlite | 0.32 |
 | Database | SQLite (.planner) | 3.x |
-| Valores Monetarios | Inteiros (centavos) | — |
+| Valores Monetarios | Inteiros (centavos) | --- |
 
 ---
 
@@ -131,7 +130,7 @@ O Continha e um aplicativo desktop de controle financeiro colaborativo multi-usu
 | RNF-001 | 100% offline, sem dependencia de internet | Disponibilidade |
 | RNF-002 | Dados armazenados em arquivo `.planner` local | Persistencia |
 | RNF-003 | File locking obrigatorio para acesso ao .planner (G-S02) | Concorrencia |
-| RNF-004 | Valores monetarios em centavos (inteiros) — sem Float | Precisao |
+| RNF-004 | Valores monetarios em centavos (inteiros) --- sem Float | Precisao |
 | RNF-005 | TypeScript strict mode no frontend (G-Q02) | Qualidade |
 | RNF-006 | Validacao de entrada em toda borda (Zod) (Principio #19) | Seguranca |
 | RNF-007 | Interface em portugues (BRL) | Localizacao |
@@ -144,44 +143,33 @@ O Continha e um aplicativo desktop de controle financeiro colaborativo multi-usu
 
 ## 5. Mapeamento Telas x Contratos
 
-| Tela | Contrato | Rotas Frontend | Commands Consumidos |
-|------|----------|---------------|---------------------|
-| LauncherHome | `launcher-home.contract.ts` | `/` | `get_changelog`, `list_profiles` |
-| ProfileSelect | `profile-select.contract.ts` | `/` (dialog) | `create_member`, `list_members`, `update_member` |
-| MainMenu | `main-menu.contract.ts` | `/menu` | — |
-| SinglePlayer | `single-player.contract.ts` | `/single` | `list_planners`, `create_planner`, `delete_planner` |
-| MultiPlayer | `multi-player.contract.ts` | `/multi` | `list_planners`, `invite_member`, `accept_invitation` |
-| FinancialDashboard | `financial-dashboard.contract.ts` | `/[id]` | `get_planner`, `list_transactions`, `create_transaction`, `list_goals`, `get_global_liquidity` |
-| Settings | `settings.contract.ts` | `/settings` | `update_member`, `update_planner_metadata` |
+| Tela | Contrato | Commands Consumidos |
+|------|----------|---------------------|
+| LauncherHome | `launcher-home.contract.ts` | `get_changelog`, `list_profiles` |
+| ProfileSelect | `profile-select.contract.ts` | `create_member`, `list_members`, `update_member` |
+| MainMenu | `main-menu.contract.ts` | --- |
+| SinglePlayer | `single-player.contract.ts` | `list_planners`, `create_planner`, `delete_planner` |
+| MultiPlayer | `multi-player.contract.ts` | `list_planners`, `invite_member`, `accept_invitation` |
+| FinancialDashboard | `financial-dashboard.contract.ts` | `get_planner`, `list_transactions`, `create_transaction`, `list_goals`, `get_global_liquidity` |
+| Settings | `settings.contract.ts` | `update_member`, `update_planner_metadata` |
 
 ---
 
 ## 6. Arquitetura de Comunicacao
 
-O frontend se comunica com o backend de duas formas:
-
-### 6.1 Tauri Commands (Primario)
-
-Para todas as operacoes de dominio: o frontend chama `invoke('commandName', { ... })`, que executa funcoes Rust via IPC nativo (message passing). O Rust valida, aplica regras de negocio via `engine/`, e persiste via `repositories/` (rusqlite).
+O frontend se comunica com o backend exclusivamente via **Tauri Commands**:
 
 ```
-Frontend (React) → invoke('create_transaction', { ... }) → Tauri IPC
-                                                              → commands/transaction_cmds.rs
-                                                              → engine/ (regras)
-                                                              → repositories/ (rusqlite)
-                                                              → SQLite (.planner)
+Frontend (React) -> invoke('create_transaction', { ... }) -> Tauri IPC
+                                                              -> commands/transaction_cmds.rs
+                                                              -> engine/ (regras)
+                                                              -> repositories/ (rusqlite)
+                                                              -> SQLite (.planner)
 ```
 
-### 6.2 API Routes (Auxiliar)
+Nao ha servidor HTTP interno. O Tauri IPC (message passing) serializa os argumentos como JSON e transmite via protocolo nativo do WebView (WRY).
 
-Rotas Next.js mantidas apenas para operacoes que nao fazem parte do dominio principal de dados:
-
-| Rota | Proposito |
-|------|-----------|
-| `POST /api/seed` | Popular dados de teste |
-| `GET /api/reports` | Relatorios e exportacoes |
-| `POST /api/ollama` | Integracao com LLM local |
-| `GET /api/changelog` | Changelog do app |
+Em ambiente de desenvolvimento (fora do Tauri WebView), o frontend usa browser-storage como fallback simulado.
 
 ---
 
@@ -202,7 +190,7 @@ Real Liquidity = Available Balance - Future Commitments
 ### 7.3 Ciclo de Vida de Transacao
 
 ```
-pending → confirmed → (opcional: cancelled)
+pending -> confirmed -> (opcional: cancelled)
 ```
 
 - `pending`: transacao registrada, aguardando confirmacao
@@ -211,7 +199,7 @@ pending → confirmed → (opcional: cancelled)
 
 ### 7.4 Metas (Sinking Funds)
 
-Metas sao "virtuais" — o dinheiro real esta na liquidez. Cada contribuicao a uma meta e registrada como transacao separada. (ADR-006)
+Metas sao "virtuais" --- o dinheiro real esta na liquidez. Cada contribuicao a uma meta e registrada como transacao separada. (ADR-006)
 
 ---
 
@@ -224,8 +212,7 @@ Metas sao "virtuais" — o dinheiro real esta na liquidez. Cada contribuicao a u
 | Commits de uma linha | Sem corpo, sem `Co-Authored-By` | `feat: add transaction form` |
 | Arquivos de tela: kebab-case | Nomes de arquivo com hifen | `profile-select.contract.ts` |
 | Componentes: PascalCase | Nomes de componentes React | `ProfileSelectScreen` |
-| Rotas: kebab-case | URLs amigaveis | `/single-player` |
-| Sem emojis em arquivos | Nem codigo, nem docs | Use [OK] em vez de ✅ |
+| Sem emojis em arquivos | Nem codigo, nem docs | Use [OK] em vez de :white_check_mark: |
 
 ---
 
@@ -233,18 +220,20 @@ Metas sao "virtuais" — o dinheiro real esta na liquidez. Cada contribuicao a u
 
 ### Frontend (npm)
 
-- next, react, react-dom
-- tailwindcss, tailwind-merge
-- zustand (state)
-- @tanstack/react-query (server state)
-- zod (validacao)
-- react-hook-form (formularios)
-- @tauri-apps/api, @tauri-apps/cli (Tauri)
+- react, react-dom (18.x)
+- vite, @vitejs/plugin-react (6.x)
+- tailwindcss, tailwind-merge (3.x)
+- zustand (5.x) --- estado global
+- zod (4.x) --- validacao
+- react-hook-form (7.x) --- formularios
+- @tauri-apps/api, @tauri-apps/cli (2.x) --- Tauri IPC
 - lucide-react (icones)
 - framer-motion (animacoes)
 - recharts (graficos)
 - papaparse (CSV)
 - date-fns (datas)
+- sonner (toast/notificacoes)
+- next-themes (tema claro/escuro)
 
 ### Backend (Rust/Cargo)
 
@@ -270,26 +259,25 @@ Metas sao "virtuais" — o dinheiro real esta na liquidez. Cada contribuicao a u
 | CRUD de transacoes | Concluido |
 | Dashboard com metricas | Concluido |
 | Temas (Liquid Glass) | Concluido |
-| Tauri Commands como camada primaria | Em andamento |
+| Tauri Commands como camada unica de dados | Concluido |
+| Limpeza de frontends legados (SvelteKit, Next.js) | Concluido |
 | Metas (Goals) | Planejado |
 | Multi-user roles | Planejado |
 | Onboarding flexivel | Planejado |
-| TanStack Query integrado com invoke() | Planejado |
-| react-hook-form + Zod nos formularios | Planejado |
+| Importacao/exportacao CSV | Planejado |
+| Testes E2E | Planejado |
 
 ---
 
 ## 11. Referencias
 
-- [ARQUITETURA.md](./ARQUITETURA.md) — Arquitetura detalhada
-- [ROTEIRO_DE_USO.md](./ROTEIRO_DE_USO.md) — Fluxo de uso completo
-- [GUARDRAILS.md](./GUARDRAILS.md) — Regras nao negociáveis
-- [ADR-001](./ADRS/001-transaction-schema-and-engine.md) — Schema de transacoes
-- [ADR-002](./ADRS/002-valores-em-centavos.md) — Centavos
-- [ADR-005](./ADRS/005-liquid-glass-ui-design-system.md) — Design System
-- [ADR-006](./ADRS/006-goals-system-architecture.md) — Metas
-- [ADR-011](./ADRS/011-nextjs-tauri-architecture.md) — Decisao arquitetural completa (stack + dados)
-- [PRINCIPIOS-DE-TRABALHO.md](../user_refs/PRINCIPIOS-DE-TRABALHO.md) — Principios de processo
+- [ARQUITETURA.md](./ARQUITETURA.md) --- Arquitetura detalhada
+- [ROTEIRO_DE_USO.md](./ROTEIRO_DE_USO.md) --- Fluxo de uso completo
+- [ADR-001](./ADRS/001-transaction-schema-and-engine.md) --- Schema de transacoes
+- [ADR-002](./ADRS/002-valores-em-centavos.md) --- Centavos
+- [ADR-005](./ADRS/005-liquid-glass-ui-design-system.md) --- Design System
+- [ADR-006](./ADRS/006-goals-system-architecture.md) --- Metas
+- [ADR-011](./ADRS/011-nextjs-tauri-architecture.md) --- Decisao arquitetural completa (stack + dados)
 
 ---
 
@@ -297,6 +285,7 @@ Metas sao "virtuais" — o dinheiro real esta na liquidez. Cada contribuicao a u
 
 | Data | Mudanca | Autor |
 |------|---------|-------|
+| 2026-07-04 | Stack corrigida: React 18 + Vite 6 + Tailwind 3; removido Next.js API Routes, TanStack Query, Prisma | Assistant |
 | 2026-07-01 | Stack corrigida: Tauri Commands como primario, API Routes como auxiliar; react-hook-form + Zod adicionados | Assistant |
 | 2026-06-30 | Recriada do zero apos perda do arquivo original; stack corrigida para Next.js 16 + Tauri 2 + Rust | Assistant |
 | 2026-05-11 | Criacao inicial | Miguel Martins |

@@ -1,11 +1,12 @@
 ---
 id: ADR-005
 title: Liquid Glass UI Design System
+type: adr
 status: accepted
 created: 2026-03-20
 last_updated: 2026-03-21
 author: Miguel Martins
-language: pt
+language: pt-br
 supersedes: []
 tags: [ui, design-system, frontend, glassmorphism]
 ---
@@ -192,22 +193,22 @@ src/lib/
 │   └── tokens.ts              # Design tokens (cores, tipografia)
 ├── components/
 │   ├── base/                  # Componentes base reutilizáveis
-│   │   ├── GlassCard.svelte
-│   │   ├── GlassButton.svelte
-│   │   ├── GlassInput.svelte
-│   │   ├── GlassSelect.svelte
-│   │   └── LiquidBadge.svelte
+│   │   ├── GlassCard.tsx
+│   │   ├── GlassButton.tsx
+│   │   ├── GlassInput.tsx
+│   │   ├── GlassSelect.tsx
+│   │   └── LiquidBadge.tsx
   │ ├── domain/                       # Componentes específicos do domínio
-  │ │   ├── BalanceCard.svelte
-  │ │   ├── TransactionItem.svelte
-  │ │   ├── MemberAvatar.svelte
-  │ │   ├── TransactionForm.svelte
-  │ │   ├── AvatarSelector.svelte     # [NOVO] Seleção de avatar/perfil
-  │ │   ├── PlannerCard.svelte        # [NOVO] Card de save file
-  │ │   └── SidebarNavigation.svelte  # [NOVO] Navegação lateral
+  │ │   ├── BalanceCard.tsx
+  │ │   ├── TransactionItem.tsx
+  │ │   ├── MemberAvatar.tsx
+  │ │   ├── TransactionForm.tsx
+  │ │   ├── AvatarSelector.tsx     # [NOVO] Seleção de avatar/perfil
+  │ │   ├── PlannerCard.tsx        # [NOVO] Card de save file
+  │ │   └── SidebarNavigation.tsx  # [NOVO] Navegação lateral
   │ └── layout/
-  │     ├── MenuOverlay.svelte        # [NOVO] Menu overlay estilo pause
-  │     └── AppHeader.svelte          # [NOVO] Header global
+  │     ├── MenuOverlay.tsx        # [NOVO] Menu overlay estilo pause
+  │     └── AppHeader.tsx          # [NOVO] Header global
 ├── stores/
 │   ├── transactions.ts        # Store de transações
 │   └── members.ts            # Store de membros
@@ -216,13 +217,13 @@ src/lib/
 └── types/
     └── index.ts              # Tipos TypeScript
 
-src/routes/
-├── +layout.svelte            # Layout com tema escuro
-├── +page.svelte              # Home com dashboard
-└── transactions/
-    ├── +page.svelte          # Lista de transações
-    └── new/
-        └── +page.svelte      # Nova transação
+src/layouts/
+├── RootLayout.tsx          # Layout com tema escuro
+├── pages/
+│   ├── Dashboard.tsx       # Home com dashboard
+│   ├── Transactions.tsx    # Lista de transações
+│   └── NewTransaction.tsx  # Nova transação
+└── router.tsx              # Configuração React Router
 
 static/
 ├── global.css                # CSS global + variáveis
@@ -406,7 +407,7 @@ module.exports = {
 - Documentação de componentes para fluxo Avatar -> Planner
 
 **Racional:**
-Navegação de jogos (Minecraft, RPGs) + IDEs (VS Code) requer componentes de seleção hierárquica. Sistema de materials permite hierarquia visual clara entre telas (ultraThin) e modais (ultraThick).
+Navegação de jogos e IDEs (VS Code) requer componentes de seleção hierárquica. Sistema de materials permite hierarquia visual clara entre telas (ultraThin) e modais (ultraThick).
 
 ## Referências
 

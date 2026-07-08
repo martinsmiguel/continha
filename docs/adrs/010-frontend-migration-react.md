@@ -6,7 +6,7 @@ status: accepted
 created: 2026-03-27
 last_updated: 2026-06-30
 author: Miguel Martins
-language: pt
+language: pt-br
 supersedes: []
 tags: [frontend, migration, react, nextjs, tauri, architecture, ui]
 ---
@@ -394,7 +394,7 @@ src/routes/wizard/create/+page.svelte → src/pages/WizardCreate.tsx
 
 ---
 
-**Status:** Proposed
+**Status:** Accepted
 **Data:** 2026-03-27
 **Autor:** Miguel Martins
 
@@ -404,6 +404,6 @@ ADR criado seguindo processo estrito de AI_INSTRUCTIONS.md. Migração de fronte
 **Evolucao da Stack (Junho 2026):**
 Durante a implementacao, a stack final divergiu do plano original por razoes de integracao com Tauri e roteamento:
 - **Plano original:** React 18 + Vite + React Router
-- **Stack final:** Next.js 16 (App Router) + React 19 + Tailwind 4 + Zustand 5
+- **Stack final:** Vite 6 + React 18 + Tailwind 3 + React Router DOM
 
-O Next.js App Router substituiu o React Router, e a versao do React foi atualizada para 19. O Vite permanece como build tool interna do Next.js (via Turbopack). A decisao arquitetural central (migrar de Svelte para React) foi mantida. Consulte ADR-011 para o racional completo da escolha por Next.js.
+A stack final manteve o Vite como build tool e React Router DOM para roteamento, abandonando a abordagem Next.js por simplicidade e integracao direta com Tauri. A decisao arquitetural central (migrar de Svelte para React) foi mantida.

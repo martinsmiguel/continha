@@ -1,10 +1,11 @@
 ---
 id: ADR-006
 title: Goals System (Sinking Funds) Architecture
+type: adr
 status: accepted
 created: 2026-03-20
 author: Miguel Martins
-language: pt
+language: pt-br
 supersedes: []
 tags: [goals, sinking-funds, savings, architecture]
 ---
@@ -108,10 +109,10 @@ src/lib/
 │   └── goal.ts              # TypeScript types
 ├── stores/
 │   └── goals.ts             # Goals store
-└── components/domain/
-    ├── GoalCard.svelte      # Card de meta
-    ├── GoalProgress.svelte  # Barra de progresso
-    └── GoalForm.svelte      # Form criar/editar
+└── src/features/goals/
+    ├── GoalCard.tsx      # Card de meta
+    ├── GoalProgress.tsx  # Barra de progresso
+    └── GoalForm.tsx      # Form criar/editar
 ```
 
 #### Modelo Rust

@@ -1,10 +1,11 @@
 ---
 id: ADR-001
 title: Transaction Schema and Engine Architecture
+type: adr
 status: accepted
 created: 2026-03-18
 author: Miguel Martins
-language: pt
+language: pt-br
 supersedes: []
 tags: [database, schema, transactions, architecture]
 ---

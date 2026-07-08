@@ -3,7 +3,7 @@ title: Frontend Migration Runbook
 type: runbook
 created: 2026-03-29
 author: Miguel Martins
-language: en
+language: en-us
 last_validated: 2026-03-29
 ---
 
@@ -13,7 +13,7 @@ last_validated: 2026-03-29
 
 **Status:** Completed
 
-> **Nota sobre a stack final:** A migracao descreve o plano original (React 18 + Vite). Durante a implementacao, a stack evoluiu para Next.js 16 + React 19 + Tailwind 4, mantendo o objetivo central (migrar de Svelte para React). Consulte ADR-011 para o racional completo.
+> **Note on final stack:** The migration followed the original plan (React 18 + Vite). The stack was later simplified to React 18 + Vite + Tailwind 3 + Tauri Commands, removing Next.js, TanStack Query and Prisma. See ADR-010 for the final architecture.
 
 **Last Validated:** 2026-03-29
 
@@ -273,7 +273,7 @@ If migration needs to be rolled back:
 - **Impact:** Low - these are old Svelte files that will be removed
 - **Resolution:** Will be cleaned up when Svelte files are removed
 
-### TODO: Tauri Integration
+### Known Issue: Tauri Integration
 - **Issue:** Planner store uses mock data instead of Tauri commands
 - **Impact:** Medium - planner creation and selection not fully functional
 - **Resolution:** Need to integrate with Tauri commands in future iteration
@@ -300,8 +300,7 @@ If migration needs to be rolled back:
 - [ADR-010](../adrs/010-frontend-migration-react.md) - Frontend Migration Decision
 - [ADR-009](../adrs/009-flexible-navigation-architecture.md) - Navigation Architecture
 - [OVERVIEW.md](../product/OVERVIEW.md) - Product Overview
-- [Guardrails](../GUARDRAILS.md) - Development Standards
-- [CHANGELOG.md](../../CHANGELOG.md) - Change Log
+- [README.md](../README.md) - Documentation Index
 
 ---
 

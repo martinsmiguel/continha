@@ -1,15 +1,18 @@
 ---
 id: ADR-011
-title: Stack de Apresentacao e Arquitetura de Dados
+title: Presentation Stack and Data Architecture
 type: adr
-status: accepted
+status: superseded
+superseded_by: ADR-010
 created: 2026-06-30
 updated: 2026-07-01
 author: Miguel Martins
-language: pt
+language: pt-br
 supersedes: [ADR-010 (parcial)]
 tags: [architecture, frontend, nextjs, tauri, integration, data-layer]
 ---
+
+> **Nota:** Esta decisao foi superada — a implementacao real usa Vite 6 + React 18 + Tailwind 3 + React Router DOM. Consulte ADR-010 para a arquitetura final.
 
 ## Contexto
 

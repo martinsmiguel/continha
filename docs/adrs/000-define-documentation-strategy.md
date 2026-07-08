@@ -1,17 +1,18 @@
 ---
 id: ADR-000
 title: Define Documentation as Code Strategy
+type: adr
 status: accepted
 created: 2026-03-17
 author: Miguel Martins
-language: pt
+language: pt-br
 supersedes: []
-tags: [documentation, process, tauri, nextjs, react]
+tags: [documentation, process, tauri, react]
 ---
 
 ## Contexto
 
-O projeto Continha e um sistema financeiro offline para grupos pequenos (2-8 pessoas). Como e um projeto de longo prazo com arquitetura complexa (Tauri 2.0 + Rust + SQLite + Next.js), precisamos de uma estrategia de documentacao que:
+O projeto Continha e um sistema financeiro offline para grupos pequenos (2-8 pessoas). Como e um projeto de longo prazo com arquitetura complexa (Tauri 2.0 + Rust + SQLite + React), precisamos de uma estrategia de documentacao que:
 
 1. **Nao fique desatualizada** - Documentacao tradicional separada do codigo rapidamente perde sincronia
 2. **Facilite onboarding** - Novos desenvolvedores precisam entender decisoes arquiteturais rapidamente

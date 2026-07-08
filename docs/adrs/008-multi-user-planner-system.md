@@ -1,10 +1,11 @@
 ---
 id: ADR-008
 title: Multi-User Planner System with Invitation Flow
+type: adr
 status: proposed
 created: 2026-03-23
 author: Miguel Martins
-language: pt
+language: pt-br
 supersedes: []
 tags: [multi-user, permissions, invitations, collaboration, architecture]
 ---
@@ -17,7 +18,7 @@ O Continha precisa de um fluxo colaborativo onde múltiplos perfis podem partici
 1. Planner é criado por um usuário, mas outros perfis não podem acessar automaticamente
 2. Não há sistema de convites para adicionar membros
 3. Não há controle de permissões (quem pode criar/editar transações)
-4. Flujo de trabalho para criar um planner compartilhado é ausente
+4. Fluxo de trabalho para criar um planner compartilhado é ausente
 
 **Escenario de uso:**
 - Casal cria um planner (pagamento de aluguel, compras da casa)
@@ -136,7 +137,7 @@ Cenário 1: Criar novo membro no planner
 8. O outro usuário abre o app com o token
 9. Sistema valida token, encontra planner
 10. Cria planner_members record com is_active = false
-11. System notifica: "Convite pendente para XXX"
+11. System notifica: "Convite pendente"
 
 Cenário 2: Usuário com token abre o app
 

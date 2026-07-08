@@ -1,10 +1,11 @@
 ---
 id: ADR-009
 title: Flexible Navigation Architecture - "Jornada Fluida"
+type: adr
 status: accepted
 created: 2026-03-23
 author: Miguel Martins
-language: pt
+language: pt-br
 supersedes: [007-onboarding-flow-and-app-state]
 tags: [navigation, ux, state-machine, onboarding, architecture]
 ---
@@ -115,7 +116,7 @@ As mudancas sao apenas de **fluxo/navegacao**, nao de dados:
 
 ### 6. Sistema de Guards - Simplificado
 
-**ANTES:** Guards obrigatorios em +layout.svelte
+**ANTES:** Guards obrigatorios em RootLayout.tsx
 ```typescript
 // Redirecionamentos forcados
 FIRST_LAUNCH → /welcome
@@ -362,7 +363,7 @@ getHomeRoute(state: AppState): string {
 
 ---
 
-**Status:** Proposed
+**Status:** Accepted
 **Data:** 2026-03-23
 **Ultima Revisao:** 2026-03-24
 **Autor:** Miguel Martins
