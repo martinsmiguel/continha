@@ -254,10 +254,10 @@ export function ExportDialog({ open, onOpenChange, report, months, members = [],
                     </SelectContent>
                   </Select>
                   {ollamaOk === false && (
-                    <p className="text-xs text-amber-600">Ollama nao detectado. Instale e inicie o Ollama para usar IA.</p>
+                    <p className="text-xs text-[var(--palette-amber-600)]">Ollama nao detectado. Instale e inicie o Ollama para usar IA.</p>
                   )}
                   {ollamaOk === true && (
-                    <p className="text-xs text-emerald-600">Ollama disponivel.</p>
+                    <p className="text-xs text-[var(--palette-emerald-600)]">Ollama disponivel.</p>
                   )}
                 </div>
               </>

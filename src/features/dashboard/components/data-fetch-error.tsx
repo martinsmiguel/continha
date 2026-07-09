@@ -28,12 +28,12 @@ export function DataFetchError({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         className={cn(
-          'flex items-center gap-3 p-3 rounded-xl border border-amber-500/20 bg-amber-500/5',
+          'flex items-center gap-3 p-3 rounded-xl border border-[var(--palette-amber-500)]/20 bg-[var(--palette-amber-500)]/5',
           className,
         )}
       >
-        <WifiOff className="w-4 h-4 text-amber-500 shrink-0" />
-        <p className="text-sm text-amber-700 dark:text-amber-400 flex-1">
+        <WifiOff className="w-4 h-4 text-[var(--palette-amber-500)] shrink-0" />
+        <p className="text-sm text-[var(--palette-amber-700)] dark:text-[var(--palette-amber-400)] flex-1">
           {title}
         </p>
         {retry && (
@@ -42,7 +42,7 @@ export function DataFetchError({
             size="sm"
             onClick={retry}
             disabled={retrying}
-            className="h-7 px-2 text-amber-600 hover:text-amber-700 hover:bg-amber-500/10 shrink-0"
+            className="h-7 px-2 text-[var(--palette-amber-600)] hover:text-[var(--palette-amber-700)] hover:bg-[var(--palette-amber-500)]/10 shrink-0"
           >
             <RefreshCw className={cn('w-3.5 h-3.5', retrying && 'animate-spin')} />
           </Button>
@@ -61,8 +61,8 @@ export function DataFetchError({
         className,
       )}
     >
-      <div className="w-16 h-16 rounded-2xl bg-amber-500/10 flex items-center justify-center mb-5 ring-1 ring-amber-500/20">
-        <AlertTriangle className="w-7 h-7 text-amber-500" />
+      <div className="w-16 h-16 rounded-2xl bg-[var(--palette-amber-500)]/10 flex items-center justify-center mb-5 ring-1 ring-[var(--palette-amber-500)]/20">
+        <AlertTriangle className="w-7 h-7 text-[var(--palette-amber-500)]" />
       </div>
       <h3 className="text-base font-semibold text-foreground/80 mb-1.5">
         {title}
