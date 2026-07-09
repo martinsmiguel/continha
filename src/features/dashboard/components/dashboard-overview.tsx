@@ -157,11 +157,11 @@ interface KPICardProps {
 
 function KPICard({ title, value, subtitle, trend, icon: Icon, color, loading }: KPICardProps) {
   const colorClasses = {
-    emerald: 'bg-emerald-500/10 text-emerald-600 border-emerald-200',
-    rose: 'bg-rose-500/10 text-rose-600 border-rose-200',
-    blue: 'bg-blue-500/10 text-blue-600 border-blue-200',
-    amber: 'bg-amber-500/10 text-amber-600 border-amber-200',
-    violet: 'bg-violet-500/10 text-violet-600 border-violet-200',
+    emerald: 'bg-[var(--palette-emerald-500)]/10 text-[var(--palette-emerald-600)] border-[var(--palette-emerald-200)]',
+    rose: 'bg-[var(--palette-rose-500)]/10 text-[var(--palette-rose-600)] border-[var(--palette-rose-200)]',
+    blue: 'bg-[var(--palette-blue-500)]/10 text-[var(--palette-blue-600)] border-[var(--palette-blue-200)]',
+    amber: 'bg-[var(--palette-amber-500)]/10 text-[var(--palette-amber-600)] border-[var(--palette-amber-200)]',
+    violet: 'bg-[var(--palette-violet-500)]/10 text-[var(--palette-violet-600)] border-[var(--palette-violet-200)]',
   }
 
   if (loading) {
@@ -189,7 +189,7 @@ function KPICard({ title, value, subtitle, trend, icon: Icon, color, loading }: 
           {trend && (
             <div className={cn(
               'flex items-center gap-1 text-sm font-medium px-2 py-1 rounded-full',
-              trend.positive ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
+              trend.positive ? 'bg-[var(--palette-emerald-100)] text-[var(--palette-emerald-700)]' : 'bg-[var(--palette-rose-100)] text-[var(--palette-rose-700)]'
             )}>
               {trend.positive ? <ArrowUpRight className="w-4 h-4" /> : <ArrowDownRight className="w-4 h-4" />}
               {trend.value}%
@@ -293,7 +293,7 @@ function CashFlowChart({ data, loading }: CashFlowChartProps) {
     <Card className="h-[320px]">
       <CardHeader className="pb-2">
         <CardTitle className="text-base font-semibold flex items-center gap-2">
-          <Activity className="w-4 h-4 text-blue-500" />
+          <Activity className="w-4 h-4 text-[var(--palette-blue-500)]" />
           Fluxo de Caixa
         </CardTitle>
         <CardDescription>Evolução de entradas e saídas</CardDescription>
@@ -398,7 +398,7 @@ function CategoryChart({ data, loading }: CategoryChartProps) {
     <Card className="h-[320px]">
       <CardHeader className="pb-2">
         <CardTitle className="text-base font-semibold flex items-center gap-2">
-          <Target className="w-4 h-4 text-violet-500" />
+          <Target className="w-4 h-4 text-[var(--palette-violet-500)]" />
           Por Categoria
         </CardTitle>
         <CardDescription>Distribuição das despesas</CardDescription>
@@ -570,7 +570,7 @@ function RecentTransactions({ transactions, loading, onViewAll }: RecentTransact
       <CardHeader className="flex flex-row items-center justify-between pb-2">
         <div>
           <CardTitle className="text-base font-semibold flex items-center gap-2">
-            <Receipt className="w-4 h-4 text-slate-500" />
+            <Receipt className="w-4 h-4 text-[var(--palette-slate-500)]" />
             Transações Recentes
           </CardTitle>
           <CardDescription>Últimas movimentações do grupo</CardDescription>
@@ -587,8 +587,8 @@ function RecentTransactions({ transactions, loading, onViewAll }: RecentTransact
             const isIncome = transaction.type === 'income'
             const isExpense = transaction.type === 'expense'
             const Icon = isIncome ? TrendingUp : isExpense ? TrendingDown : ArrowRightLeft
-            const colorClass = isIncome ? 'text-emerald-600' : isExpense ? 'text-rose-600' : 'text-blue-600'
-            const bgClass = isIncome ? 'bg-emerald-50' : isExpense ? 'bg-rose-50' : 'bg-blue-50'
+            const colorClass = isIncome ? 'text-[var(--palette-emerald-600)]' : isExpense ? 'text-[var(--palette-rose-600)]' : 'text-[var(--palette-blue-600)]'
+            const bgClass = isIncome ? 'bg-[var(--palette-emerald-50)]' : isExpense ? 'bg-[var(--palette-rose-50)]' : 'bg-[var(--palette-blue-50)]'
 
             return (
               <motion.div
@@ -617,8 +617,8 @@ function RecentTransactions({ transactions, loading, onViewAll }: RecentTransact
                     className={cn(
                       'text-[10px] px-1.5 py-0',
                       transaction.status === 'confirmed'
-                        ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-100'
-                        : 'bg-amber-100 text-amber-700 hover:bg-amber-100'
+                        ? 'bg-[var(--palette-emerald-100)] text-[var(--palette-emerald-700)] hover:bg-[var(--palette-emerald-100)]'
+                        : 'bg-[var(--palette-amber-100)] text-[var(--palette-amber-700)] hover:bg-[var(--palette-amber-100)]'
                     )}
                   >
                     {transaction.status === 'confirmed' ? 'Pago' : 'Pendente'}
@@ -681,7 +681,7 @@ function MemberBalance({ members, transactions, loading }: MemberBalanceProps) {
     <Card className="h-[320px]">
       <CardHeader className="pb-2">
         <CardTitle className="text-base font-semibold flex items-center gap-2">
-          <Users className="w-4 h-4 text-indigo-500" />
+          <Users className="w-4 h-4 text-[var(--palette-indigo-500)]" />
           Por Membro
         </CardTitle>
         <CardDescription>Contribuição e saldo de cada um</CardDescription>
@@ -696,13 +696,13 @@ function MemberBalance({ members, transactions, loading }: MemberBalanceProps) {
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
                   <span>Pago: {centsToBRL(member.paid)}</span>
                   {member.pending > 0 && (
-                    <span className="text-amber-600">• Pend: {centsToBRL(member.pending)}</span>
+                    <span className="text-[var(--palette-amber-600)]">• Pend: {centsToBRL(member.pending)}</span>
                   )}
                 </div>
               </div>
               <div className={cn(
                 'text-right',
-                member.balance >= 0 ? 'text-emerald-600' : 'text-rose-600'
+                member.balance >= 0 ? 'text-[var(--palette-emerald-600)]' : 'text-[var(--palette-rose-600)]'
               )}>
                 <p className="text-sm font-semibold tabular-nums">
                   {member.balance >= 0 ? '+' : ''}{centsToBRL(Math.abs(member.balance))}

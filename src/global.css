@@ -290,7 +290,11 @@
   --palette-sky-200:      oklch(0.85 0.08 230);
   --palette-sky-500:      oklch(0.62 0.17 250);
   --palette-sky-600:      oklch(0.52 0.16 250);
+  --palette-violet-200:   oklch(0.84 0.08 290);
   --palette-violet-500:   oklch(0.54 0.23 290);
+  --palette-violet-600:   oklch(0.46 0.2 290);
+  --palette-blue-50:      oklch(0.96 0.02 260);
+  --palette-blue-200:     oklch(0.88 0.06 260);
   --palette-blue-500:     oklch(0.58 0.18 260);
   --palette-blue-600:     oklch(0.48 0.18 260);
   --palette-orange-500:   oklch(0.65 0.20 45);
