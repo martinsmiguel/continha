@@ -111,14 +111,14 @@ export function QuadroCard({
       <Card
         className={`cursor-pointer transition-all card-hover ${
           selected
-            ? 'border-emerald-500 ring-2 ring-emerald-500/30 shadow-emerald-500/10'
-            : 'hover:border-emerald-500/50'
+            ? 'border-[var(--palette-emerald-500)] ring-2 ring-[var(--palette-emerald-500)]/30 shadow-[var(--palette-emerald-500)]/10'
+            : 'hover:border-[var(--palette-emerald-500)]/50'
         }`}
         onClick={onClick}
       >
         <CardContent className="p-4">
           <div className="flex items-center gap-3">
-            <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-500">
+            <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-[var(--palette-emerald-500)]/10 text-[var(--palette-emerald-500)]">
               <IconComponent className="w-5 h-5" />
             </div>
             <div className="flex-1 min-w-0">
@@ -148,15 +148,15 @@ export function QuadroCard({
       <Card
         className={`cursor-pointer transition-all card-hover ${
           selected
-            ? 'border-emerald-500 ring-2 ring-emerald-500/30 shadow-lg shadow-emerald-500/10'
-            : 'hover:border-emerald-500/50'
+            ? 'border-[var(--palette-emerald-500)] ring-2 ring-[var(--palette-emerald-500)]/30 shadow-lg shadow-[var(--palette-emerald-500)]/10'
+            : 'hover:border-[var(--palette-emerald-500)]/50'
         }`}
         onClick={onClick}
       >
         <CardContent className="p-5">
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-start gap-3 min-w-0">
-              <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-500 shrink-0">
+              <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-[var(--palette-emerald-500)]/10 text-[var(--palette-emerald-500)] shrink-0">
                 <IconComponent className="w-6 h-6" />
               </div>
               <div className="min-w-0">

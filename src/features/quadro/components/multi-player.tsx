@@ -83,7 +83,7 @@ export function MultiPlayer() {
         </Button>
         <div className="flex-1">
           <h1 className="text-2xl font-bold flex items-center gap-2">
-            <Users className="w-6 h-6 text-emerald-500" />
+            <Users className="w-6 h-6 text-[var(--palette-emerald-500)]" />
             Quadros Compartilhados
           </h1>
           <p className="text-muted-foreground text-sm mt-1">
@@ -103,7 +103,7 @@ export function MultiPlayer() {
         <Button
           onClick={() => setCodeDialogOpen(true)}
           variant="outline"
-          className="border-emerald-500 text-emerald-500 hover:bg-emerald-500/10"
+          className="border-[var(--palette-emerald-500)] text-[var(--palette-emerald-500)] hover:bg-[var(--palette-emerald-500)]/10"
         >
           <LogIn className="w-4 h-4 mr-2" />
           Entrar com Código
@@ -124,8 +124,8 @@ export function MultiPlayer() {
               animate={{ opacity: 1, scale: 1 }}
               className="text-center py-16"
             >
-              <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                <Search className="w-12 h-12 text-emerald-500" />
+              <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-[var(--palette-emerald-500)]/10 flex items-center justify-center">
+                <Search className="w-12 h-12 text-[var(--palette-emerald-500)]" />
               </div>
               <h2 className="text-xl font-bold mb-2">Nenhum quadro compartilhado</h2>
               <p className="text-muted-foreground mb-6">
@@ -134,7 +134,7 @@ export function MultiPlayer() {
               <Button
                 onClick={() => setCodeDialogOpen(true)}
                 variant="outline"
-                className="border-emerald-500 text-emerald-500 hover:bg-emerald-500/10"
+                className="border-[var(--palette-emerald-500)] text-[var(--palette-emerald-500)] hover:bg-[var(--palette-emerald-500)]/10"
               >
                 <LogIn className="w-4 h-4 mr-2" />
                 Entrar com Código
@@ -161,8 +161,8 @@ export function MultiPlayer() {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-500/10">
-                <LogIn className="w-4 h-4 text-emerald-500" />
+              <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--palette-emerald-500)]/10">
+                <LogIn className="w-4 h-4 text-[var(--palette-emerald-500)]" />
               </div>
               Entrar em Quadro
             </DialogTitle>
@@ -195,7 +195,7 @@ export function MultiPlayer() {
               type="submit"
               disabled={joining || !joinCode.trim()}
               onClick={handleJoinWithCode}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white"
+              className="bg-[var(--palette-emerald-600)] hover:bg-[var(--palette-emerald-700)] text-white"
             >
               {joining ? 'Entrando...' : 'Entrar no Quadro'}
             </Button>

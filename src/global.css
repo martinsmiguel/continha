@@ -267,6 +267,7 @@
   --palette-emerald-50:   oklch(0.98 0.03 156);
   --palette-emerald-100:  oklch(0.95 0.05 156);
   --palette-emerald-200:  oklch(0.90 0.09 156);
+  --palette-emerald-300:  oklch(0.85 0.13 156);
   --palette-emerald-400:  oklch(0.78 0.17 156);
   --palette-emerald-500:  oklch(0.62 0.18 156);
   --palette-emerald-600:  oklch(0.52 0.17 156);
@@ -298,9 +299,13 @@
   --palette-blue-500:     oklch(0.58 0.18 260);
   --palette-blue-600:     oklch(0.48 0.18 260);
   --palette-orange-500:   oklch(0.65 0.20 45);
+  --palette-purple-500:   oklch(0.58 0.27 290);
+  --palette-red-400:      oklch(0.62 0.19 10);
+  --palette-red-500:      oklch(0.55 0.22 25);
   --palette-slate-400:    oklch(0.66 0.03 260);
   --palette-slate-500:    oklch(0.55 0.03 260);
   --palette-lime-500:     oklch(0.74 0.19 130);
+  --palette-teal-400:     oklch(0.70 0.14 180);
   --palette-teal-500:     oklch(0.66 0.15 180);
   --palette-red-500:      oklch(0.55 0.22 25);
   --palette-indigo-500:   oklch(0.51 0.21 280);

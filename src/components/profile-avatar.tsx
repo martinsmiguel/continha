@@ -16,42 +16,42 @@ export const AVATAR_CONFIG: Record<string, { key: string; label: string; color: 
   miner: {
     key: 'miner',
     label: 'Aventureiro',
-    color: 'text-amber-500',
+    color: 'text-[var(--palette-amber-500)]',
   },
   builder: {
     key: 'builder',
     label: 'Construtor',
-    color: 'text-orange-500',
+    color: 'text-[var(--palette-orange-500)]',
   },
   explorer: {
     key: 'explorer',
     label: 'Explorador',
-    color: 'text-sky-500',
+    color: 'text-[var(--palette-sky-500)]',
   },
   farmer: {
     key: 'farmer',
     label: 'Fazendeiro',
-    color: 'text-lime-500',
+    color: 'text-[var(--palette-lime-500)]',
   },
   wizard: {
     key: 'wizard',
     label: 'Mago',
-    color: 'text-violet-500',
+    color: 'text-[var(--palette-violet-500)]',
   },
   knight: {
     key: 'knight',
     label: 'Cavaleiro',
-    color: 'text-red-500',
+    color: 'text-[var(--palette-red-500)]',
   },
   archer: {
     key: 'archer',
     label: 'Arqueiro',
-    color: 'text-teal-500',
+    color: 'text-[var(--palette-teal-500)]',
   },
   ninja: {
     key: 'ninja',
     label: 'Ninja',
-    color: 'text-slate-400',
+    color: 'text-[var(--palette-slate-400)]',
   },
 }
 

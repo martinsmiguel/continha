@@ -47,7 +47,7 @@ export function QuadroSettings({
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="text-base flex items-center gap-2">
-            <UserPlus className="w-4 h-4 text-emerald-500" />
+            <UserPlus className="w-4 h-4 text-[var(--palette-emerald-500)]" />
             Convidar Membros
           </CardTitle>
           <CardDescription>Compartilhe o codigo abaixo para convidar novos membros</CardDescription>
@@ -70,7 +70,7 @@ export function QuadroSettings({
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="text-base flex items-center gap-2">
-            <Crown className="w-4 h-4 text-amber-500" />
+            <Crown className="w-4 h-4 text-[var(--palette-amber-500)]" />
             Membros
           </CardTitle>
           <CardDescription>{quadroData?.members?.length || 0} membro(s) no quadro</CardDescription>
@@ -90,7 +90,7 @@ export function QuadroSettings({
                     <div className="flex items-center gap-2">
                       <p className="font-medium text-sm truncate">{member.profile.name}</p>
                       {isCurrentOwner && (
-                        <Badge variant="secondary" className="text-[10px] bg-amber-500/10 text-amber-600 border-amber-500/20">
+                        <Badge variant="secondary" className="text-[10px] bg-[var(--palette-amber-500)]/10 text-[var(--palette-amber-600)] border-[var(--palette-amber-500)]/20">
                           <Crown className="w-3 h-3 mr-1" />
                           Dono
                         </Badge>
@@ -161,7 +161,7 @@ export function QuadroSettings({
                           <Button
                             variant="ghost"
                             size="icon"
-                            className="h-8 w-8 text-muted-foreground hover:text-amber-500"
+                            className="h-8 w-8 text-muted-foreground hover:text-[var(--palette-amber-500)]"
                             title="Transferir propriedade"
                             onClick={() => setSettingsTransferTarget(member.profileId)}
                           >
@@ -183,7 +183,7 @@ export function QuadroSettings({
                                 onTransferOwnership(member.profileId)
                                 setSettingsTransferTarget(null)
                               }}
-                              className="bg-amber-500 text-white hover:bg-amber-600"
+                              className="bg-[var(--palette-amber-500)] text-white hover:bg-[var(--palette-amber-600)]"
                             >
                               Transferir
                             </AlertDialogAction>
@@ -203,7 +203,7 @@ export function QuadroSettings({
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center gap-2">
-              <FileDown className="w-4 h-4 text-blue-500" />
+              <FileDown className="w-4 h-4 text-[var(--palette-blue-500)]" />
               Exportar Dados
             </CardTitle>
             <CardDescription>Baixe todos os dados do quadro como JSON</CardDescription>

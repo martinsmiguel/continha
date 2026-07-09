@@ -60,7 +60,7 @@ export function ProfileSelect() {
     <div className="min-h-screen launcher-bg noise-overlay flex items-center justify-center p-4 relative">
       <div className="w-full max-w-2xl relative z-10">
         <motion.div initial={{ opacity: 0, y: -30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="text-center mb-8">
-          <h1 className="text-5xl font-bold bg-gradient-to-r from-emerald-400 via-emerald-300 to-teal-400 bg-clip-text text-transparent mb-3">
+          <h1 className="text-5xl font-bold bg-gradient-to-r from-[var(--palette-emerald-400)] via-[var(--palette-emerald-300)] to-[var(--palette-teal-400)] bg-clip-text text-transparent mb-3">
             Continha
           </h1>
           <p className="text-muted-foreground text-lg">Selecione seu perfil para continuar</p>
@@ -79,7 +79,7 @@ export function ProfileSelect() {
           ) : (
             profiles.map((profile, index) => (
               <motion.div key={profile.id} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.3, delay: index * 0.05 }} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Card className="cursor-pointer card-hover hover:border-emerald-500/50 overflow-hidden group" onClick={() => handleSelectProfile(profile.id)}>
+                <Card className="cursor-pointer card-hover hover:border-[var(--palette-emerald-500)]/50 overflow-hidden group" onClick={() => handleSelectProfile(profile.id)}>
                   <CardContent className="p-4 flex flex-col items-center gap-3">
                     <motion.div whileHover={{ rotate: [0, -10, 10, 0] }} transition={{ duration: 0.4 }} className="group-hover:scale-110 transition-transform">
                       <ProfileAvatar avatarKey={profile.avatar} size="xl" />
@@ -93,7 +93,7 @@ export function ProfileSelect() {
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3 }}>
-          <Button onClick={() => setDialogOpen(true)} className="w-full h-14 text-base glass hover:bg-emerald-500/10 border-dashed border-2 border-emerald-500/30 hover:border-emerald-500/60" variant="ghost">
+          <Button onClick={() => setDialogOpen(true)} className="w-full h-14 text-base glass hover:bg-[var(--palette-emerald-500)]/10 border-dashed border-2 border-[var(--palette-emerald-500)]/30 hover:border-[var(--palette-emerald-500)]/60" variant="ghost">
             <Plus className="w-5 h-5 mr-2" />
             Criar Novo Perfil
           </Button>
@@ -123,10 +123,10 @@ export function ProfileSelect() {
                   const config = AVATAR_CONFIG[key]
                   return (
                     <motion.button key={key} type="button" whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }} onClick={() => setNewAvatar(key)}
-                      className={`flex flex-col items-center gap-1.5 p-3 rounded-lg border-2 transition-all relative ${newAvatar === key ? 'border-emerald-500 bg-emerald-500/10' : 'border-border hover:border-emerald-500/30'}`}
+                      className={`flex flex-col items-center gap-1.5 p-3 rounded-lg border-2 transition-all relative ${newAvatar === key ? 'border-[var(--palette-emerald-500)] bg-[var(--palette-emerald-500)]/10' : 'border-border hover:border-[var(--palette-emerald-500)]/30'}`}
                     >
                       {newAvatar === key && (
-                        <div className="absolute top-1 right-1 w-4 h-4 rounded-full bg-emerald-500 flex items-center justify-center">
+                        <div className="absolute top-1 right-1 w-4 h-4 rounded-full bg-[var(--palette-emerald-500)] flex items-center justify-center">
                           <Check className="w-3 h-3 text-white" />
                         </div>
                       )}
@@ -139,7 +139,7 @@ export function ProfileSelect() {
             </div>
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>Cancelar</Button>
-              <Button type="submit" disabled={creating || !newName.trim()} className="bg-emerald-600 hover:bg-emerald-700 text-white">
+              <Button type="submit" disabled={creating || !newName.trim()} className="bg-[var(--palette-emerald-600)] hover:bg-[var(--palette-emerald-700)] text-white">
                 {creating ? 'Criando...' : 'Criar Perfil'}
               </Button>
             </DialogFooter>

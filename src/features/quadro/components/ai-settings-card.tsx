@@ -82,7 +82,7 @@ export function AiSettingsCard() {
     <Card>
       <CardHeader className="pb-3">
         <CardTitle className="text-base flex items-center gap-2">
-          <Bot className="w-4 h-4 text-purple-500" />
+          <Bot className="w-4 h-4 text-[var(--palette-purple-500)]" />
           Inteligencia Artificial
         </CardTitle>
         <CardDescription>
@@ -143,11 +143,11 @@ export function AiSettingsCard() {
             {connectionResult && (
               <div className="flex items-start gap-2 mt-2 text-sm">
                 {connectionResult.ok ? (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[var(--palette-emerald-500)] mt-0.5 shrink-0" />
                 ) : (
-                  <XCircle className="w-4 h-4 text-rose-500 mt-0.5 shrink-0" />
+                  <XCircle className="w-4 h-4 text-[var(--palette-rose-500)] mt-0.5 shrink-0" />
                 )}
-                <span className={connectionResult.ok ? 'text-emerald-600' : 'text-rose-600'}>
+                <span className={connectionResult.ok ? 'text-[var(--palette-emerald-600)]' : 'text-[var(--palette-rose-600)]'}>
                   {connectionResult.message}
                 </span>
               </div>
