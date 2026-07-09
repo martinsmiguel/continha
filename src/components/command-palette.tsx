@@ -64,8 +64,8 @@ export function CommandPalette({ open, onOpenChange, onNewTransaction, onImportC
             })}
             className="gap-3"
           >
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-              <Plus className="w-4 h-4 text-emerald-500" />
+            <div className="w-8 h-8 rounded-lg bg-[var(--palette-emerald-500)]/10 flex items-center justify-center">
+              <Plus className="w-4 h-4 text-[var(--palette-emerald-500)]" />
             </div>
             <div className="flex-1">
               <p className="font-medium">Nova Transação</p>
@@ -83,8 +83,8 @@ export function CommandPalette({ open, onOpenChange, onNewTransaction, onImportC
             })}
             className="gap-3"
           >
-            <div className="w-8 h-8 rounded-lg bg-sky-500/10 flex items-center justify-center">
-              <Upload className="w-4 h-4 text-sky-500" />
+            <div className="w-8 h-8 rounded-lg bg-[var(--palette-sky-500)]/10 flex items-center justify-center">
+              <Upload className="w-4 h-4 text-[var(--palette-sky-500)]" />
             </div>
             <div className="flex-1">
               <p className="font-medium">Importar CSV</p>
@@ -99,8 +99,8 @@ export function CommandPalette({ open, onOpenChange, onNewTransaction, onImportC
             onSelect={() => runCommand(() => setDashboardTab('transactions'))}
             className="gap-3"
           >
-            <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
-              <Search className="w-4 h-4 text-amber-500" />
+            <div className="w-8 h-8 rounded-lg bg-[var(--palette-amber-500)]/10 flex items-center justify-center">
+              <Search className="w-4 h-4 text-[var(--palette-amber-500)]" />
             </div>
             <div className="flex-1">
               <p className="font-medium">Ver Transações</p>
@@ -119,8 +119,8 @@ export function CommandPalette({ open, onOpenChange, onNewTransaction, onImportC
             onSelect={() => runCommand(() => setDashboardTab('transactions'))}
             className="gap-3"
           >
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-              <TrendingUp className="w-4 h-4 text-emerald-500" />
+            <div className="w-8 h-8 rounded-lg bg-[var(--palette-emerald-500)]/10 flex items-center justify-center">
+              <TrendingUp className="w-4 h-4 text-[var(--palette-emerald-500)]" />
             </div>
             <div className="flex-1">
               <p className="font-medium">Ver Transações</p>
@@ -132,8 +132,8 @@ export function CommandPalette({ open, onOpenChange, onNewTransaction, onImportC
             onSelect={() => runCommand(() => setDashboardTab('overview'))}
             className="gap-3"
           >
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-              <PieChart className="w-4 h-4 text-emerald-500" />
+            <div className="w-8 h-8 rounded-lg bg-[var(--palette-emerald-500)]/10 flex items-center justify-center">
+              <PieChart className="w-4 h-4 text-[var(--palette-emerald-500)]" />
             </div>
             <div className="flex-1">
               <p className="font-medium">Dashboard</p>
@@ -149,8 +149,8 @@ export function CommandPalette({ open, onOpenChange, onNewTransaction, onImportC
             onSelect={() => runCommand(() => setDashboardTab('overview'))}
             className="gap-3"
           >
-            <div className="w-8 h-8 rounded-lg bg-violet-500/10 flex items-center justify-center">
-              <PieChart className="w-4 h-4 text-violet-500" />
+            <div className="w-8 h-8 rounded-lg bg-[var(--palette-violet-500)]/10 flex items-center justify-center">
+              <PieChart className="w-4 h-4 text-[var(--palette-violet-500)]" />
             </div>
             <div className="flex-1">
               <p className="font-medium">Dashboard</p>
@@ -165,8 +165,8 @@ export function CommandPalette({ open, onOpenChange, onNewTransaction, onImportC
             onSelect={() => runCommand(() => setDashboardTab('reports'))}
             className="gap-3"
           >
-            <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
-              <FileText className="w-4 h-4 text-amber-500" />
+            <div className="w-8 h-8 rounded-lg bg-[var(--palette-amber-500)]/10 flex items-center justify-center">
+              <FileText className="w-4 h-4 text-[var(--palette-amber-500)]" />
             </div>
             <div className="flex-1">
               <p className="font-medium">Relatórios</p>
@@ -181,8 +181,8 @@ export function CommandPalette({ open, onOpenChange, onNewTransaction, onImportC
             onSelect={() => runCommand(() => setDashboardTab('settings'))}
             className="gap-3"
           >
-            <div className="w-8 h-8 rounded-lg bg-slate-500/10 flex items-center justify-center">
-              <Settings className="w-4 h-4 text-slate-500" />
+            <div className="w-8 h-8 rounded-lg bg-[var(--palette-slate-500)]/10 flex items-center justify-center">
+              <Settings className="w-4 h-4 text-[var(--palette-slate-500)]" />
             </div>
             <div className="flex-1">
               <p className="font-medium">Configurações</p>
@@ -201,8 +201,8 @@ export function CommandPalette({ open, onOpenChange, onNewTransaction, onImportC
             onSelect={() => runCommand(() => setTheme(theme === 'dark' ? 'light' : 'dark'))}
             className="gap-3"
           >
-            <div className="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center">
-              <Palette className="w-4 h-4 text-orange-500" />
+            <div className="w-8 h-8 rounded-lg bg-[var(--palette-orange-500)]/10 flex items-center justify-center">
+              <Palette className="w-4 h-4 text-[var(--palette-orange-500)]" />
             </div>
             <div className="flex-1">
               <p className="font-medium">Alternar Tema</p>
@@ -218,8 +218,8 @@ export function CommandPalette({ open, onOpenChange, onNewTransaction, onImportC
             onSelect={() => runCommand(() => navigate('launcher-home'))}
             className="gap-3"
           >
-            <div className="w-8 h-8 rounded-lg bg-slate-500/10 flex items-center justify-center">
-              <LogOut className="w-4 h-4 text-slate-500" />
+            <div className="w-8 h-8 rounded-lg bg-[var(--palette-slate-500)]/10 flex items-center justify-center">
+              <LogOut className="w-4 h-4 text-[var(--palette-slate-500)]" />
             </div>
             <div className="flex-1">
               <p className="font-medium">Voltar ao Launcher</p>

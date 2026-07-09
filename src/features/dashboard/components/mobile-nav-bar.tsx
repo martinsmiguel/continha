@@ -81,8 +81,8 @@ export function MobileNavBar() {
                   whileTap={{ scale: 0.9 }}
                   className={cn(
                     'w-12 h-12 rounded-full flex items-center justify-center shadow-lg',
-                    'bg-emerald-500 text-white',
-                    'hover:bg-emerald-400 active:bg-emerald-600',
+                    'bg-[var(--palette-emerald-500)] text-white',
+                    'hover:bg-[var(--palette-emerald-400)] active:bg-[var(--palette-emerald-600)]',
                     'transition-colors duration-200',
                   )}
                 >
@@ -105,7 +105,7 @@ export function MobileNavBar() {
               {isActive && (
                 <motion.div
                   layoutId="mobile-nav-indicator"
-                  className="absolute -top-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-emerald-500"
+                  className="absolute -top-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[var(--palette-emerald-500)]"
                   transition={{ type: 'spring', stiffness: 500, damping: 30 }}
                 />
               )}
@@ -116,14 +116,14 @@ export function MobileNavBar() {
                 <Icon
                   className={cn(
                     'w-5 h-5 transition-colors duration-200',
-                    isActive ? 'text-emerald-500' : 'text-muted-foreground',
+                    isActive ? 'text-[var(--palette-emerald-500)]' : 'text-muted-foreground',
                   )}
                 />
               </motion.div>
               <span
                 className={cn(
                   'text-[10px] leading-tight font-medium transition-colors duration-200',
-                  isActive ? 'text-emerald-500' : 'text-muted-foreground',
+                  isActive ? 'text-[var(--palette-emerald-500)]' : 'text-muted-foreground',
                 )}
               >
                 {label}
