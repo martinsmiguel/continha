@@ -243,9 +243,9 @@
   /* ═══ THEME-SENSITIVE UTILITY TOKENS ═══ */
   --accent-violet: oklch(0.45 0.22 300);
   --launcher-bg: linear-gradient(135deg, oklch(0.97 0 0) 0%, oklch(0.985 0 0) 50%, oklch(0.95 0 0) 100%);
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-bg-hover: rgba(0, 0, 0, 0.05);
-  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-bg: oklch(1 0 0 / 0.7);
+  --glass-bg-hover: oklch(0 0 0 / 0.05);
+  --glass-border: oklch(0 0 0 / 0.08);
 
   /* ═══ TYPOGRAPHY TOKENS ═══ */
   --font-sans: 'Geist', 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -490,10 +490,10 @@
 
   /* ═══ THEME-SENSITIVE UTILITY TOKENS ═══ */
   --accent-violet: oklch(0.55 0.2 300);
-  --launcher-bg: linear-gradient(135deg, hsl(220 13% 8%) 0%, oklch(0.145 0 0) 50%, oklch(0.18 0 0) 100%);
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --glass-bg-hover: rgba(255, 255, 255, 0.1);
-  --glass-border: rgba(255, 255, 255, 0.1);
+  --launcher-bg: linear-gradient(135deg, oklch(0.09 0 0) 0%, oklch(0.145 0 0) 50%, oklch(0.18 0 0) 100%);
+  --glass-bg: oklch(1 0 0 / 0.05);
+  --glass-bg-hover: oklch(1 0 0 / 0.1);
+  --glass-border: oklch(1 0 0 / 0.1);
 }
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -676,7 +676,7 @@
 
   /* Button glow */
   .btn-glow {
-    box-shadow: 0 0 20px rgba(16, 185, 129, 0.4), 0 0 40px rgba(16, 185, 129, 0.2);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--success) 40%, transparent), 0 0 40px color-mix(in srgb, var(--success) 20%, transparent);
   }
 
 }
