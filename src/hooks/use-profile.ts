@@ -71,7 +71,7 @@ export function useProfileActions() {
         id: profile.id,
         name: profile.name,
         email: null,
-        color: '#7C3AED',
+        color: 'var(--avatar-1)',
         initials: profile.name.slice(0, 2).toUpperCase(),
         imageUrl: null,
         isArchived: false,

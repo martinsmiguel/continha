@@ -311,7 +311,7 @@ function CashFlowChart({ data, loading }: CashFlowChartProps) {
                 <stop offset="95%" stopColor={CHART_COLORS.expense} stopOpacity={0} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
             <XAxis
               dataKey="date"
               tick={{ fontSize: 11 }}
@@ -423,7 +423,7 @@ function CategoryChart({ data, loading }: CategoryChartProps) {
                 </Pie>
                 <Tooltip
                   formatter={(value) => centsToBRL(value as number)}
-                  contentStyle={{ borderRadius: '8px', border: '1px solid #e5e7eb' }}
+                  contentStyle={{ borderRadius: '8px', border: '1px solid var(--chart-grid)' }}
                 />
               </PieChart>
             </ResponsiveContainer>
@@ -468,22 +468,22 @@ function AlertCards({ alerts }: AlertCardProps) {
   // Garante contraste adequado em ambos os modos
   const alertStyles = {
     warning: {
-      border: 'border-l-[#FFB86C]',
-      bg: 'bg-[#FFB86C]/10 dark:bg-[#FFB86C]/15',
-      iconColor: 'text-[#FFB86C]',
-      titleColor: 'text-[#FFB86C]',
+      border: 'border-l-[var(--alert-warning)]',
+      bg: 'bg-[var(--alert-warning)]/10 dark:bg-[var(--alert-warning)]/15',
+      iconColor: 'text-[var(--alert-warning)]',
+      titleColor: 'text-[var(--alert-warning)]',
     },
     success: {
-      border: 'border-l-[#50FA7B]',
-      bg: 'bg-[#50FA7B]/10 dark:bg-[#50FA7B]/15',
-      iconColor: 'text-[#50FA7B]',
-      titleColor: 'text-[#50FA7B]',
+      border: 'border-l-[var(--alert-success)]',
+      bg: 'bg-[var(--alert-success)]/10 dark:bg-[var(--alert-success)]/15',
+      iconColor: 'text-[var(--alert-success)]',
+      titleColor: 'text-[var(--alert-success)]',
     },
     info: {
-      border: 'border-l-[#8BE9FD]',
-      bg: 'bg-[#8BE9FD]/10 dark:bg-[#8BE9FD]/15',
-      iconColor: 'text-[#8BE9FD]',
-      titleColor: 'text-[#8BE9FD]',
+      border: 'border-l-[var(--alert-info)]',
+      bg: 'bg-[var(--alert-info)]/10 dark:bg-[var(--alert-info)]/15',
+      iconColor: 'text-[var(--alert-info)]',
+      titleColor: 'text-[var(--alert-info)]',
     },
   }
 

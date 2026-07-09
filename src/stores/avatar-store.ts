@@ -44,14 +44,14 @@ function getInitials(name: string): string {
 
 function generateAvatarColor(name: string): string {
   const colors = [
-    '#7C3AED',
-    '#14B8A6',
-    '#F87171',
-    '#60A5FA',
-    '#FBBF24',
-    '#A78BFA',
-    '#34D399',
-    '#F472B6',
+    'var(--avatar-1)',
+    'var(--avatar-2)',
+    'var(--avatar-3)',
+    'var(--avatar-4)',
+    'var(--avatar-5)',
+    'var(--avatar-6)',
+    'var(--avatar-7)',
+    'var(--avatar-8)',
   ]
   const index = name.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)
   return colors[index % colors.length]
