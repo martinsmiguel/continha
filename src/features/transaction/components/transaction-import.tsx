@@ -303,9 +303,9 @@ const parseValue = (value: string | number | undefined): number => {
     const tipo = mapActivityToType(atividade, isValorNegativo)
 
     switch (tipo) {
-      case 'income': return 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20'
-      case 'expense': return 'bg-rose-500/10 text-rose-600 border-rose-500/20'
-      case 'transfer': return 'bg-sky-500/10 text-sky-600 border-sky-500/20'
+      case 'income': return 'bg-[var(--palette-emerald-500)]/10 text-[var(--palette-emerald-600)] border-[var(--palette-emerald-500)]/20'
+      case 'expense': return 'bg-[var(--palette-rose-500)]/10 text-[var(--palette-rose-600)] border-[var(--palette-rose-500)]/20'
+      case 'transfer': return 'bg-[var(--palette-sky-500)]/10 text-[var(--palette-sky-600)] border-[var(--palette-sky-500)]/20'
       default: return 'bg-muted text-muted-foreground'
     }
   }
@@ -324,7 +324,7 @@ const parseValue = (value: string | number | undefined): number => {
               className={cn(
                 'border-2 border-dashed transition-colors cursor-pointer',
                 isDragging
-                  ? 'border-emerald-500 bg-emerald-500/5'
+                  ? 'border-[var(--palette-emerald-500)] bg-[var(--palette-emerald-500)]/5'
                   : 'border-border hover:border-muted-foreground/50'
               )}
               onDragOver={handleDragOver}
@@ -333,8 +333,8 @@ const parseValue = (value: string | number | undefined): number => {
               onClick={() => fileInputRef.current?.click()}
             >
               <CardContent className="p-8 text-center">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                  <Upload className="w-8 h-8 text-emerald-500" />
+                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[var(--palette-emerald-500)]/10 flex items-center justify-center">
+                  <Upload className="w-8 h-8 text-[var(--palette-emerald-500)]" />
                 </div>
                 <h3 className="text-lg font-semibold mb-2">Arraste seu arquivo CSV</h3>
                 <p className="text-sm text-muted-foreground mb-4">
@@ -363,8 +363,8 @@ const parseValue = (value: string | number | undefined): number => {
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                      <FileText className="w-5 h-5 text-emerald-500" />
+                    <div className="w-10 h-10 rounded-lg bg-[var(--palette-emerald-500)]/10 flex items-center justify-center">
+                      <FileText className="w-5 h-5 text-[var(--palette-emerald-500)]" />
                     </div>
                     <div>
                       <CardTitle className="text-base">{file.name}</CardTitle>
@@ -435,7 +435,7 @@ const parseValue = (value: string | number | undefined): number => {
                 {isImporting && (
                   <div className="space-y-3">
                     <div className="flex items-center gap-2 text-sm">
-                      <Loader2 className="w-4 h-4 animate-spin text-emerald-500" />
+                      <Loader2 className="w-4 h-4 animate-spin text-[var(--palette-emerald-500)]" />
                       <span>Importando transações...</span>
                     </div>
                     <Progress value={importProgress} className="h-2" />
@@ -450,14 +450,14 @@ const parseValue = (value: string | number | undefined): number => {
                   <div className={cn(
                     'rounded-lg p-4 space-y-3',
                     importResult.imported > 0
-                      ? 'bg-emerald-500/10 border border-emerald-500/20'
-                      : 'bg-rose-500/10 border border-rose-500/20'
+                      ? 'bg-[var(--palette-emerald-500)]/10 border border-[var(--palette-emerald-500)]/20'
+                      : 'bg-[var(--palette-rose-500)]/10 border border-[var(--palette-rose-500)]/20'
                   )}>
                     <div className="flex items-center gap-3">
                       {importResult.imported > 0 ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                        <CheckCircle2 className="w-5 h-5 text-[var(--palette-emerald-500)]" />
                       ) : (
-                        <AlertCircle className="w-5 h-5 text-rose-500" />
+                        <AlertCircle className="w-5 h-5 text-[var(--palette-rose-500)]" />
                       )}
                       <div>
                         <p className="font-medium text-sm">
@@ -471,7 +471,7 @@ const parseValue = (value: string | number | undefined): number => {
                       </div>
                     </div>
                     {importResult.errors.length > 0 && (
-                      <div className="text-xs text-rose-600 space-y-1 max-h-32 overflow-y-auto">
+                      <div className="text-xs text-[var(--palette-rose-600)] space-y-1 max-h-32 overflow-y-auto">
                         {importResult.errors.map((error, i) => (
                           <p key={i}>{error}</p>
                         ))}
@@ -491,7 +491,7 @@ const parseValue = (value: string | number | undefined): number => {
                       Cancelar
                     </Button>
                     <Button
-                      className="flex-1 bg-emerald-500 hover:bg-emerald-600"
+                      className="flex-1 bg-[var(--palette-emerald-500)] hover:bg-[var(--palette-emerald-600)]"
                       onClick={handleImport}
                     >
                       <Upload className="w-4 h-4 mr-2" />
@@ -502,7 +502,7 @@ const parseValue = (value: string | number | undefined): number => {
 
                 {importResult && importResult.imported > 0 && (
                   <Button
-                    className="w-full bg-emerald-500 hover:bg-emerald-600"
+                    className="w-full bg-[var(--palette-emerald-500)] hover:bg-[var(--palette-emerald-600)]"
                     onClick={onSuccess}
                   >
                     <CheckCircle2 className="w-4 h-4 mr-2" />

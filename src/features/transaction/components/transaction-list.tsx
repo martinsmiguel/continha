@@ -63,7 +63,7 @@ export function TransactionList({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <CardTitle className="text-base flex items-center gap-2">
-                <List className="w-4 h-4 text-emerald-500" />
+                <List className="w-4 h-4 text-[var(--palette-emerald-500)]" />
                 Transacoes
               </CardTitle>
               <CardDescription>{filteredTransactions.length} de {transactions.length} transacoes</CardDescription>
@@ -153,8 +153,8 @@ export function TransactionList({
               {filteredTransactions.map((transaction) => {
                 const isIncome = transaction.type === 'income'
                 const isExpense = transaction.type === 'expense'
-                const typeColor = isIncome ? 'text-emerald-600' : isExpense ? 'text-rose-600' : 'text-sky-600'
-                const typeBg = isIncome ? 'bg-emerald-500/10' : isExpense ? 'bg-rose-500/10' : 'bg-sky-500/10'
+                const typeColor = isIncome ? 'text-[var(--palette-emerald-600)]' : isExpense ? 'text-[var(--palette-rose-600)]' : 'text-[var(--palette-sky-600)]'
+                const typeBg = isIncome ? 'bg-[var(--palette-emerald-500)]/10' : isExpense ? 'bg-[var(--palette-rose-500)]/10' : 'bg-[var(--palette-sky-500)]/10'
                 const TypeIcon = isIncome ? TrendingUp : isExpense ? TrendingDown : DollarSign
 
                 return (
@@ -173,8 +173,8 @@ export function TransactionList({
                             variant="secondary"
                             className={`text-[10px] ${
                               transaction.status === 'confirmed'
-                                ? 'bg-emerald-500/10 text-emerald-600'
-                                : 'bg-amber-500/10 text-amber-600'
+                                ? 'bg-[var(--palette-emerald-500)]/10 text-[var(--palette-emerald-600)]'
+                                : 'bg-[var(--palette-amber-500)]/10 text-[var(--palette-amber-600)]'
                             }`}
                           >
                             {transaction.status === 'confirmed' ? 'Efetivada' : 'Pendente'}
