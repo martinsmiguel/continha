@@ -247,6 +247,54 @@
   --glass-bg-hover: oklch(0 0 0 / 0.05);
   --glass-border: oklch(0 0 0 / 0.08);
 
+  /* ═══ PALETTE TOKENS ═══ */
+  --palette-emerald-50:   oklch(0.98 0.03 156);
+  --palette-emerald-100:  oklch(0.95 0.05 156);
+  --palette-emerald-200:  oklch(0.90 0.09 156);
+  --palette-emerald-400:  oklch(0.78 0.17 156);
+  --palette-emerald-500:  oklch(0.62 0.18 156);
+  --palette-emerald-600:  oklch(0.52 0.17 156);
+  --palette-emerald-700:  oklch(0.43 0.14 156);
+  --palette-rose-50:      oklch(0.96 0.02 10);
+  --palette-rose-100:     oklch(0.93 0.04 10);
+  --palette-rose-200:     oklch(0.86 0.07 10);
+  --palette-rose-400:     oklch(0.62 0.19 10);
+  --palette-rose-500:     oklch(0.53 0.23 10);
+  --palette-rose-600:     oklch(0.46 0.23 10);
+  --palette-rose-700:     oklch(0.38 0.19 10);
+  --palette-amber-50:     oklch(0.97 0.03 85);
+  --palette-amber-100:    oklch(0.93 0.07 85);
+  --palette-amber-200:    oklch(0.87 0.13 85);
+  --palette-amber-400:    oklch(0.77 0.18 85);
+  --palette-amber-500:    oklch(0.69 0.17 85);
+  --palette-amber-600:    oklch(0.59 0.16 85);
+  --palette-amber-700:    oklch(0.49 0.14 85);
+  --palette-sky-50:       oklch(0.96 0.02 230);
+  --palette-sky-100:      oklch(0.92 0.04 230);
+  --palette-sky-200:      oklch(0.85 0.08 230);
+  --palette-sky-500:      oklch(0.62 0.17 250);
+  --palette-sky-600:      oklch(0.52 0.16 250);
+  --palette-violet-500:   oklch(0.54 0.23 290);
+  --palette-blue-500:     oklch(0.58 0.18 260);
+  --palette-blue-600:     oklch(0.48 0.18 260);
+  --palette-orange-500:   oklch(0.65 0.20 45);
+  --palette-slate-400:    oklch(0.66 0.03 260);
+  --palette-slate-500:    oklch(0.55 0.03 260);
+  --palette-lime-500:     oklch(0.74 0.19 130);
+  --palette-teal-500:     oklch(0.66 0.15 180);
+  --palette-red-500:      oklch(0.55 0.22 25);
+  --palette-indigo-500:   oklch(0.51 0.21 280);
+  --palette-neutral-50:   oklch(0.98 0 0);
+  --palette-neutral-100:  oklch(0.96 0 0);
+  --palette-neutral-200:  oklch(0.90 0 0);
+  --palette-neutral-300:  oklch(0.85 0 0);
+  --palette-neutral-400:  oklch(0.71 0 0);
+  --palette-neutral-500:  oklch(0.56 0 0);
+  --palette-neutral-600:  oklch(0.44 0 0);
+  --palette-neutral-700:  oklch(0.36 0 0);
+  --palette-neutral-800:  oklch(0.26 0 0);
+  --palette-neutral-900:  oklch(0.18 0 0);
+
   /* ═══ TYPOGRAPHY TOKENS ═══ */
   --font-sans: 'Geist', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
