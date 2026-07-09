@@ -92,16 +92,16 @@ const PERIOD_OPTIONS: { value: PeriodFilter; label: string; days: number }[] = [
 ]
 
 const CHART_COLORS = {
-  income: '#10b981',
-  expense: '#f43f5e',
-  balance: '#3b82f6',
-  pending: '#f59e0b',
+  income: 'var(--chart-income)',
+  expense: 'var(--chart-expense)',
+  balance: 'var(--chart-balance)',
+  pending: 'var(--chart-pending)',
 }
 
 const CATEGORY_COLORS = [
-  '#10b981', '#3b82f6', '#f59e0b', '#f43f5e',
-  '#8b5cf6', '#ec4899', '#14b8a6', '#6366f1',
-  '#84cc16', '#06b6d4', '#e11d48', '#a855f7',
+  'var(--chart-category-1)', 'var(--chart-category-2)', 'var(--chart-category-3)', 'var(--chart-category-4)',
+  'var(--chart-category-5)', 'var(--chart-category-6)', 'var(--chart-category-7)', 'var(--chart-category-8)',
+  'var(--chart-category-9)', 'var(--chart-category-10)', 'var(--chart-category-11)', 'var(--chart-category-12)',
 ]
 
 // ═══════════════════════════════════════════════════════════════════

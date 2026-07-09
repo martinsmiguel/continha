@@ -428,7 +428,7 @@ export function ReportsTab({ report, centsToBRL, loading, months = 6, onMonthsCh
             ) : report.categoryBreakdown.length > 0 ? (
               <div className="space-y-3">
                 {report.categoryBreakdown.slice(0, 8).map((cat, idx) => {
-                  const CATEGORY_COLORS = ['#10b981', '#3b82f6', '#f59e0b', '#f43f5e', '#8b5cf6', '#ec4899', '#14b8a6', '#6366f1']
+                  const CATEGORY_COLORS = ['var(--chart-category-1)', 'var(--chart-category-2)', 'var(--chart-category-3)', 'var(--chart-category-4)', 'var(--chart-category-5)', 'var(--chart-category-6)', 'var(--chart-category-7)', 'var(--chart-category-8)']
                   const color = CATEGORY_COLORS[idx % CATEGORY_COLORS.length]
                   const total = cat.income + cat.expense
                   const maxTotal = Math.max(...report.categoryBreakdown.map(c => c.income + c.expense))
