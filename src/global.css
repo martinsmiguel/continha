@@ -646,8 +646,8 @@
   }
 
   .glass-input:focus-visible {
-    border-color: var(--emerald-500, #10b981);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--emerald-500, #10b981) 20%, transparent);
+    border-color: var(--success);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 20%, transparent);
   }
 
   .glass-input:disabled {
