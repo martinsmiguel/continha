@@ -210,6 +210,22 @@
   --chart-selection: oklch(0.627 0.194 149 / 0.3);
   --chart-area-start: oklch(0.627 0.194 149 / 0.3);
   --chart-area-end: oklch(0.627 0.194 149 / 0.05);
+  --chart-income: oklch(0.62 0.18 156);
+  --chart-expense: oklch(0.53 0.23 10);
+  --chart-balance: oklch(0.58 0.18 260);
+  --chart-pending: oklch(0.69 0.17 85);
+  --chart-category-1: oklch(0.62 0.18 156);
+  --chart-category-2: oklch(0.58 0.18 260);
+  --chart-category-3: oklch(0.69 0.17 85);
+  --chart-category-4: oklch(0.53 0.23 10);
+  --chart-category-5: oklch(0.54 0.23 290);
+  --chart-category-6: oklch(0.57 0.27 345);
+  --chart-category-7: oklch(0.66 0.15 180);
+  --chart-category-8: oklch(0.51 0.21 280);
+  --chart-category-9: oklch(0.74 0.19 130);
+  --chart-category-10: oklch(0.64 0.15 220);
+  --chart-category-11: oklch(0.46 0.23 10);
+  --chart-category-12: oklch(0.58 0.27 290);
 
   /* ═══ SCROLLBAR TOKENS ═══ */
   --scrollbar-shadow: oklch(0 0 0 / 0.1);
@@ -294,6 +310,17 @@
   --palette-neutral-700:  oklch(0.36 0 0);
   --palette-neutral-800:  oklch(0.26 0 0);
   --palette-neutral-900:  oklch(0.18 0 0);
+
+  /* ═══ AVATAR TOKENS ═══ */
+  --avatar-1: oklch(0.62 0.18 156);
+  --avatar-2: oklch(0.58 0.18 260);
+  --avatar-3: oklch(0.69 0.17 85);
+  --avatar-4: oklch(0.53 0.23 10);
+  --avatar-5: oklch(0.54 0.23 290);
+  --avatar-6: oklch(0.57 0.27 345);
+  --avatar-7: oklch(0.74 0.19 130);
+  --avatar-8: oklch(0.66 0.15 180);
+  --avatar-default: oklch(0.56 0 0);
 
   /* ═══ TYPOGRAPHY TOKENS ═══ */
   --font-sans: 'Geist', 'Inter', ui-sans-serif, system-ui, sans-serif;
