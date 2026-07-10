@@ -26,10 +26,10 @@ const MENU_ITEMS: MenuItem[] = [
 ]
 
 const COLOR_CLASSES: Record<string, { bg: string; text: string; border: string }> = {
-  emerald: { bg: 'bg-emerald-500/10', text: 'text-emerald-500', border: 'hover:border-emerald-500/50' },
-  blue: { bg: 'bg-blue-500/10', text: 'text-blue-500', border: 'hover:border-blue-500/50' },
-  amber: { bg: 'bg-amber-500/10', text: 'text-amber-500', border: 'hover:border-amber-500/50' },
-  rose: { bg: 'bg-rose-500/10', text: 'text-rose-500', border: 'hover:border-rose-500/50' },
+  emerald: { bg: 'bg-[var(--palette-emerald-500)]/10', text: 'text-[var(--palette-emerald-500)]', border: 'hover:border-[var(--palette-emerald-500)]/50' },
+  blue: { bg: 'bg-[var(--palette-blue-500)]/10', text: 'text-[var(--palette-blue-500)]', border: 'hover:border-[var(--palette-blue-500)]/50' },
+  amber: { bg: 'bg-[var(--palette-amber-500)]/10', text: 'text-[var(--palette-amber-500)]', border: 'hover:border-[var(--palette-amber-500)]/50' },
+  rose: { bg: 'bg-[var(--palette-rose-500)]/10', text: 'text-[var(--palette-rose-500)]', border: 'hover:border-[var(--palette-rose-500)]/50' },
 }
 
 export function MainMenu() {

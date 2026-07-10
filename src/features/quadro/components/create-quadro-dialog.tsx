@@ -87,8 +87,8 @@ export function CreateQuadroDialog({
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-500/10">
-              <Plus className="w-4 h-4 text-emerald-500" />
+            <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--palette-emerald-500)]/10">
+              <Plus className="w-4 h-4 text-[var(--palette-emerald-500)]" />
             </div>
             Criar Novo Quadro
           </DialogTitle>
@@ -135,8 +135,8 @@ export function CreateQuadroDialog({
               onClick={() => setSelectedIcon(key)}
               className={`flex flex-col items-center gap-1.5 p-3 rounded-lg border transition-all ${
                 selectedIcon === key
-                  ? 'border-emerald-500 bg-emerald-500/10 text-emerald-500'
-                  : 'border-border hover:border-emerald-500/50 hover:bg-muted'
+                  ? 'border-[var(--palette-emerald-500)] bg-[var(--palette-emerald-500)]/10 text-[var(--palette-emerald-500)]'
+                  : 'border-border hover:border-[var(--palette-emerald-500)]/50 hover:bg-muted'
               }`}
               data-testid={`icone-${key}`}
             >
@@ -160,7 +160,7 @@ export function CreateQuadroDialog({
           <Button
             type="submit"
             disabled={submitting || !name.trim()}
-            className="bg-emerald-600 hover:bg-emerald-700 text-white"
+            className="bg-[var(--palette-emerald-600)] hover:bg-[var(--palette-emerald-700)] text-white"
             data-testid="salvar-btn"
           >
             {submitting ? 'Criando...' : 'Criar Quadro'}

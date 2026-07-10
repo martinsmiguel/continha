@@ -22,9 +22,9 @@ interface NotificationBellProps {
 }
 
 const TYPE_CONFIG: Record<string, { icon: typeof Bell; color: string; badgeBg: string }> = {
-  invitation: { icon: UserPlus, color: 'text-emerald-500', badgeBg: 'bg-emerald-500/10' },
-  bill_reminder: { icon: AlertTriangle, color: 'text-amber-500', badgeBg: 'bg-amber-500/10' },
-  member_joined: { icon: LogIn, color: 'text-sky-500', badgeBg: 'bg-sky-500/10' },
+  invitation: { icon: UserPlus, color: 'text-[var(--palette-emerald-500)]', badgeBg: 'bg-[var(--palette-emerald-500)]/10' },
+  bill_reminder: { icon: AlertTriangle, color: 'text-[var(--palette-amber-500)]', badgeBg: 'bg-[var(--palette-amber-500)]/10' },
+  member_joined: { icon: LogIn, color: 'text-[var(--palette-sky-500)]', badgeBg: 'bg-[var(--palette-sky-500)]/10' },
 }
 
 function timeAgo(dateStr: string): string {
@@ -115,7 +115,7 @@ export function NotificationBell({ profileId, onPlannerAccepted }: NotificationB
             <motion.span
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
-              className="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center"
+              className="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-[var(--palette-rose-500)] text-white text-[10px] font-bold flex items-center justify-center"
             >
               {unreadCount > 9 ? '9+' : unreadCount}
             </motion.span>
@@ -165,14 +165,14 @@ export function NotificationBell({ profileId, onPlannerAccepted }: NotificationB
                       <div className="flex-1 min-w-0 space-y-1">
                         <div className="flex items-start justify-between gap-2">
                           <p className={cn('text-sm leading-snug', !notification.is_read ? 'font-semibold' : 'font-medium text-muted-foreground')}>{notification.title}</p>
-                          {!notification.is_read && <div className="w-2 h-2 rounded-full bg-emerald-500 shrink-0 mt-1.5" />}
+                          {!notification.is_read && <div className="w-2 h-2 rounded-full bg-[var(--palette-emerald-500)] shrink-0 mt-1.5" />}
                         </div>
                         <p className="text-xs text-muted-foreground line-clamp-2">{notification.message}</p>
                         <p className="text-[10px] text-muted-foreground/70">{timeAgo(notification.created_at)}</p>
                         <div className="flex items-center gap-1 pt-1">
                           {notification.notification_type === 'invitation' && (
                             <>
-                              <Button size="sm" onClick={() => handleAccept(notification)} className="h-6 text-xs bg-emerald-600 hover:bg-emerald-700 text-white px-2">
+                              <Button size="sm" onClick={() => handleAccept(notification)} className="h-6 text-xs bg-[var(--palette-emerald-600)] hover:bg-[var(--palette-emerald-700)] text-white px-2">
                                 <UserPlus className="w-3 h-3 mr-1" /> Aceitar
                               </Button>
                               <Button size="sm" onClick={() => handleReject(notification)} className="h-6 text-xs bg-muted hover:bg-muted/80 text-muted-foreground px-2">

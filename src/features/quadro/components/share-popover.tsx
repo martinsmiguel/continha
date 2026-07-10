@@ -116,7 +116,7 @@ export function SharePopover({ plannerId }: SharePopoverProps) {
 
       <PopoverContent side="bottom" align="end" sideOffset={8} className="w-80 sm:w-96 p-0 rounded-xl">
         <div className="p-4 border-b border-border flex items-center gap-2">
-          <Share2 className="w-4 h-4 text-emerald-500" />
+          <Share2 className="w-4 h-4 text-[var(--palette-emerald-500)]" />
           <h3 className="font-semibold text-sm">Compartilhar Quadro</h3>
         </div>
 
@@ -128,7 +128,7 @@ export function SharePopover({ plannerId }: SharePopoverProps) {
               className={cn(
                 'flex-1 flex items-center justify-center gap-1.5 py-2.5 text-xs font-medium transition-colors',
                 activeTab === key
-                  ? 'text-emerald-600 border-b-2 border-emerald-500'
+                  ? 'text-[var(--palette-emerald-600)] border-b-2 border-[var(--palette-emerald-500)]'
                   : 'text-muted-foreground hover:text-foreground'
               )}
             >
@@ -149,7 +149,7 @@ export function SharePopover({ plannerId }: SharePopoverProps) {
                   variant="outline"
                   size="icon"
                   onClick={handleCopyCode}
-                  className={cn('shrink-0 h-10 w-10', codeCopied && 'border-emerald-500 text-emerald-500')}
+                  className={cn('shrink-0 h-10 w-10', codeCopied && 'border-[var(--palette-emerald-500)] text-[var(--palette-emerald-500)]')}
                 >
                   {codeCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 </Button>

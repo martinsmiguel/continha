@@ -40,9 +40,9 @@ export function getDueDateInfo(dueDate: string, status: string): DueDateInfo {
     return {
       urgency: 'overdue',
       label: `Vencida há ${Math.abs(diffDays)} dia${Math.abs(diffDays) !== 1 ? 's' : ''}`,
-      color: 'text-rose-500',
-      borderColor: 'border-rose-500/30',
-      bg: 'bg-rose-500/5',
+      color: 'text-[var(--palette-rose-500)]',
+      borderColor: 'border-[var(--palette-rose-500)]/30',
+      bg: 'bg-[var(--palette-rose-500)]/5',
     }
   }
 
@@ -50,9 +50,9 @@ export function getDueDateInfo(dueDate: string, status: string): DueDateInfo {
     return {
       urgency: 'urgent',
       label: 'Vence hoje',
-      color: 'text-rose-500',
-      borderColor: 'border-rose-500/30',
-      bg: 'bg-rose-500/5',
+      color: 'text-[var(--palette-rose-500)]',
+      borderColor: 'border-[var(--palette-rose-500)]/30',
+      bg: 'bg-[var(--palette-rose-500)]/5',
     }
   }
 
@@ -60,9 +60,9 @@ export function getDueDateInfo(dueDate: string, status: string): DueDateInfo {
     return {
       urgency: 'urgent',
       label: `Vence em ${diffDays} dia${diffDays !== 1 ? 's' : ''}`,
-      color: 'text-rose-500',
-      borderColor: 'border-rose-500/20',
-      bg: 'bg-rose-500/5',
+      color: 'text-[var(--palette-rose-500)]',
+      borderColor: 'border-[var(--palette-rose-500)]/20',
+      bg: 'bg-[var(--palette-rose-500)]/5',
     }
   }
 
@@ -70,18 +70,18 @@ export function getDueDateInfo(dueDate: string, status: string): DueDateInfo {
     return {
       urgency: 'soon',
       label: `Em ${diffDays} dias`,
-      color: 'text-amber-500',
-      borderColor: 'border-amber-500/20',
-      bg: 'bg-amber-500/5',
+      color: 'text-[var(--palette-amber-500)]',
+      borderColor: 'border-[var(--palette-amber-500)]/20',
+      bg: 'bg-[var(--palette-amber-500)]/5',
     }
   }
 
   return {
     urgency: 'normal',
     label: formatDueDate(dueDate),
-    color: 'text-sky-500',
-    borderColor: 'border-sky-500/20',
-    bg: 'bg-sky-500/5',
+    color: 'text-[var(--palette-sky-500)]',
+    borderColor: 'border-[var(--palette-sky-500)]/20',
+    bg: 'bg-[var(--palette-sky-500)]/5',
   }
 }
 

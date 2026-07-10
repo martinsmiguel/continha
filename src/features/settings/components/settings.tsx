@@ -322,8 +322,8 @@ Todos os quadros financeiros e transações associados também serão excluídos
               <Card className="bg-muted/30 border-dashed">
                 <CardHeader className="pb-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center">
-                      <span className="text-xl font-black bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">
+                    <div className="w-10 h-10 rounded-xl bg-[var(--palette-emerald-500)]/10 flex items-center justify-center">
+                      <span className="text-xl font-black bg-gradient-to-r from-[var(--palette-emerald-400)] to-[var(--palette-teal-400)] bg-clip-text text-transparent">
                         C
                       </span>
                     </div>

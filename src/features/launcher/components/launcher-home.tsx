@@ -44,13 +44,13 @@ export function LauncherHome() {
         <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           <motion.div initial={{ opacity: 0.7, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="space-y-8">
             <div className="space-y-2">
-              <h1 className="text-6xl md:text-7xl font-black bg-gradient-to-r from-emerald-400 via-green-300 to-teal-400 bg-clip-text text-transparent leading-tight">
+              <h1 className="text-6xl md:text-7xl font-black bg-gradient-to-r from-[var(--palette-emerald-400)] via-[var(--palette-emerald-300)] to-[var(--palette-teal-400)] bg-clip-text text-transparent leading-tight">
                 Continha
               </h1>
               <p className="text-muted-foreground text-lg">{APP_TAGLINE}</p>
             </div>
             <motion.div whileHover={selectedProfile ? { scale: 1.05 } : {}} whileTap={selectedProfile ? { scale: 0.95 } : {}}>
-              <Button onClick={handleOpen} disabled={!selectedProfile} className={`w-full h-20 text-2xl font-black tracking-wider rounded-xl ${selectedProfile ? 'bg-emerald-600 hover:bg-emerald-500 text-white btn-glow' : 'bg-muted text-muted-foreground cursor-not-allowed'}`}>
+              <Button onClick={handleOpen} disabled={!selectedProfile} className={`w-full h-20 text-2xl font-black tracking-wider rounded-xl ${selectedProfile ? 'bg-[var(--palette-emerald-600)] hover:bg-[var(--palette-emerald-500)] text-white btn-glow' : 'bg-muted text-muted-foreground cursor-not-allowed'}`}>
                 ABRIR
               </Button>
             </motion.div>
@@ -82,7 +82,7 @@ export function LauncherHome() {
             <Card className="glass overflow-hidden">
               <CardHeader className="pb-3">
                 <CardTitle className="flex items-center gap-2 text-base">
-                  <ScrollText className="w-4 h-4 text-emerald-500" />
+                  <ScrollText className="w-4 h-4 text-[var(--palette-emerald-500)]" />
                   Notas da Versão
                 </CardTitle>
               </CardHeader>
@@ -92,14 +92,14 @@ export function LauncherHome() {
                     {changelog.map((item, index) => (
                       <motion.div key={item.version} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 + index * 0.1 }}>
                         <div className="flex items-center gap-2 mb-2">
-                          <Badge variant="secondary" className="text-xs font-mono bg-emerald-500/10 text-emerald-500 border-emerald-500/20">{item.version}</Badge>
+                          <Badge variant="secondary" className="text-xs font-mono bg-[var(--palette-emerald-500)]/10 text-[var(--palette-emerald-500)] border-[var(--palette-emerald-500)]/20">{item.version}</Badge>
                           <span className="text-xs text-muted-foreground">{item.date}</span>
                         </div>
                         <h4 className="font-semibold text-sm mb-2">{item.title}</h4>
                         <ul className="space-y-1.5">
                           {item.changes.map((change, i) => (
                             <li key={i} className="flex items-start gap-2 text-xs text-muted-foreground">
-                              <Circle className="w-1.5 h-1.5 mt-1.5 fill-current text-emerald-500 shrink-0" />
+                              <Circle className="w-1.5 h-1.5 mt-1.5 fill-current text-[var(--palette-emerald-500)] shrink-0" />
                               <span>{change}</span>
                             </li>
                           ))}

@@ -58,9 +58,9 @@ export function DashboardLayout({
                 className={cn(
                   'h-10 w-full shrink-0',
                   collapsed ? 'justify-center px-0' : 'justify-start px-3',
-                  isActive
-                    ? 'bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/15'
-                    : 'text-muted-foreground hover:text-foreground'
+                    isActive
+                      ? 'bg-[var(--palette-emerald-500)]/10 text-[var(--palette-emerald-500)] hover:bg-[var(--palette-emerald-500)]/15'
+                      : 'text-muted-foreground hover:text-foreground'
                 )}
                 onClick={() => onTabChange(tab)}
               >

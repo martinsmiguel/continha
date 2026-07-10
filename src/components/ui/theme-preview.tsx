@@ -49,19 +49,19 @@ export function ThemePreview({ theme, active = false, className }: ThemePreviewP
       <div
         className={cn(
           'h-6 flex items-center px-2 gap-1.5',
-          isDark ? 'bg-neutral-800' : 'bg-neutral-100'
+          isDark ? 'bg-[var(--palette-neutral-800)]' : 'bg-[var(--palette-neutral-100)]'
         )}
       >
-        <div className="w-2 h-2 rounded-full bg-red-400/80" />
-        <div className="w-2 h-2 rounded-full bg-amber-400/80" />
-        <div className="w-2 h-2 rounded-full bg-emerald-400/80" />
+        <div className="w-2 h-2 rounded-full bg-[var(--palette-red-400)]/80" />
+        <div className="w-2 h-2 rounded-full bg-[var(--palette-amber-400)]/80" />
+        <div className="w-2 h-2 rounded-full bg-[var(--palette-emerald-400)]/80" />
       </div>
 
       {/* Content Preview */}
       <div
         className={cn(
           'flex-1 p-2 space-y-2',
-          isDark ? 'bg-neutral-900' : 'bg-white'
+          isDark ? 'bg-[var(--palette-neutral-900)]' : 'bg-white'
         )}
       >
         {/* Header */}
@@ -69,20 +69,20 @@ export function ThemePreview({ theme, active = false, className }: ThemePreviewP
           <div
             className={cn(
               'w-5 h-5 rounded',
-              isDark ? 'bg-neutral-700' : 'bg-neutral-200'
+              isDark ? 'bg-[var(--palette-neutral-700)]' : 'bg-[var(--palette-neutral-200)]'
             )}
           />
           <div className="flex-1 space-y-1">
             <div
               className={cn(
                 'h-1.5 w-16 rounded',
-                isDark ? 'bg-neutral-700' : 'bg-neutral-200'
+                isDark ? 'bg-[var(--palette-neutral-700)]' : 'bg-[var(--palette-neutral-200)]'
               )}
             />
             <div
               className={cn(
                 'h-1 w-10 rounded',
-                isDark ? 'bg-neutral-800' : 'bg-neutral-100'
+                isDark ? 'bg-[var(--palette-neutral-800)]' : 'bg-[var(--palette-neutral-100)]'
               )}
             />
           </div>
@@ -93,38 +93,38 @@ export function ThemePreview({ theme, active = false, className }: ThemePreviewP
           <div
             className={cn(
               'p-2 rounded space-y-1.5',
-              isDark ? 'bg-neutral-800' : 'bg-neutral-50'
+              isDark ? 'bg-[var(--palette-neutral-800)]' : 'bg-[var(--palette-neutral-50)]'
             )}
           >
             <div
               className={cn(
                 'h-2 w-8 rounded',
-                isDark ? 'bg-emerald-500/60' : 'bg-emerald-500/60'
+                isDark ? 'bg-[var(--palette-emerald-500)]/60' : 'bg-[var(--palette-emerald-500)]/60'
               )}
             />
             <div
               className={cn(
                 'h-1.5 w-full rounded',
-                isDark ? 'bg-neutral-700' : 'bg-neutral-200'
+                isDark ? 'bg-[var(--palette-neutral-700)]' : 'bg-[var(--palette-neutral-200)]'
               )}
             />
           </div>
           <div
             className={cn(
               'p-2 rounded space-y-1.5',
-              isDark ? 'bg-neutral-800' : 'bg-neutral-50'
+              isDark ? 'bg-[var(--palette-neutral-800)]' : 'bg-[var(--palette-neutral-50)]'
             )}
           >
             <div
               className={cn(
                 'h-2 w-8 rounded',
-                isDark ? 'bg-rose-500/60' : 'bg-rose-500/60'
+                isDark ? 'bg-[var(--palette-rose-500)]/60' : 'bg-[var(--palette-rose-500)]/60'
               )}
             />
             <div
               className={cn(
                 'h-1.5 w-full rounded',
-                isDark ? 'bg-neutral-700' : 'bg-neutral-200'
+                isDark ? 'bg-[var(--palette-neutral-700)]' : 'bg-[var(--palette-neutral-200)]'
               )}
             />
           </div>
@@ -137,19 +137,19 @@ export function ThemePreview({ theme, active = false, className }: ThemePreviewP
               key={i}
               className={cn(
                 'h-3 rounded flex items-center px-1.5 gap-1.5',
-                isDark ? 'bg-neutral-800/50' : 'bg-neutral-50'
+                isDark ? 'bg-[var(--palette-neutral-800)]/50' : 'bg-[var(--palette-neutral-50)]'
               )}
             >
               <div
                 className={cn(
                   'w-1.5 h-1.5 rounded-full',
-                  isDark ? 'bg-emerald-400/70' : 'bg-emerald-500/70'
+                  isDark ? 'bg-[var(--palette-emerald-400)]/70' : 'bg-[var(--palette-emerald-500)]/70'
                 )}
               />
               <div
                 className={cn(
                   'h-1 flex-1 rounded',
-                  isDark ? 'bg-neutral-700' : 'bg-neutral-200'
+                  isDark ? 'bg-[var(--palette-neutral-700)]' : 'bg-[var(--palette-neutral-200)]'
                 )}
               />
             </div>

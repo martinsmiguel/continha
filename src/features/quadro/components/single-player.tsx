@@ -57,7 +57,7 @@ export function SinglePlayer() {
         </Button>
         <div className="flex-1">
           <h1 className="text-2xl font-bold flex items-center gap-2">
-            <Globe className="w-6 h-6 text-emerald-500" />
+            <Globe className="w-6 h-6 text-[var(--palette-emerald-500)]" />
             Seus Quadros Financeiros
           </h1>
           <p className="text-muted-foreground text-sm mt-1">
@@ -66,7 +66,7 @@ export function SinglePlayer() {
         </div>
         <Button
           onClick={() => setDialogOpen(true)}
-          className="bg-emerald-600 hover:bg-emerald-700"
+          className="bg-[var(--palette-emerald-600)] hover:bg-[var(--palette-emerald-700)]"
         >
           <Plus className="w-4 h-4 mr-2" />
           Criar Quadro
@@ -87,8 +87,8 @@ export function SinglePlayer() {
               animate={{ opacity: 1, scale: 1 }}
               className="text-center py-16"
             >
-              <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                <Globe className="w-12 h-12 text-emerald-500" />
+              <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-[var(--palette-emerald-500)]/10 flex items-center justify-center">
+                <Globe className="w-12 h-12 text-[var(--palette-emerald-500)]" />
               </div>
               <h2 className="text-xl font-bold mb-2">Nenhum quadro criado</h2>
               <p className="text-muted-foreground mb-6">
@@ -96,7 +96,7 @@ export function SinglePlayer() {
               </p>
               <Button
                 onClick={() => setDialogOpen(true)}
-                className="bg-emerald-600 hover:bg-emerald-700"
+                className="bg-[var(--palette-emerald-600)] hover:bg-[var(--palette-emerald-700)]"
               >
                 <Plus className="w-4 h-4 mr-2" />
                 Criar Quadro
@@ -122,7 +122,7 @@ export function SinglePlayer() {
                 >
                   <Button
                     onClick={() => openQuadro(selectedQuadroId)}
-                    className="bg-emerald-600 hover:bg-emerald-700"
+                    className="bg-[var(--palette-emerald-600)] hover:bg-[var(--palette-emerald-700)]"
                   >
                     <ArrowRight className="w-4 h-4 mr-2" />
                     Abrir Quadro

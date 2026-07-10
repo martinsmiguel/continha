@@ -79,11 +79,11 @@ const TYPE_CONFIG = {
     label: 'Despesa',
     shortLabel: 'Saída',
     icon: TrendingDown,
-    color: 'text-rose-500',
-    bgColor: 'bg-rose-500',
-    lightBg: 'bg-rose-50',
-    borderColor: 'border-rose-200',
-    hoverBg: 'hover:bg-rose-50',
+    color: 'text-[var(--palette-rose-500)]',
+    bgColor: 'bg-[var(--palette-rose-500)]',
+    lightBg: 'bg-[var(--palette-rose-50)]',
+    borderColor: 'border-[var(--palette-rose-200)]',
+    hoverBg: 'hover:bg-[var(--palette-rose-50)]',
     placeholder: 'Ex: Mercado da semana',
   },
   income: {
@@ -91,11 +91,11 @@ const TYPE_CONFIG = {
     label: 'Receita',
     shortLabel: 'Entrada',
     icon: TrendingUp,
-    color: 'text-emerald-500',
-    bgColor: 'bg-emerald-500',
-    lightBg: 'bg-emerald-50',
-    borderColor: 'border-emerald-200',
-    hoverBg: 'hover:bg-emerald-50',
+    color: 'text-[var(--palette-emerald-500)]',
+    bgColor: 'bg-[var(--palette-emerald-500)]',
+    lightBg: 'bg-[var(--palette-emerald-50)]',
+    borderColor: 'border-[var(--palette-emerald-200)]',
+    hoverBg: 'hover:bg-[var(--palette-emerald-50)]',
     placeholder: 'Ex: Salário mensal',
   },
   transfer: {
@@ -103,11 +103,11 @@ const TYPE_CONFIG = {
     label: 'Transferência',
     shortLabel: 'Transf.',
     icon: ArrowLeftRight,
-    color: 'text-sky-500',
-    bgColor: 'bg-sky-500',
-    lightBg: 'bg-sky-50',
-    borderColor: 'border-sky-200',
-    hoverBg: 'hover:bg-sky-50',
+    color: 'text-[var(--palette-sky-500)]',
+    bgColor: 'bg-[var(--palette-sky-500)]',
+    lightBg: 'bg-[var(--palette-sky-50)]',
+    borderColor: 'border-[var(--palette-sky-200)]',
+    hoverBg: 'hover:bg-[var(--palette-sky-50)]',
     placeholder: 'Ex: Reembolso Maria',
   },
 }
@@ -603,7 +603,7 @@ export function TransactionSheet({
                     className={cn(
                       'flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-sm font-medium transition-all',
                       field.value === 'confirmed'
-                        ? 'bg-emerald-500/10 text-emerald-600 ring-2 ring-emerald-500/20'
+                        ? 'bg-[var(--palette-emerald-500)]/10 text-[var(--palette-emerald-600)] ring-2 ring-[var(--palette-emerald-500)]/20'
                         : 'bg-muted/50 text-muted-foreground hover:bg-muted'
                     )}
                   >
@@ -616,7 +616,7 @@ export function TransactionSheet({
                     className={cn(
                       'flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-sm font-medium transition-all',
                       field.value === 'pending'
-                        ? 'bg-amber-500/10 text-amber-600 ring-2 ring-amber-500/20'
+                        ? 'bg-[var(--palette-amber-500)]/10 text-[var(--palette-amber-600)] ring-2 ring-[var(--palette-amber-500)]/20'
                         : 'bg-muted/50 text-muted-foreground hover:bg-muted'
                     )}
                   >

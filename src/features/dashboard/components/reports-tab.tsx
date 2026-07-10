@@ -219,12 +219,12 @@ export function ReportsTab({ report, centsToBRL, loading, months = 6, onMonthsCh
             <Card>
               <CardContent className="p-6">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-xl bg-emerald-500/10">
-                    <TrendingUp className="w-5 h-5 text-emerald-500" />
+                  <div className="p-3 rounded-xl bg-[var(--palette-emerald-500)]/10">
+                    <TrendingUp className="w-5 h-5 text-[var(--palette-emerald-500)]" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Total Receitas</p>
-                    <p className="text-2xl font-bold text-emerald-600">{centsToBRL(report.summary.totalIncome)}</p>
+                    <p className="text-2xl font-bold text-[var(--palette-emerald-600)]">{centsToBRL(report.summary.totalIncome)}</p>
                   </div>
                 </div>
               </CardContent>
@@ -232,12 +232,12 @@ export function ReportsTab({ report, centsToBRL, loading, months = 6, onMonthsCh
             <Card>
               <CardContent className="p-6">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-xl bg-rose-500/10">
-                    <TrendingDown className="w-5 h-5 text-rose-500" />
+                  <div className="p-3 rounded-xl bg-[var(--palette-rose-500)]/10">
+                    <TrendingDown className="w-5 h-5 text-[var(--palette-rose-500)]" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Total Despesas</p>
-                    <p className="text-2xl font-bold text-rose-600">{centsToBRL(report.summary.totalExpense)}</p>
+                    <p className="text-2xl font-bold text-[var(--palette-rose-600)]">{centsToBRL(report.summary.totalExpense)}</p>
                   </div>
                 </div>
               </CardContent>
@@ -245,12 +245,12 @@ export function ReportsTab({ report, centsToBRL, loading, months = 6, onMonthsCh
             <Card>
               <CardContent className="p-6">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-xl bg-blue-500/10">
-                    <DollarSign className="w-5 h-5 text-blue-500" />
+                  <div className="p-3 rounded-xl bg-[var(--palette-blue-500)]/10">
+                    <DollarSign className="w-5 h-5 text-[var(--palette-blue-500)]" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Liquidez Real</p>
-                    <p className={`text-2xl font-bold ${report.liquidity.real_liquidity >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
+                    <p className={`text-2xl font-bold ${report.liquidity.real_liquidity >= 0 ? 'text-[var(--palette-emerald-600)]' : 'text-[var(--palette-rose-600)]'}`}>
                       {centsToBRL(report.liquidity.real_liquidity)}
                     </p>
                   </div>
@@ -264,7 +264,7 @@ export function ReportsTab({ report, centsToBRL, loading, months = 6, onMonthsCh
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="text-base flex items-center gap-2">
-            <BarChart3 className="w-4 h-4 text-violet-500" />
+            <BarChart3 className="w-4 h-4 text-[var(--palette-violet-500)]" />
             Evolucao Mensal
           </CardTitle>
           <CardDescription>Receitas vs Despesas {months > 0 ? `nos ultimos ${months} meses` : 'em todo periodo'}</CardDescription>
@@ -275,7 +275,7 @@ export function ReportsTab({ report, centsToBRL, loading, months = 6, onMonthsCh
           ) : monthlyChartData.length > 0 ? (
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={monthlyChartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
                 <XAxis dataKey="month" tick={{ fontSize: 12 }} tickLine={false} axisLine={false} />
                 <YAxis tick={{ fontSize: 12 }} tickLine={false} axisLine={false} tickFormatter={(v) => {
                   const val = v / 100
@@ -302,8 +302,8 @@ export function ReportsTab({ report, centsToBRL, loading, months = 6, onMonthsCh
                     return null
                   }}
                 />
-                <Bar dataKey="income" name="income" fill="#10b981" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="expense" name="expense" fill="#f43f5e" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="income" name="income" fill="var(--chart-income)" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="expense" name="expense" fill="var(--chart-expense)" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           ) : (
@@ -317,7 +317,7 @@ export function ReportsTab({ report, centsToBRL, loading, months = 6, onMonthsCh
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="text-base flex items-center gap-2">
-            <TrendingUp className="w-4 h-4 text-blue-500" />
+            <TrendingUp className="w-4 h-4 text-[var(--palette-blue-500)]" />
             Evolucao do Saldo
           </CardTitle>
           <CardDescription>Saldo acumulado ao longo do periodo</CardDescription>
@@ -330,11 +330,11 @@ export function ReportsTab({ report, centsToBRL, loading, months = 6, onMonthsCh
               <AreaChart data={monthlyChartData} margin={{ top: 10, right: 30, left: 20, bottom: 5 }}>
                 <defs>
                   <linearGradient id="balanceGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+                    <stop offset="5%" stopColor="var(--chart-balance)" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="var(--chart-balance)" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />
                 <XAxis dataKey="month" tick={{ fontSize: 12 }} tickLine={false} axisLine={false} />
                 <YAxis tick={{ fontSize: 12 }} tickLine={false} axisLine={false} tickFormatter={(v) => {
                   const val = v / 100
@@ -349,7 +349,7 @@ export function ReportsTab({ report, centsToBRL, loading, months = 6, onMonthsCh
                         <div className="bg-popover border rounded-lg shadow-lg p-3">
                           <p className="text-sm font-medium mb-2">{label}</p>
                           <div className="flex items-center gap-2 text-sm">
-                            <div className="w-2 h-2 rounded-full bg-blue-500" />
+                            <div className="w-2 h-2 rounded-full bg-[var(--palette-blue-500)]" />
                             <span className="text-muted-foreground">Saldo:</span>
                             <span className="font-medium">{centsToBRL(payload[0].value as number)}</span>
                           </div>
@@ -359,7 +359,7 @@ export function ReportsTab({ report, centsToBRL, loading, months = 6, onMonthsCh
                     return null
                   }}
                 />
-                <Area type="monotone" dataKey="balance" stroke="#3b82f6" strokeWidth={2} fill="url(#balanceGradient)" />
+                <Area type="monotone" dataKey="balance" stroke="var(--chart-balance)" strokeWidth={2} fill="url(#balanceGradient)" />
               </AreaChart>
             </ResponsiveContainer>
           ) : (
@@ -374,7 +374,7 @@ export function ReportsTab({ report, centsToBRL, loading, months = 6, onMonthsCh
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center gap-2">
-              <DollarSign className="w-4 h-4 text-blue-500" />
+              <DollarSign className="w-4 h-4 text-[var(--palette-blue-500)]" />
               Analise de Liquidez
             </CardTitle>
           </CardHeader>
@@ -394,12 +394,12 @@ export function ReportsTab({ report, centsToBRL, loading, months = 6, onMonthsCh
                 </div>
                 <div className="flex justify-between items-center p-3 rounded-lg bg-muted/30">
                   <span className="text-sm">Compromissos futuros</span>
-                  <span className="font-semibold text-rose-600">{centsToBRL(report.liquidity.future_commitments)}</span>
+                  <span className="font-semibold text-[var(--palette-rose-600)]">{centsToBRL(report.liquidity.future_commitments)}</span>
                 </div>
                 <Separator />
                 <div className="flex justify-between items-center p-3 rounded-lg bg-muted/30">
                   <span className="text-sm font-medium">Liquidez real</span>
-                  <span className={`font-bold text-lg ${report.liquidity.real_liquidity >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
+                  <span className={`font-bold text-lg ${report.liquidity.real_liquidity >= 0 ? 'text-[var(--palette-emerald-600)]' : 'text-[var(--palette-rose-600)]'}`}>
                     {centsToBRL(report.liquidity.real_liquidity)}
                   </span>
                 </div>
@@ -411,7 +411,7 @@ export function ReportsTab({ report, centsToBRL, loading, months = 6, onMonthsCh
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-base flex items-center gap-2">
-              <Filter className="w-4 h-4 text-violet-500" />
+              <Filter className="w-4 h-4 text-[var(--palette-violet-500)]" />
               Categorias
             </CardTitle>
           </CardHeader>
@@ -428,7 +428,7 @@ export function ReportsTab({ report, centsToBRL, loading, months = 6, onMonthsCh
             ) : report.categoryBreakdown.length > 0 ? (
               <div className="space-y-3">
                 {report.categoryBreakdown.slice(0, 8).map((cat, idx) => {
-                  const CATEGORY_COLORS = ['#10b981', '#3b82f6', '#f59e0b', '#f43f5e', '#8b5cf6', '#ec4899', '#14b8a6', '#6366f1']
+                  const CATEGORY_COLORS = ['var(--chart-category-1)', 'var(--chart-category-2)', 'var(--chart-category-3)', 'var(--chart-category-4)', 'var(--chart-category-5)', 'var(--chart-category-6)', 'var(--chart-category-7)', 'var(--chart-category-8)']
                   const color = CATEGORY_COLORS[idx % CATEGORY_COLORS.length]
                   const total = cat.income + cat.expense
                   const maxTotal = Math.max(...report.categoryBreakdown.map(c => c.income + c.expense))
